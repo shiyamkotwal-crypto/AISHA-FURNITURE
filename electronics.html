@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Electronics Catalogue | Aisha Furniture &amp; Electronics</title>
+  <meta name="description"
+    content="Explore all 10 home electronics categories at Aisha Electronics showroom, Indi, Vijayapura. Sony OLEDs, Samsung Neo QLEDs, LG French Door Refrigerators, Bosch ovens, and Inverter ACs.">
+  <link rel="icon" type="image/jpeg" href="assets/images/aisha-logo-real.jpg">
+  <link rel="stylesheet" href="css/style.css?v=9.4">
+  <link rel="stylesheet" href="css/responsive.css?v=9.4">
+  <style>
+    .catalogue-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+
+    .taxonomy-sidebar {
+      background-color: var(--color-bg-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      position: sticky;
+      top: calc(var(--header-height) + 1.5rem);
+      max-height: calc(100vh - var(--header-height) - 3rem);
+      overflow-y: auto;
+    }
+
+    .taxonomy-nav-title {
+      font-size: var(--text-xs);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-gold);
+      margin-bottom: var(--space-md);
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .cat-nav-item {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 0.5rem;
+    }
+
+    .cat-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      background-color: transparent;
+      border: none;
+      cursor: pointer;
+      transition: all var(--duration-fast);
+    }
+
+    .cat-btn:hover,
+    .cat-btn.active {
+      background-color: var(--color-bg-alt);
+      color: var(--color-gold-hover);
+    }
+
+    .cat-sub-count {
+      font-size: 0.7rem;
+      color: var(--color-text-muted);
+      background-color: var(--color-bg-base);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--color-border);
+    }
+
+    .subcat-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-xl);
+      padding: var(--space-md);
+      background-color: var(--color-bg-alt);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+    }
+
+    .subcat-chip {
+      font-size: 0.75rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-full);
+      background-color: var(--color-bg-surface);
+      border: 1px solid var(--color-border);
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      transition: all var(--duration-fast);
+    }
+
+    .subcat-chip:hover,
+    .subcat-chip.active {
+      background-color: var(--color-gold);
+      border-color: var(--color-gold);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 991px) {
+      .catalogue-layout {
+        grid-template-columns: 1fr !important;
+        gap: var(--space-xl);
+      }
+
+      .mobile-cat-nav-bar {
+        display: block !important;
+      }
+
+      .taxonomy-sidebar {
+        display: none !important;
+        position: static;
+        max-height: 65vh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: var(--space-md);
+        margin-bottom: var(--space-lg);
+      }
+
+      .taxonomy-sidebar.is-expanded {
+        display: block !important;
+      }
+
+      #electronicsCatNavList {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+
+      .cat-nav-item {
+        margin-bottom: 0;
+      }
+
+      .cat-btn {
+        padding: 0.65rem 0.85rem;
+        font-size: 0.82rem;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-sm);
+        background-color: var(--color-bg-base);
+        min-height: 44px;
+      }
+
+      .cat-btn.active {
+        background-color: var(--color-gold);
+        color: #FFFFFF;
+        border-color: var(--color-gold);
+      }
+
+      .cat-btn.active .cat-sub-count {
+        background-color: rgba(255, 255, 255, 0.25);
+        color: #FFFFFF;
+      }
+    }
+
+    .sidebar-subcat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      padding: 0.35rem 0.5rem 0.5rem 0.85rem;
+      margin-top: 0.2rem;
+      border-left: 2px solid var(--color-gold);
+      margin-left: 0.5rem;
+    }
+
+    .sidebar-subcat-btn {
+      font-size: 0.75rem;
+      padding: 0.3rem 0.5rem;
+      border-radius: var(--radius-sm);
+      color: var(--color-text-secondary);
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all var(--duration-fast);
+    }
+
+    .sidebar-subcat-btn:hover,
+    .sidebar-subcat-btn.active {
+      color: var(--color-gold);
+      background-color: var(--color-bg-alt);
+      font-weight: 600;
+    }
+
+    @media (max-width: 991px) {
+      .sidebar-subcat-list {
+        display: none;
+      }
+    }
+  </style>
+  <!-- Instant Fail-Safe Mobile Navigation Controller -->
+  <script>
+    (function () {
+      function toggleAishaMobileNav(e) {
+        if (e) {
+          if (e.preventDefault) e.preventDefault();
+          if (e.stopPropagation) e.stopPropagation();
+        }
+        var links = document.getElementById('navLinks');
+        var backdrop = document.getElementById('navDrawerBackdrop');
+        var toggle = document.getElementById('mobileNavToggle');
+        if (!links) return;
+        var isOpen = links.classList.contains('is-open');
+        if (isOpen) {
+          links.classList.remove('is-open');
+          if (backdrop) backdrop.classList.remove('is-open');
+          if (toggle) {
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.classList.remove('is-active');
+          }
+          document.body.classList.remove('nav-menu-open');
+          document.documentElement.classList.remove('nav-menu-open');
+        } else {
+          links.classList.add('is-open');
+          if (backdrop) backdrop.classList.add('is-open');
+          if (toggle) {
+            toggle.setAttribute('aria-expanded', 'true');
+            toggle.classList.add('is-active');
+          }
+          document.body.classList.add('nav-menu-open');
+          document.documentElement.classList.add('nav-menu-open');
+        }
+      }
+
+      function closeAishaMobileNav(e) {
+        if (e && e.target && e.target.classList && e.target.classList.contains('mobile-nav-toggle')) return;
+        var links = document.getElementById('navLinks');
+        var backdrop = document.getElementById('navDrawerBackdrop');
+        var toggle = document.getElementById('mobileNavToggle');
+        if (links) links.classList.remove('is-open');
+        if (backdrop) backdrop.classList.remove('is-open');
+        if (toggle) {
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.classList.remove('is-active');
+        }
+        document.body.classList.remove('nav-menu-open');
+        document.documentElement.classList.remove('nav-menu-open');
+      }
+
+      window.toggleAishaMobileNav = toggleAishaMobileNav;
+      window.closeAishaMobileNav = closeAishaMobileNav;
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeAishaMobileNav();
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 1140) closeAishaMobileNav();
+      });
+    })();
+  </script>
+</head>
+
+<body>
+  <!-- Mobile Navigation Drawer Dimming Backdrop -->
+  <div class="nav-drawer-backdrop" id="navDrawerBackdrop"
+    onclick="window.closeAishaMobileNav && window.closeAishaMobileNav(event)"></div>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <aside class="announcement-bar" aria-label="Showroom Announcement">
+    <div class="container">
+      <div class="announcement-inner">
+        <div class="announcement-ticker">
+          <span class="announcement-highlight">📍 Flagship Showroom, Indi:</span>
+          <span>Railway Station Road &bull; Sony, Samsung, LG, Haier Authorized &bull; 100% Brand Warranties</span>
+        </div>
+        <div class="announcement-meta">
+          <a href="https://wa.me/919902403250?text=Hello%20Aisha%20Electronics,%20I%20would%20like%20to%20enquire%20about%20appliances."
+            target="_blank" rel="noopener" class="announcement-link" style="color: var(--color-gold-light);">
+            💬 WhatsApp Desk: +91 9902403250
+          </a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- NAVIGATION HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <nav class="nav-container" aria-label="Main Navigation">
+        <!-- Brand Logo with Actual Supplied Logo -->
+        <a href="index.html" class="nav-brand" aria-label="Aisha Furniture & Electronics Home">
+          <img src="assets/images/aisha-logo-real.jpg" alt="Aisha Official Logo" class="brand-official-logo">
+          <div class="brand-text-wrap">
+            <div class="brand-title">AISHA<span>.</span></div>
+            <div class="brand-sub">Furniture &bull; Electronics &bull; Indi</div>
+          </div>
+        </a>
+
+        <!-- Complete Navigation -->
+        <ul class="nav-links" id="navLinks">
+          <!-- Mobile Drawer Branded Header & Close Button -->
+          <li class="nav-drawer-header">
+            <div class="nav-drawer-brand">
+              <img src="assets/images/aisha-logo-real.jpg" alt="Aisha" class="nav-drawer-logo">
+              <div class="nav-drawer-title-group">
+                <span class="nav-drawer-title">AISHA FURNITURE</span>
+                <span class="nav-drawer-subtitle">&amp; Electronics &bull; Indi Flagship</span>
+              </div>
+            </div>
+            <button type="button" class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu"
+              onclick="window.closeAishaMobileNav && window.closeAishaMobileNav(event)">&times;</button>
+          </li>
+          <li><a href="index.html" class="nav-link"
+              onclick="window.closeAishaMobileNav && window.closeAishaMobileNav(event)">Home</a></li>
+          <li><a href="furniture.html" class="nav-link"
+              onclick="window.closeAishaMobileNav && window.closeAishaMobileNav(event)">Furniture</a></li>
+          <li><a href="electronics.html" class="nav-link active"
+              onclick="window.closeAishaMobileNav && window.closeAishaMobileNav(event)">Electronics</a></li>
+          <li><a href="luxury.html" class="nav-link"
+              onclick="window.closeAishaMobileNav && window.closeAishaMobileNav(event)">Luxury Collection</a></li>
+          <li><a href="new-arrivals.html" class="nav-link"
+              onclick="window.closeAishaMobileNav && window.closeAishaMobileNav(event)">New Arrivals</a></li>
+          <li><a href="offers.html" class="nav-link"
+              onclick="window.closeAishaMobileNav && window.closeAishaMobileNav(event)">Offers</a></li>
+          <li><a href="showroom-review.html" class="nav-link" style="color: var(--color-gold); font-weight: 700;"
+              onclick="window.closeAishaMobileNav && window.closeAishaMobileNav(event)">🏛️ Showroom Review</a></li>
+          <li><a href="about.html" class="nav-link"
+              onclick="window.closeAishaMobileNav && window.closeAishaMobileNav(event)">About Us</a></li>
+          <li><a href="contact.html" class="nav-link"
+              onclick="window.closeAishaMobileNav && window.closeAishaMobileNav(event)">Contact Us</a></li>
+          <!-- Mobile Social Links -->
+          <li class="nav-mobile-social-item">
+            <div class="nav-mobile-social-title">Official Social Profiles</div>
+            <div class="nav-mobile-social-actions">
+              <a href="https://www.instagram.com/aishafirnitures?vrfl=aXM4azNibnUzaXk0" target="_blank"
+                rel="noopener noreferrer" class="nav-mobile-social-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                </svg>
+                <span>Follow on Instagram (@aishafirnitures)</span>
+              </a>
+              <a href="https://www.facebook.com/share/1KCypr4x1K/" target="_blank" rel="noopener noreferrer"
+                class="nav-mobile-social-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                </svg>
+                <span>Follow on Facebook (Official Page)</span>
+              </a>
+            </div>
+          </li>
+        </ul>
+
+        <!-- Header Actions -->
+        <div class="nav-actions">
+          <button type="button" class="nav-search-btn trigger-search-modal" aria-label="Search Catalogue">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>Search...</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+
+          <!-- Header Official Social Icons -->
+          <div class="nav-social-wrap" aria-label="Official Social Media Links">
+            <a href="https://www.instagram.com/aishafirnitures?vrfl=aXM4azNibnUzaXk0" target="_blank"
+              rel="noopener noreferrer" class="nav-social-btn nav-social-instagram"
+              aria-label="Follow Aisha Furniture &amp; Electronics on Instagram" title="Instagram: @aishafirnitures">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+              </svg>
+            </a>
+            <a href="https://www.facebook.com/share/1KCypr4x1K/" target="_blank" rel="noopener noreferrer"
+              class="nav-social-btn nav-social-facebook"
+              aria-label="Follow Aisha Furniture &amp; Electronics on Facebook"
+              title="Facebook: Official Showroom Page">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+              </svg>
+            </a>
+          </div>
+          <a href="https://wa.me/919902403250?text=Hello%20Aisha%20Electronics,%20I%20would%20like%20to%20enquire%20about%20electronics%20models."
+            target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
+            </svg>
+            <span>WhatsApp Desk</span>
+          </a>
+          <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle mobile menu"
+            aria-expanded="false" onclick="window.toggleAishaMobileNav && window.toggleAishaMobileNav(event)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- SHOWROOM HERO BANNER (Luxury Visual Redesign) -->
+    <section class="showroom-hero-banner" aria-labelledby="electronicsHeroTitle">
+      <div class="container">
+        <div class="showroom-hero-split">
+          <!-- Text Information -->
+          <div class="showroom-hero-copy">
+            <div class="hero-badge-pill">
+              <span class="hero-badge-icon">⚡</span>
+              <span>AUTHORIZED DEALER &bull; SONY &bull; LG &bull; SAMSUNG &bull; HAIER</span>
+            </div>
+
+            <h1 class="section-title" id="electronicsHeroTitle">
+              Smart Electronics <span class="gold-gradient-text">Gallery</span>
+            </h1>
+
+            <p class="section-subtitle">
+              Explore 4K/8K OLED TVs, multi-door inverter refrigerators, and smart home appliances with 100% genuine
+              brand warranties at our Indi showroom.
+            </p>
+
+            <!-- Clean Single-Line Location/Hours Strip -->
+            <div class="showroom-hero-meta-bar">
+              <span class="meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                Railway Station Road, Indi
+              </span>
+              <span class="meta-dot">&bull;</span>
+              <span class="meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                Open Daily 10 AM &ndash; 9 PM
+              </span>
+            </div>
+
+            <!-- 2 Balanced Action Buttons -->
+            <div class="showroom-hero-actions-row">
+              <a href="https://wa.me/919902403250?text=Hello%20Aisha%20Electronics,%20I%20am%20inquiring%20about%20appliances%20at%20your%20Indi%20showroom."
+                target="_blank" rel="noopener" class="hero-btn hero-btn-whatsapp">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
+                </svg>
+                <span>WhatsApp Desk</span>
+              </a>
+              <a href="showroom-review.html" class="hero-btn hero-btn-gold">
+                <span>🎬 Showroom Review</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- FRONT VIEW OF AISHA SHOWROOM BUILDING -->
+          <div class="showroom-hero-media">
+            <div class="showroom-building-card" onclick="window.location.href='showroom-review.html'"
+              title="Aisha Furniture &amp; Electronics Grand Showroom Front View, Indi">
+              <img src="assets/images/showroom/aisha-showroom-exterior.jpg"
+                alt="Aisha Furniture &amp; Electronics Grand Showroom Front View, Railway Station Road, Indi"
+                class="showroom-building-img">
+              <div class="showroom-building-badge">
+                <span class="badge-tag-left">
+                  <span class="badge-dot-live"></span>
+                  <span>Aisha Furniture &amp; Electronics &bull; Front View</span>
+                </span>
+                <span class="badge-tag-right">Flagship Showroom, Indi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN CATALOGUE CONTAINER WITH SIDEBAR -->
+    <section id="catalogueArea" style="padding: var(--space-4xl) 0; background-color: var(--color-bg-base);">
+      <div class="container">
+        <!-- MOBILE CATEGORY NAVIGATION (Visible on Mobile/Tablet <= 991px, Hidden on Desktop) -->
+        <div class="mobile-cat-nav-bar" id="electronicsMobileCatBar" aria-label="Mobile Category Selector">
+          <div class="mobile-cat-header-row">
+            <button type="button" class="mobile-cat-toggle-btn" id="electronicsMobileCatToggleBtn" aria-expanded="false"
+              aria-controls="electronicsSidebar">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="14" y2="18"></line>
+              </svg>
+              <span>Divisions (0)</span>
+              <svg class="mobile-cat-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <span class="mobile-cat-active-pill" id="electronicsMobileActiveCatPill">All Electronics</span>
+          </div>
+          <!-- Horizontal Swipeable Pill Strip for Fast One-Tap Category Browsing -->
+          <div class="mobile-cat-scroll-strip" id="electronicsMobileCatStrip" role="tablist"
+            aria-label="Quick Category Switching"></div>
+        </div>
+
+        <div class="catalogue-layout">
+          <!-- Left: Electronics Categories Sidebar -->
+          <aside class="taxonomy-sidebar" id="electronicsSidebar" aria-label="Electronics Categories">
+            <div class="taxonomy-nav-title">Electronics Divisions</div>
+            <div id="electronicsCatNavList">
+              <!-- Rendered by JS -->
+            </div>
+            <div
+              style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--color-border-subtle); text-align: center;">
+              <p style="font-size: 0.72rem; color: var(--color-text-muted); margin-bottom: 0.75rem;">Inquiring about
+                bulk appliance orders or specific brand models?</p>
+              <a href="https://wa.me/919902403250?text=Hello%20Aisha%20Electronics,%20I%20have%20an%20enquiry%20regarding%20home%20appliances."
+                target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm" style="width: 100%;">
+                WhatsApp Appliance Desk
+              </a>
+            </div>
+          </aside>
+
+          <!-- Right: Active Category Header, Subcategory Chips & Products Grid -->
+          <div>
+            <div
+              style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--color-border); padding-bottom: 1rem; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.75rem;">
+              <div>
+                <span class="badge badge-gold" id="activeCategoryBadge" style="margin-bottom: 0.4rem;">All
+                  Electronics</span>
+                <h2 id="activeCategoryHeading" style="font-size: var(--text-2xl); font-family: var(--font-display);">All
+                  Home Electronics</h2>
+                <p id="activeCategoryDesc"
+                  style="font-size: var(--text-sm); color: var(--color-text-muted); margin-top: 0.2rem;">No electronics divisions or products added yet.</p>
+              </div>
+              <span id="productCountBadge"
+                style="font-size: var(--text-xs); font-weight: 700; color: var(--color-gold-hover);"></span>
+            </div>
+
+            <!-- Product Cards Grid -->
+            <div class="product-grid" id="electronicsGrid">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PROFESSIONAL FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-brand-header">
+            <img src="assets/images/aisha-logo-real.jpg" alt="Aisha Official Logo" class="footer-official-logo">
+            <div class="brand-text-wrap">
+              <div class="brand-title">AISHA<span>.</span></div>
+              <div class="brand-sub">Furniture &bull; Electronics &bull; Indi</div>
+            </div>
+          </div>
+          <p class="footer-desc">
+            Aisha Furniture &amp; Electronics is an established physical showroom destination in Indi, Vijayapura. We
+            pair handcrafted luxury furniture with certified tier-1 home electronics and personalized white-glove
+            service.
+          </p>
+          <div style="font-size: var(--text-xs); color: var(--color-gold-light);">
+            Railway Station Road, Near Mahaveer Circle, Indi, Vijayapura – 586209
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Furniture Collections</h4>
+          <ul class="footer-nav">
+            <li><a href="furniture.html?cat=living-room" class="footer-nav-link">Living Room Sofas</a></li>
+            <li><a href="furniture.html?cat=bedroom" class="footer-nav-link">King Storage Beds</a></li>
+            <li><a href="furniture.html?cat=dining-room" class="footer-nav-link">Marble Dining Suites</a></li>
+            <li><a href="luxury.html" class="footer-nav-link">Luxury Designer Series</a></li>
+            <li><a href="furniture.html?cat=office" class="footer-nav-link">Office &amp; Executive Desks</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Electronics Divisions</h4>
+          <ul class="footer-nav">
+            <li><a href="electronics.html?cat=televisions-home-entertainment" class="footer-nav-link">Televisions &amp;
+                Home Theatre</a></li>
+            <li><a href="electronics.html?cat=refrigerators" class="footer-nav-link">Refrigeration (French &amp;
+                Side-by-Side)</a></li>
+            <li><a href="electronics.html?cat=washing-machines" class="footer-nav-link">Washing Machines (Front &amp;
+                Top Load)</a></li>
+            <li><a href="electronics.html?cat=air-conditioners" class="footer-nav-link">Inverter Air Conditioners</a>
+            </li>
+            <li><a href="electronics.html?cat=kitchen-appliances" class="footer-nav-link">Built-In Kitchen &amp;
+                Microwaves</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Showroom Visit</h4>
+          <div class="footer-showroom-details">
+            <div class="showroom-info-item">
+              <span class="showroom-info-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </span>
+              <span>Railway Station Road,<br>Near Mahaveer Circle, Indi,<br>Vijayapura – 586209, Karnataka</span>
+            </div>
+            <div class="showroom-info-item">
+              <span class="showroom-info-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
+                </svg>
+              </span>
+              <span>WhatsApp / Desk:<br><strong>+91 9902403250</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 5: Connect With Us -->
+        <div class="footer-connect-col">
+          <h4 class="footer-heading">Connect With Us</h4>
+          <p class="footer-connect-desc">
+            Follow our verified showroom pages for fresh collections, festive electronics offers, and interior styling
+            inspirations.
+          </p>
+          <div class="footer-social-links">
+            <a href="https://www.instagram.com/aishafirnitures?vrfl=aXM4azNibnUzaXk0" target="_blank"
+              rel="noopener noreferrer" class="footer-social-item instagram"
+              aria-label="Follow Aisha Furniture on Instagram">
+              <span class="footer-social-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                </svg>
+              </span>
+              <div class="footer-social-text">
+                <span class="footer-social-label">Follow us on Instagram</span>
+                <span class="footer-social-sub">@aishafirnitures</span>
+              </div>
+            </a>
+            <a href="https://www.facebook.com/share/1KCypr4x1K/" target="_blank" rel="noopener noreferrer"
+              class="footer-social-item facebook" aria-label="Follow Aisha Furniture on Facebook">
+              <span class="footer-social-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                </svg>
+              </span>
+              <div class="footer-social-text">
+                <span class="footer-social-label">Follow us on Facebook</span>
+                <span class="footer-social-sub">Official Showroom Page</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Aisha Furniture &amp; Electronics. Physical showroom catalogue.</div>
+        <div class="footer-legal-links">
+          <a href="index.html">Home</a>
+          <a href="furniture.html">Furniture</a>
+          <a href="luxury.html">Luxury Collection</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODALS -->
+  <div class="modal-overlay" id="enquiryModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button type="button" class="modal-close-btn" aria-label="Close modal"><svg width="16" height="16"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg></button>
+      <div class="modal-header">
+        <span class="badge badge-gold">Electronics Inventory Desk</span>
+        <h3 class="form-title">Enquire via WhatsApp</h3>
+      </div>
+      <div class="modal-body">
+        <div class="modal-product-box">
+          <img src="" alt="" class="modal-product-img">
+          <div>
+            <div class="modal-product-cat"></div>
+            <div class="modal-product-title"></div>
+            <div class="modal-product-sku"></div>
+          </div>
+        </div>
+        <div style="margin-bottom: 1.25rem;">
+          <label class="form-label">Pre-Formatted WhatsApp Message:</label>
+          <textarea class="form-control modal-message-preview"></textarea>
+        </div>
+        <div class="modal-btn-row">
+          <button type="button" class="btn btn-whatsapp" id="modalSendWaBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
+            </svg>
+            <span>Send via WhatsApp (+91 9902403250)</span>
+          </button>
+          <button type="button" class="btn btn-outline" id="modalCopyMsgBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Copy Text</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="quickViewModal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width: 820px;">
+      <button type="button" class="modal-close-btn" aria-label="Close modal"><svg width="16" height="16"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg></button>
+      <div class="modal-body">
+        <div class="quickview-container">
+          <div class="quickview-gallery"><img src="" alt="" id="qvImg"></div>
+          <div class="quickview-info">
+            <span class="quickview-cat" id="qvCategory"></span>
+            <h3 class="quickview-title" id="qvTitle"></h3>
+            <span class="quickview-sku" id="qvSku"></span>
+            <p class="quickview-desc" id="qvDescription"></p>
+            <table class="quickview-specs-table">
+              <tbody>
+                <tr>
+                  <td>Screen / Capacity</td>
+                  <td id="qvDimensions"></td>
+                </tr>
+                <tr>
+                  <td>Technology</td>
+                  <td id="qvMaterial"></td>
+                </tr>
+                <tr>
+                  <td>Color / Finish</td>
+                  <td id="qvFinish"></td>
+                </tr>
+                <tr>
+                  <td>Warranty</td>
+                  <td id="qvWarranty"></td>
+                </tr>
+                <tr>
+                  <td>Live Demo</td>
+                  <td id="qvStatus"></td>
+                </tr>
+                <tr>
+                  <td>Privilege Offer</td>
+                  <td id="qvOffer" style="color: var(--color-gold-hover); font-weight: 600;"></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="quickview-actions">
+              <button type="button" class="btn btn-whatsapp" id="qvEnquireBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
+                </svg>
+                <span>Enquire on WhatsApp</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="searchModal" role="dialog" aria-modal="true">
+    <div class="search-modal-box">
+      <div class="search-input-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="catalogSearchInput" class="search-input-field"
+          placeholder="Search OLED TVs, smart refrigerators, split ACs..." autocomplete="off">
+        <button type="button" class="btn-icon modal-backdrop-close"><svg width="18" height="18" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg></button>
+      </div>
+      <div class="search-results-tray" id="searchResultsTray"></div>
+    </div>
+  </div>
+
+  <script src="js/products-data.js?v=9.4"></script>
+  <script src="js/new-arrivals-data.js?v=9.4"></script>
+  <script src="js/enquiry.js?v=9.4"></script>
+  <script src="js/main.js?v=9.4"></script>
+  <script>
+    (function () {
+      function getCardHtml(product) {
+        if (typeof window.createProductCardHtml === "function") {
+          try {
+            return window.createProductCardHtml(product, { isNewArrivals: false });
+          } catch (e) {
+            console.warn("createProductCardHtml fallback:", e);
+          }
+        }
+
+        const catLabel = (product.subCategory || product.categoryName || "Authorized Electronics").toUpperCase();
+        const dims = product.dimensions || "";
+        const mat = product.material || "";
+
+        return `
+        <article class="product-card" data-id="${product.id}">
+          <div class="card-media" onclick="if(window.ShowroomEnquiry && ShowroomEnquiry.openQuickView) ShowroomEnquiry.openQuickView('${product.id}')" title="Quick View ${product.name}">
+            <img src="${product.image}" alt="${product.name}" class="card-product-img" loading="lazy" onerror="this.onerror=null; this.src='assets/images/showroom/aisha-showroom-exterior.jpg';">
+            <!-- Discreet Aisha Brand Logo on Side (Top-Left) -->
+            <div class="card-brand-badge" style="position: absolute; top: 9px; left: 9px; display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px 2px 3px; background: rgba(10, 12, 16, 0.92); border: 1px solid rgba(212, 175, 55, 0.7); border-radius: 999px; z-index: 5; pointer-events: none; width: auto; max-width: 90px; height: 24px; box-sizing: border-box;">
+              <span class="brand-badge-logo" style="width: 18px; height: 18px; min-width: 18px; max-width: 18px; min-height: 18px; max-height: 18px; border-radius: 50%; background-image: url('assets/images/aisha-logo-real.jpg'); background-size: cover; background-position: center; border: 1px solid #D4AF37; display: inline-block; flex-shrink: 0; box-sizing: border-box;"></span>
+              <span class="brand-badge-text" style="font-size: 0.62rem; font-weight: 800; color: #FFF0B2; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1;">AISHA</span>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-category-row">
+              <div style="display: flex; align-items: center; gap: 6px; min-width: 0;">
+                <span style="width: 15px; height: 15px; min-width: 15px; border-radius: 50%; background-image: url('assets/images/aisha-logo-real.jpg'); background-size: cover; background-position: center; border: 1px solid #D4AF37; display: inline-block; flex-shrink: 0;"></span>
+                <span class="card-category" style="margin-bottom: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${catLabel}</span>
+              </div>
+              <span class="card-verified-tag" style="color: #8F7249; background: rgba(143,114,73,0.08); border-color: rgba(143,114,73,0.25);" title="Permanent Floor Staged Collection">
+                <span>Floor Staged</span>
+              </span>
+            </div>
+            <h3 class="card-title">
+              <a href="javascript:void(0)" onclick="if(window.ShowroomEnquiry && ShowroomEnquiry.openQuickView) ShowroomEnquiry.openQuickView('${product.id}')">${product.name}</a>
+            </h3>
+            <div class="card-specs">
+              ${dims ? `<div class="card-spec-row"><span class="card-spec-label">Dimensions:</span><span class="card-spec-value">${dims}</span></div>` : ''}
+              ${mat ? `<div class="card-spec-row"><span class="card-spec-label">Material:</span><span class="card-spec-value">${mat.substring(0, 50)}</span></div>` : ''}
+            </div>
+            <div class="card-footer">
+              <div class="card-price">
+                <span class="card-price-value">Price on Request</span>
+              </div>
+              <button type="button" class="btn-whatsapp card-wa-btn" onclick="ShowroomEnquiry.openProductEnquiry('${product.id}')" aria-label="Enquire on WhatsApp about ${product.name}">
+                <span>Enquire on WhatsApp</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+      }
+
+      function initElectronicsCatalogue() {
+        const navList = document.getElementById("electronicsCatNavList");
+        const grid = document.getElementById("electronicsGrid");
+        const badge = document.getElementById("activeCategoryBadge");
+        const heading = document.getElementById("activeCategoryHeading");
+        const desc = document.getElementById("activeCategoryDesc");
+        const count = document.getElementById("productCountBadge");
+        const chipsContainer = document.getElementById("subcatChipsContainer");
+        const chipsList = document.getElementById("subcatChipsList");
+
+        if (!grid) return;
+
+        const urlParams = new URLSearchParams(window.location.search);
+        let selectedCatSlug = urlParams.get("cat") || "all";
+        let activeSubcat = urlParams.get("sub") || null;
+
+        const masterList = window.MASTER_PRODUCTS || (typeof MASTER_PRODUCTS !== "undefined" ? MASTER_PRODUCTS : []) || [];
+        const allElectronics = masterList.filter(p => p.mainCategory === "electronics" || p.category === "electronics" || (p.id && p.id.startsWith("e-")));
+        const taxonomy = window.ELECTRONICS_TAXONOMY || (typeof ELECTRONICS_TAXONOMY !== "undefined" ? ELECTRONICS_TAXONOMY : []) || [];
+
+        function matchesSubcat(product, targetSub) {
+          if (!targetSub) return true;
+          const t = targetSub.trim().toLowerCase();
+          const ps = (product.subCategory || "").trim().toLowerCase();
+          const pn = (product.name || "").trim().toLowerCase();
+
+          if (t === "oled tv" || t.includes("oled")) {
+            return ps.includes("oled") || pn.includes("oled");
+          }
+          if (t === "qled tv" || t.includes("qled") || t.includes("8k") || t.includes("neo qled")) {
+            return ps.includes("qled") || ps.includes("8k") || pn.includes("qled") || pn.includes("8k") || pn.includes("qned") || pn.includes("uled");
+          }
+          if (t.includes("single door")) {
+            return ps.includes("single door") || pn.includes("single door");
+          }
+          if (t.includes("double door")) {
+            return ps.includes("double door") || pn.includes("double door");
+          }
+          if (t.includes("side-by-side") || t.includes("side by side")) {
+            return ps.includes("side-by-side") || ps.includes("side by side") || pn.includes("side-by-side") || pn.includes("side by side");
+          }
+          if (t.includes("french door")) {
+            return ps.includes("french door") || pn.includes("french door") || pn.includes("instaview") || pn.includes("4-door");
+          }
+          if (t.includes("bottom freezer")) {
+            return ps.includes("bottom freezer") || pn.includes("bottom freezer");
+          }
+          if (t.includes("top freezer")) {
+            return ps.includes("top freezer") || pn.includes("top freezer");
+          }
+          if (t.includes("multi-door") || t.includes("multi door")) {
+            return ps.includes("multi-door") || ps.includes("multi door") || ps.includes("french door") || pn.includes("multi-door") || pn.includes("4-door") || pn.includes("french");
+          }
+          if (t.includes("mini refrig") || t === "mini refrigerator") {
+            return ps.includes("mini") || pn.includes("mini");
+          }
+          if (t.includes("built-in") || t.includes("builtin")) {
+            return ps.includes("built-in") || ps.includes("builtin") || pn.includes("built-in");
+          }
+          if (t.includes("convertible")) {
+            return ps.includes("convertible") || pn.includes("convertible");
+          }
+          if (t.includes("tv") || t.includes("television")) {
+            return ps.includes("tv") || pn.includes("tv") || pn.includes("bravia") || pn.includes("neo qled") || pn.includes("oled");
+          }
+          if (t === "refrigerator" || t === "refrigerators" || t === "fridge") {
+            return ps.includes("refrigerator") || pn.includes("refrigerator") || pn.includes("instaview");
+          }
+          if (t.includes("wash") || t.includes("dryer") || t.includes("front load")) {
+            return ps.includes("wash") || pn.includes("washer") || pn.includes("bespoke");
+          }
+          if (t.includes("ac") || t.includes("air conditioner") || t.includes("split ac")) {
+            return ps.includes("ac") || pn.includes("split ac") || pn.includes("daikin");
+          }
+          if (t.includes("oven") || t.includes("microwave") || t.includes("kitchen")) {
+            return ps.includes("oven") || pn.includes("oven") || pn.includes("bosch");
+          }
+          return ps === t || pn.includes(t);
+        }
+
+        const ELECTRONICS_CHIP_MAP = {};
+
+        function getCategoryItems(catSlug) {
+          if (catSlug === "all") return allElectronics;
+          return allElectronics.filter(p => p.categorySlug === catSlug || (p.sharedCategories && p.sharedCategories.includes(catSlug)));
+        }
+
+        function renderNav() {
+          if (!navList) return;
+          let navHtml = `
+          <div class="cat-nav-item">
+            <button type="button" class="cat-btn ${selectedCatSlug === 'all' ? 'active' : ''}" data-slug="all">
+              <span>All Electronics</span>
+              <span class="cat-sub-count">${allElectronics.length} Models</span>
+            </button>
+          </div>
+        `;
+
+          if (taxonomy.length === 0) {
+            navHtml += `
+              <div style="padding: 0.9rem 0.75rem; margin-top: 0.5rem; border: 1px dashed var(--color-border); border-radius: var(--radius-sm); text-align: center; font-size: 0.75rem; color: var(--color-text-muted);">
+                No divisions added yet.
+              </div>
+            `;
+          }
+
+          taxonomy.forEach(cat => {
+            const catProducts = getCategoryItems(cat.slug);
+            const isActive = selectedCatSlug === cat.slug;
+            let subListHtml = "";
+
+            if (isActive) {
+              const chipDefs = ELECTRONICS_CHIP_MAP[cat.slug] || (cat.subcategories ? cat.subcategories.map(s => ({ label: s, query: s })) : []);
+              subListHtml = `
+              <div class="sidebar-subcat-list">
+                <button type="button" class="sidebar-subcat-btn ${!activeSubcat ? 'active' : ''}" data-sub="">
+                  <span>All ${cat.name} (${catProducts.length})</span>
+                </button>
+                ${chipDefs.map(def => {
+                const matchCount = catProducts.filter(p => def.match ? def.match(p) : matchesSubcat(p, def.query)).length;
+                const isCurrent = activeSubcat && (activeSubcat.toLowerCase() === def.query.toLowerCase() || activeSubcat.toLowerCase() === def.label.toLowerCase());
+                const badgeText = matchCount > 0 ? `${matchCount}` : 'Order';
+                return `
+                    <button type="button" class="sidebar-subcat-btn ${isCurrent ? 'active' : ''}" data-sub="${def.query}">
+                      <span>${def.label}</span>
+                      <span class="sub-count-badge" style="font-size: 0.68rem; padding: 1px 6px; border-radius: 4px; background: ${matchCount > 0 ? 'rgba(201, 160, 80, 0.2)' : 'rgba(255, 255, 255, 0.08)'}; color: ${matchCount > 0 ? 'var(--color-gold)' : 'var(--color-text-muted)'};">${badgeText}</span>
+                    </button>
+                  `;
+              }).join("")}
+              </div>
+            `;
+            }
+
+            navHtml += `
+            <div class="cat-nav-item">
+              <button type="button" class="cat-btn ${isActive ? 'active' : ''}" data-slug="${cat.slug}">
+                <span>${cat.name}</span>
+                <span class="cat-sub-count">${catProducts.length} Models</span>
+              </button>
+              ${subListHtml}
+            </div>
+          `;
+          });
+          navList.innerHTML = navHtml;
+
+          navList.querySelectorAll(".cat-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+              selectedCatSlug = btn.dataset.slug;
+              activeSubcat = null;
+              const sidebar = document.getElementById("electronicsSidebar");
+              const toggleBtn = document.getElementById("electronicsMobileCatToggleBtn");
+              if (sidebar && sidebar.classList.contains("is-expanded")) {
+                sidebar.classList.remove("is-expanded");
+                if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
+              }
+              renderNav();
+              renderCatalogue();
+              renderMobileCategoryNav();
+            });
+          });
+
+          navList.querySelectorAll(".sidebar-subcat-btn").forEach(sbtn => {
+            sbtn.addEventListener("click", (e) => {
+              e.stopPropagation();
+              const sub = sbtn.dataset.sub;
+              activeSubcat = sub ? sub : null;
+              const sidebar = document.getElementById("electronicsSidebar");
+              const toggleBtn = document.getElementById("electronicsMobileCatToggleBtn");
+              if (sidebar && sidebar.classList.contains("is-expanded")) {
+                sidebar.classList.remove("is-expanded");
+                if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
+              }
+              renderNav();
+              renderCatalogue();
+              renderMobileCategoryNav();
+            });
+          });
+        }
+
+        function renderCatalogue() {
+          let baseItems = getCategoryItems(selectedCatSlug);
+          const catObj = selectedCatSlug !== "all" ? taxonomy.find(c => c.slug === selectedCatSlug) : null;
+
+          if (selectedCatSlug !== "all") {
+            if (catObj) {
+              const subCount = catObj.subcategories ? catObj.subcategories.length : 0;
+              if (badge) badge.textContent = `${catObj.name} (${subCount} Classifications)`;
+              if (heading) heading.textContent = catObj.name;
+              if (desc) desc.textContent = catObj.description;
+            }
+          } else {
+            if (badge) badge.textContent = "All Divisions";
+            if (heading) heading.textContent = "All Home Electronics & Appliances";
+            if (desc) desc.textContent = taxonomy.length > 0
+              ? "Verified authorized brand displays from Sony, Samsung, LG, Bosch, and Daikin in our Indi showroom."
+              : "No electronics divisions or products added yet. New collections coming soon.";
+          }
+
+          const chipDefs = ELECTRONICS_CHIP_MAP[selectedCatSlug] || (catObj && catObj.subcategories ? catObj.subcategories.map(s => ({ label: s, query: s })) : (ELECTRONICS_CHIP_MAP["all"] || []));
+          if (chipsContainer) chipsContainer.style.display = chipDefs.length > 0 ? "block" : "none";
+
+          if (chipsList) {
+            const chipsHtml = [
+              `<span class="subcat-chip ${!activeSubcat ? 'active' : ''}" data-sub="">All Models (${baseItems.length})</span>`
+            ];
+
+            chipDefs.forEach(def => {
+              const matchCount = baseItems.filter(p => def.match ? def.match(p) : matchesSubcat(p, def.query)).length;
+              const isChipActive = activeSubcat && (activeSubcat.toLowerCase() === def.query.toLowerCase() || activeSubcat.toLowerCase() === def.label.toLowerCase());
+              const countLabel = matchCount > 0 ? `(${matchCount})` : '<span style="opacity: 0.7; font-size: 0.8em;">(Order)</span>';
+              chipsHtml.push(`
+              <span class="subcat-chip ${isChipActive ? 'active' : ''}" data-sub="${def.query}">
+                ${def.label} ${countLabel}
+              </span>
+            `);
+            });
+
+            chipsList.innerHTML = chipsHtml.join("");
+
+            chipsList.querySelectorAll(".subcat-chip").forEach(ch => {
+              ch.addEventListener("click", () => {
+                const s = ch.dataset.sub;
+                activeSubcat = (s === activeSubcat || !s) ? null : s;
+                renderNav();
+                renderCatalogue();
+              });
+            });
+          }
+
+          let displayItems = baseItems;
+          let isZeroMatch = false;
+
+          if (activeSubcat) {
+            const targetDef = chipDefs.find(d => d.query.toLowerCase() === activeSubcat.toLowerCase() || d.label.toLowerCase() === activeSubcat.toLowerCase());
+            if (targetDef && targetDef.match) {
+              displayItems = baseItems.filter(targetDef.match);
+            } else {
+              displayItems = baseItems.filter(p => matchesSubcat(p, activeSubcat));
+            }
+
+            if (displayItems.length === 0 && baseItems.length > 0) {
+              isZeroMatch = true;
+              displayItems = baseItems;
+            }
+          }
+
+          if (count) count.textContent = `${displayItems.length} Display Models`;
+
+          if (displayItems.length === 0) {
+            grid.innerHTML = `
+            <div class="catalog-empty-state" style="grid-column: 1 / -1; text-align: center; padding: 4.5rem 1.5rem; background-color: var(--color-bg-surface); border: 1px dashed var(--color-border); border-radius: var(--radius-lg);">
+              <div style="width: 56px; height: 56px; margin: 0 auto 1.25rem; border-radius: 50%; background: rgba(201, 160, 80, 0.12); border: 1px solid rgba(201, 160, 80, 0.35); color: var(--color-gold); display: flex; align-items: center; justify-content: center;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                  <path d="M17 2l-5 5-5-5"></path>
+                </svg>
+              </div>
+              <h3 style="font-family: var(--font-display); font-size: var(--text-xl); color: var(--color-text-primary); margin-bottom: 0.5rem;">
+                No products added yet.
+              </h3>
+              <p style="font-size: var(--text-sm); color: var(--color-text-muted); max-width: 440px; margin: 0 auto; line-height: 1.6;">
+                New showroom collections and models coming soon.${activeSubcat ? ` Currently viewing <strong>${activeSubcat}</strong>.` : ""}
+              </p>
+              ${activeSubcat ? `<button type="button" class="btn btn-sm btn-outline" id="clearElecSubcatBtn" style="margin-top: 1.25rem; padding: 0.45rem 0.95rem; font-size: 0.8rem;">Clear Filter</button>` : ""}
+            </div>
+          `;
+            const clearBtn = document.getElementById("clearElecSubcatBtn");
+            if (clearBtn) {
+              clearBtn.addEventListener("click", () => {
+                activeSubcat = null;
+                renderNav();
+                renderCatalogue();
+              });
+            }
+          } else if (isZeroMatch) {
+            const currentCatName = (catObj ? catObj.name : (heading ? heading.textContent : 'Appliances'));
+            grid.innerHTML = `
+            <div style="grid-column: 1 / -1; padding: 1.5rem 1.25rem; margin-bottom: 1.5rem; text-align: left; background-color: var(--color-bg-surface); border-left: 4px solid var(--color-gold); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+              <div>
+                <span class="badge badge-gold" style="margin-bottom: 0.35rem; display: inline-block;">Official Authorized Sourcing &bull; Floor Consultation</span>
+                <h4 style="font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 0.25rem; color: var(--color-gold);">
+                  ${activeSubcat}
+                </h4>
+                <p style="color: var(--color-text-secondary); font-size: var(--text-xs); margin: 0; max-width: 650px;">
+                  We are authorized dealers for <strong>LG, Samsung, Whirlpool, Haier, Bosch, and Godrej</strong>. We source certified, brand-warrantied models in this classification for direct showroom handover or home delivery in Indi. Showing related active floor displays in ${currentCatName}:
+                </p>
+              </div>
+              <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+                <button type="button" class="btn btn-sm btn-outline" id="clearElecSubcatBtn" style="padding: 0.45rem 0.85rem; font-size: 0.8rem;">
+                  Clear Filter
+                </button>
+                <a href="https://wa.me/919902403250?text=Hello%20Aisha%20Electronics,%20I%20am%20inquiring%20about%20${encodeURIComponent(activeSubcat)}%20models%20(${encodeURIComponent(currentCatName)})%20at%20your%20Indi%20showroom." target="_blank" rel="noopener" class="btn btn-sm btn-whatsapp" style="padding: 0.45rem 0.95rem; font-size: 0.8rem;">
+                  WhatsApp Electronics Desk (+91 9902403250)
+                </a>
+              </div>
+            </div>
+            ${displayItems.map(p => getCardHtml(p)).join("")}
+          `;
+            const clearBtn = document.getElementById("clearElecSubcatBtn");
+            if (clearBtn) {
+              clearBtn.addEventListener("click", () => {
+                activeSubcat = null;
+                renderNav();
+                renderCatalogue();
+              });
+            }
+          } else {
+            grid.innerHTML = displayItems.map(p => getCardHtml(p)).join("");
+          }
+        }
+
+        // 3. Render Mobile Category Navigation Strip & Drawer Toggle
+        function renderMobileCategoryNav() {
+          const toggleBtn = document.getElementById("electronicsMobileCatToggleBtn");
+          const activePill = document.getElementById("electronicsMobileActiveCatPill");
+          const strip = document.getElementById("electronicsMobileCatStrip");
+          const sidebar = document.getElementById("electronicsSidebar");
+
+          if (!activePill || !strip) return;
+
+          const currentCatObj = selectedCatSlug !== "all" ? taxonomy.find(c => c.slug === selectedCatSlug) : null;
+          const currentCount = getCategoryItems(selectedCatSlug).length;
+          const currentName = currentCatObj ? currentCatObj.name : "All Electronics";
+          activePill.textContent = `${currentName} (${currentCount})`;
+
+          let stripHtml = `
+          <button type="button" class="mobile-cat-pill-btn ${selectedCatSlug === 'all' ? 'active' : ''}" data-slug="all">
+            <span>All (${allElectronics.length})</span>
+          </button>
+        `;
+
+          taxonomy.forEach(cat => {
+            const catCount = getCategoryItems(cat.slug).length;
+            const isActive = selectedCatSlug === cat.slug;
+            stripHtml += `
+            <button type="button" class="mobile-cat-pill-btn ${isActive ? 'active' : ''}" data-slug="${cat.slug}">
+              <span>${cat.name} (${catCount})</span>
+            </button>
+          `;
+          });
+
+          strip.innerHTML = stripHtml;
+
+          strip.querySelectorAll(".mobile-cat-pill-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+              selectedCatSlug = btn.dataset.slug;
+              activeSubcat = null;
+              if (sidebar) {
+                sidebar.classList.remove("is-expanded");
+                if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
+              }
+              renderNav();
+              renderCatalogue();
+              renderMobileCategoryNav();
+              const catArea = document.getElementById("catalogueArea");
+              if (catArea) catArea.scrollIntoView({ behavior: "smooth" });
+            });
+          });
+
+          if (toggleBtn && sidebar && !toggleBtn.dataset.bound) {
+            toggleBtn.dataset.bound = "true";
+            toggleBtn.addEventListener("click", () => {
+              const isExpanded = sidebar.classList.toggle("is-expanded");
+              toggleBtn.setAttribute("aria-expanded", isExpanded ? "true" : "false");
+            });
+          }
+        }
+
+        try {
+          renderNav();
+          renderCatalogue();
+          renderMobileCategoryNav();
+        } catch (err) {
+          console.error("Error during electronics render:", err);
+          grid.innerHTML = allElectronics.map(p => getCardHtml(p)).join("");
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initElectronicsCatalogue);
+      } else {
+        initElectronicsCatalogue();
+      }
+      setTimeout(initElectronicsCatalogue, 100);
+    })();
+  </script>
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/919902403250?text=Hello%20Aisha%20Furniture,%20I%20am%20browsing%20your%20showroom%20website%20and%20would%20like%20assistance."
+    target="_blank" rel="noopener" class="floating-wa-btn" aria-label="Connect with Showroom Concierge on WhatsApp">
+    <div class="floating-wa-pulse" aria-hidden="true"></div>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+      <path
+        d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
+    </svg>
+    <span class="floating-wa-label">WhatsApp Concierge</span>
+  </a>
+
+</body>
+
+</html>

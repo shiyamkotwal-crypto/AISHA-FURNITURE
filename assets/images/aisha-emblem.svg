@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" width="100%" height="100%">
+  <defs>
+    <!-- Gold Metallic Gradients -->
+    <linearGradient id="embGoldLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCEAB3"/>
+      <stop offset="25%" stop-color="#E5C16C"/>
+      <stop offset="50%" stop-color="#B88A3B"/>
+      <stop offset="75%" stop-color="#EED18D"/>
+      <stop offset="100%" stop-color="#996E25"/>
+    </linearGradient>
+
+    <linearGradient id="embGoldDark" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#93671E"/>
+      <stop offset="30%" stop-color="#DFBA67"/>
+      <stop offset="70%" stop-color="#F9E6B0"/>
+      <stop offset="100%" stop-color="#7A5010"/>
+    </linearGradient>
+
+    <radialGradient id="embSapphire" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#1A5AB8"/>
+      <stop offset="60%" stop-color="#0E3D82"/>
+      <stop offset="100%" stop-color="#07224F"/>
+    </radialGradient>
+
+    <filter id="embShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#embShadow)">
+    <!-- LEFT WING -->
+    <g id="left-wing-emb">
+      <path d="M 155 90 C 130 75 85 45 45 28 C 58 50 82 78 116 95 C 130 102 143 105 155 108 Z" 
+            fill="url(#embGoldLight)" stroke="#8A601A" stroke-width="1"/>
+      <path d="M 150 102 C 115 85 70 70 48 62 C 62 82 86 102 122 117 C 134 120 145 121 151 118 Z" 
+            fill="url(#embGoldDark)" stroke="#8A601A" stroke-width="1"/>
+      <path d="M 147 114 C 110 103 78 93 62 90 C 74 108 98 126 134 134 C 142 135 148 134 149 130 Z" 
+            fill="url(#embGoldLight)" stroke="#8A601A" stroke-width="1"/>
+      <path d="M 143 126 C 115 119 91 116 79 116 C 91 130 115 143 143 146 C 147 143 148 135 145 130 Z" 
+            fill="url(#embGoldDark)" stroke="#8A601A" stroke-width="1"/>
+    </g>
+
+    <!-- RIGHT WING -->
+    <g id="right-wing-emb">
+      <path d="M 265 90 C 290 75 335 45 375 28 C 362 50 338 78 304 95 C 290 102 277 105 265 108 Z" 
+            fill="url(#embGoldLight)" stroke="#8A601A" stroke-width="1"/>
+      <path d="M 270 102 C 305 85 350 70 372 62 C 358 82 334 102 298 117 C 286 120 275 121 269 118 Z" 
+            fill="url(#embGoldDark)" stroke="#8A601A" stroke-width="1"/>
+      <path d="M 273 114 C 310 103 342 93 358 90 C 346 108 322 126 286 134 C 278 135 272 134 271 130 Z" 
+            fill="url(#embGoldLight)" stroke="#8A601A" stroke-width="1"/>
+      <path d="M 277 126 C 305 119 329 116 341 116 C 329 130 305 143 277 146 C 273 143 272 135 275 130 Z" 
+            fill="url(#embGoldDark)" stroke="#8A601A" stroke-width="1"/>
+    </g>
+
+    <!-- CENTRAL CIRCULAR MEDALLION -->
+    <circle cx="210" cy="110" r="70" fill="url(#embGoldLight)" stroke="#7F5513" stroke-width="1.8"/>
+    <circle cx="210" cy="110" r="65" fill="url(#embGoldDark)"/>
+    <circle cx="210" cy="110" r="61" fill="url(#embSapphire)" stroke="#FCEAB3" stroke-width="1.2"/>
+    <circle cx="210" cy="110" r="58" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="0.8"/>
+
+    <!-- LETTER A -->
+    <g transform="translate(210, 112)">
+      <!-- Drop Shadow -->
+      <path d="M -6 -38 L 6 -38 L 33 34 L 19 34 L 11 13 L -11 13 L -19 34 L -33 34 Z M 0 -18 L 7 3 L -7 3 Z"
+            fill="rgba(0,0,0,0.35)" transform="translate(1, 1.5)"/>
+      <!-- Body -->
+      <path d="M -6 -38 L 6 -38 L 33 34 L 19 34 L 11 13 L -11 13 L -19 34 L -33 34 Z M 0 -18 L 7 3 L -7 3 Z"
+            fill="url(#embGoldLight)" stroke="#7A5010" stroke-width="1"/>
+      <!-- Serifs -->
+      <path d="M -36 34 L -16 34 L -16 31.5 L -36 31.5 Z" fill="url(#embGoldLight)"/>
+      <path d="M 16 34 L 36 34 L 36 31.5 L 16 31.5 Z" fill="url(#embGoldLight)"/>
+      <path d="M -9 -38 L 9 -38 L 9 -36 L -9 -36 Z" fill="url(#embGoldLight)"/>
+      <!-- Crossbar Wave -->
+      <path d="M -10 11 Q 0 6 10 11 L 11 13.5 Q 0 8.5 -10 13.5 Z" fill="#FFF4D6"/>
+    </g>
+  </g>
+</svg>
+

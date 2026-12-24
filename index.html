@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+  <title>Aisha Furniture & Electronics | Luxury Showroom Catalogue</title>
+  <meta name="description"
+    content="Discover curated luxury furniture and premium electronic home appliances at Aisha Furniture & Electronics showroom. Explore living room suites, dining, OLED displays, and smart kitchen essentials.">
+  <meta name="keywords"
+    content="furniture showroom, luxury sofa, dining suite, electronics catalogue, OLED TV, smart home appliances, Aisha showroom">
+
+  <!-- Open Graph Meta -->
+  <meta property="og:title" content="Aisha Furniture & Electronics | Luxury Showroom Catalogue">
+  <meta property="og:description"
+    content="Tactile craftsmanship and cutting-edge home appliances under one roof. Visit our showroom or enquire via WhatsApp.">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon (Official Supplied Logo) -->
+  <link rel="icon" type="image/jpeg" href="assets/images/aisha-logo-real.jpg">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css?v=9.8">
+  <link rel="stylesheet" href="css/style.css?v=9.8">
+  <link rel="stylesheet" href="css/responsive.css?v=9.8">
+  <link rel="stylesheet" href="css/cinematic-doors.css?v=10.0">
+  <!-- Instant Fail-Safe Mobile Navigation Controller -->
+  <script>
+    (function () {
+      function toggleAishaMobileNav(e) {
+        if (e) {
+          if (e.preventDefault) e.preventDefault();
+          if (e.stopPropagation) e.stopPropagation();
+        }
+        var links = document.getElementById('navLinks');
+        var backdrop = document.getElementById('navDrawerBackdrop');
+        var toggle = document.getElementById('mobileNavToggle');
+        if (!links) return;
+        var isOpen = links.classList.contains('is-open');
+        if (isOpen) {
+          links.classList.remove('is-open');
+          if (backdrop) backdrop.classList.remove('is-open');
+          if (toggle) {
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.classList.remove('is-active');
+          }
+          document.body.classList.remove('nav-menu-open');
+          document.documentElement.classList.remove('nav-menu-open');
+        } else {
+          links.classList.add('is-open');
+          if (backdrop) backdrop.classList.add('is-open');
+          if (toggle) {
+            toggle.setAttribute('aria-expanded', 'true');
+            toggle.classList.add('is-active');
+          }
+          document.body.classList.add('nav-menu-open');
+          document.documentElement.classList.add('nav-menu-open');
+        }
+      }
+
+      function closeAishaMobileNav(e) {
+        if (e && e.target && e.target.classList && e.target.classList.contains('mobile-nav-toggle')) return;
+        var links = document.getElementById('navLinks');
+        var backdrop = document.getElementById('navDrawerBackdrop');
+        var toggle = document.getElementById('mobileNavToggle');
+        if (links) links.classList.remove('is-open');
+        if (backdrop) backdrop.classList.remove('is-open');
+        if (toggle) {
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.classList.remove('is-active');
+        }
+        document.body.classList.remove('nav-menu-open');
+        document.documentElement.classList.remove('nav-menu-open');
+      }
+
+      window.toggleAishaMobileNav = toggleAishaMobileNav;
+      window.closeAishaMobileNav = closeAishaMobileNav;
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeAishaMobileNav();
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 1140) closeAishaMobileNav();
+      });
+    })();
+  </script>
+</head>
+
+<body>
+  <!-- ========================================================================
+       ULTRA-PREMIUM 3D CINEMATIC SOLID TEAKWOOD DOUBLE DOORS ENTRANCE
+       ======================================================================== -->
+  <aside id="cinematicDoorsOverlay" class="cinematic-doors-overlay"
+    aria-label="Solid Teakwood Showroom Grand Entrance Doors">
+    <!-- Architectural Outer Casing & Overhead Gallery Downlight -->
+    <div class="doors-architrave-casing" aria-hidden="true"></div>
+
+    <!-- Skip Intro Button -->
+    <button type="button" class="doors-skip-btn" id="doorsSkipBtn" aria-label="Skip to catalogue">
+      <span>Skip Intro</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+
+    <!-- Showroom Chamber Revealed Behind Doors -->
+    <div class="doors-showroom-chamber" id="doorsChamber">
+      <div class="doors-chamber-backdrop"></div>
+      <div class="doors-chamber-lighting"></div>
+      <div class="doors-chamber-floor-sheen"></div>
+
+      <!-- Luxury Brand Hero Introduction Card -->
+      <div class="doors-brand-hero">
+        <div class="doors-logo-emblem">
+          <img src="assets/images/aisha-logo-real.jpg" alt="Aisha Official Logo">
+        </div>
+        <div class="doors-eyebrow">Flagship Showroom &bull; Indi, Vijayapura</div>
+        <h1 class="doors-welcome-title">
+          WELCOME TO AISHA FURNITURE &amp; ELECTRONICS
+        </h1>
+        <p class="doors-welcome-tagline">LIVE BETTER... LIVE STYLISH...</p>
+        <div class="doors-chips-row">
+          <span class="doors-chip">Solid Teakwood Living</span>
+          <span class="doors-chip">Designer Bedroom Sets</span>
+          <span class="doors-chip">Italian Marble Dining</span>
+          <span class="doors-chip">Smart 4K Electronics</span>
+        </div>
+        <button type="button" class="doors-explore-btn" id="doorsExploreBtn">
+          <span>EXPLORE SHOWROOM</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 3D Double Doors Portal Stage -->
+    <div class="doors-portal-stage">
+      <!-- Ambient Center Glow between closed doors -->
+      <div class="doors-center-light-leak"></div>
+
+      <!-- LEFT DOOR (Rotates outward to the left) -->
+      <div class="door-leaf door-leaf-left" id="doorLeafLeft" aria-label="Left solid teakwood door">
+        <!-- Antique Brass Outer Hinges -->
+        <div class="door-hinge door-hinge-top"></div>
+        <div class="door-hinge door-hinge-mid"></div>
+        <div class="door-hinge door-hinge-bottom"></div>
+
+        <!-- Solid Teakwood Door Face with Handcrafted Boiserie Moulding -->
+        <div class="door-face">
+          <div class="door-face-shade"></div>
+          <div class="door-panels-stack">
+            <!-- Upper Tall Panel -->
+            <div class="door-panel door-panel-top">
+              <div class="door-panel-inner-frame"></div>
+            </div>
+            <!-- Middle Accent Panel with Carved Rosette -->
+            <div class="door-panel door-panel-middle">
+              <div class="door-panel-inner-frame"></div>
+              <div class="door-panel-rosette"></div>
+            </div>
+            <!-- Lower Kick-Plate Panel -->
+            <div class="door-panel door-panel-bottom">
+              <div class="door-panel-inner-frame"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Luxury Antique Brass Pull Handle Assembly (Right edge of left door) -->
+        <div class="door-handle-assembly">
+          <div class="door-handle-mount door-handle-mount-top"></div>
+          <div class="door-handle-bar"></div>
+          <div class="door-handle-mount door-handle-mount-bottom"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT DOOR (Rotates outward to the right) -->
+      <div class="door-leaf door-leaf-right" id="doorLeafRight" aria-label="Right solid teakwood door">
+        <!-- Antique Brass Outer Hinges -->
+        <div class="door-hinge door-hinge-top"></div>
+        <div class="door-hinge door-hinge-mid"></div>
+        <div class="door-hinge door-hinge-bottom"></div>
+
+        <!-- Solid Teakwood Door Face with Handcrafted Boiserie Moulding -->
+        <div class="door-face">
+          <div class="door-face-shade"></div>
+          <div class="door-panels-stack">
+            <!-- Upper Tall Panel -->
+            <div class="door-panel door-panel-top">
+              <div class="door-panel-inner-frame"></div>
+            </div>
+            <!-- Middle Accent Panel with Carved Rosette -->
+            <div class="door-panel door-panel-middle">
+              <div class="door-panel-inner-frame"></div>
+              <div class="door-panel-rosette"></div>
+            </div>
+            <!-- Lower Kick-Plate Panel -->
+            <div class="door-panel door-panel-bottom">
+              <div class="door-panel-inner-frame"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Luxury Antique Brass Pull Handle Assembly (Left edge of right door) -->
+        <div class="door-handle-assembly">
+          <div class="door-handle-mount door-handle-mount-top"></div>
+          <div class="door-handle-bar"></div>
+          <div class="door-handle-mount door-handle-mount-bottom"></div>
+        </div>
+      </div>
+
+      <!-- DEDICATED CENTRAL AISHA LOGO PLAQUE (Exact Center Across Both Closed Doors) -->
+      <div class="doors-center-plaque" id="doorsCenterPlaque" aria-label="Aisha Furniture & Electronics Emblem">
+        <div class="plaque-outer-carved-rim">
+          <div class="plaque-brass-bezel">
+            <div class="plaque-logo-wrap">
+              <img src="assets/images/aisha-logo-real.jpg" alt="Aisha Furniture & Electronics Official Logo"
+                class="plaque-logo-img">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile Navigation Drawer Dimming Backdrop -->
+  <div class="nav-drawer-backdrop" id="navDrawerBackdrop"
+    onclick="window.closeAishaMobileNav && window.closeAishaMobileNav(event)"></div>
+
+  <!-- ========================================================================
+       1. ANNOUNCEMENT BAR
+       ======================================================================== -->
+  <aside class="announcement-bar" aria-label="Showroom Announcement">
+    <div class="container">
+      <div class="announcement-inner">
+        <div class="announcement-text">
+          <span class="announcement-highlight">Flagship Showroom:</span>
+          <span>Railway Station Road, Near Mahaveer Circle, Indi, Vijayapura – 586209 &bull; Open 7 Days: 10:00 AM –
+            9:00 PM</span>
+        </div>
+        <div class="announcement-meta">
+          <span class="announcement-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Showroom Concierge: +91 9902403250
+          </span>
+          <a href="https://wa.me/919902403250?text=Hello%20Aisha%20Furniture,%20I%20would%20like%20to%20enquire%20about%20showroom%20products."
+            target="_blank" rel="noopener" class="announcement-link" style="color: var(--color-gold-light);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
+            </svg>
+            WhatsApp Support: +91 9902403250
+          </a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       2. PROFESSIONAL NAVIGATION HEADER
+       ======================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <nav class="nav-container" aria-label="Main Navigation">
+        <!-- Brand Logo with Actual Supplied Logo -->
+        <a href="index.html" class="nav-brand" aria-label="Aisha Furniture & Electronics Home">
+          <img src="assets/images/aisha-logo-real.jpg" alt="Aisha Official Logo" class="brand-official-logo">
+          <div class="brand-text-wrap">
+            <div class="brand-title">AISHA<span>.</span></div>
+            <div class="brand-sub">Furniture &bull; Electronics &bull; Indi</div>
+          </div>
+        </a>
+
+        <!-- Complete Navigation Links -->
+        <ul class="nav-links" id="navLinks">
+          <!-- Mobile Drawer Branded Header & Close Button -->
+          <li class="nav-drawer-header">
+            <div class="nav-drawer-brand">
+              <img src="assets/images/aisha-logo-real.jpg" alt="Aisha" class="nav-drawer-logo">
+              <div class="nav-drawer-title-group">
+                <span class="nav-drawer-title">AISHA FURNITURE</span>
+                <span class="nav-drawer-subtitle">&amp; Electronics &bull; Indi Flagship</span>
+              </div>
+            </div>
+            <button type="button" class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu"
+              onclick="window.closeAishaMobileNav && window.closeAishaMobileNav(event)">&times;</button>
+          </li>
+          <li><a href="index.html" class="nav-link active"
+              onclick="window.closeAishaMobileNav && window.closeAishaMobileNav(event)">Home</a></li>
+          <li><a href="furniture.html" class="nav-link"
+              onclick="window.closeAishaMobileNav && window.closeAishaMobileNav(event)">Explore Furniture</a></li>
+          <li><a href="electronics.html" class="nav-link"
+              onclick="window.closeAishaMobileNav && window.closeAishaMobileNav(event)">Explore Electronics</a></li>
+          <li><a href="luxury.html" class="nav-link"
+              onclick="window.closeAishaMobileNav && window.closeAishaMobileNav(event)">Luxury Collection</a></li>
+          <li><a href="showroom-review.html" class="nav-link"
+              onclick="window.closeAishaMobileNav && window.closeAishaMobileNav(event)">Showroom Review</a></li>
+          <li><a href="about.html" class="nav-link"
+              onclick="window.closeAishaMobileNav && window.closeAishaMobileNav(event)">About Showroom</a></li>
+          <li><a href="contact.html" class="nav-link"
+              onclick="window.closeAishaMobileNav && window.closeAishaMobileNav(event)">Contact &amp; Visit</a></li>
+          <!-- Mobile Social Links -->
+          <li class="nav-mobile-social-item">
+            <div class="nav-mobile-social-title">Official Social Profiles</div>
+            <div class="nav-mobile-social-actions">
+              <a href="https://www.instagram.com/aishafirnitures?vrfl=aXM4azNibnUzaXk0" target="_blank"
+                rel="noopener noreferrer" class="nav-mobile-social-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                </svg>
+                <span>Follow on Instagram (@aishafirnitures)</span>
+              </a>
+              <a href="https://www.facebook.com/share/1KCypr4x1K/" target="_blank" rel="noopener noreferrer"
+                class="nav-mobile-social-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                </svg>
+                <span>Follow on Facebook (Official Page)</span>
+              </a>
+            </div>
+          </li>
+        </ul>
+
+        <!-- Header Actions -->
+        <div class="nav-actions">
+          <button type="button" class="nav-search-btn trigger-search-modal" aria-label="Search Catalogue">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>Search...</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+
+          <!-- Header Official Social Icons -->
+          <div class="nav-social-wrap" aria-label="Official Social Media Links">
+            <a href="https://www.instagram.com/aishafirnitures?vrfl=aXM4azNibnUzaXk0" target="_blank"
+              rel="noopener noreferrer" class="nav-social-btn nav-social-instagram"
+              aria-label="Follow Aisha Furniture &amp; Electronics on Instagram" title="Instagram: @aishafirnitures">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+              </svg>
+            </a>
+            <a href="https://www.facebook.com/share/1KCypr4x1K/" target="_blank" rel="noopener noreferrer"
+              class="nav-social-btn nav-social-facebook"
+              aria-label="Follow Aisha Furniture &amp; Electronics on Facebook"
+              title="Facebook: Official Showroom Page">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+              </svg>
+            </a>
+          </div>
+
+          <a href="https://wa.me/919902403250?text=Hello%20Aisha%20Furniture,%20I%20would%20like%20to%20enquire%20about%20a%20showroom%20visit."
+            target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
+            </svg>
+            <span>WhatsApp Desk</span>
+          </a>
+
+          <!-- Mobile Toggle Button -->
+          <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle mobile menu"
+            aria-expanded="false" onclick="window.toggleAishaMobileNav && window.toggleAishaMobileNav(event)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <!-- ========================================================================
+         1. PREMIUM HERO SECTION
+         ======================================================================== -->
+    <section class="cinematic-hero" id="heroOpening" aria-labelledby="cinematicHeroTitle">
+      <div class="cinematic-hero-bg-wrap" aria-hidden="true">
+        <img src="assets/images/aisha-showroom-hero-bg.jpg"
+          onerror="this.src='https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2400&q=85'"
+          alt="Aisha Luxury Showroom Living Space" class="cinematic-hero-bg-img" fetchpriority="high">
+        <div class="cinematic-hero-overlay"></div>
+        <div class="cinematic-hero-cove-light"></div>
+      </div>
+
+      <div class="container cinematic-hero-container">
+        <!-- Brand Crest with Official Logo & Tagline -->
+        <div class="cinematic-brand-crest">
+          <div class="brand-crest-emblem">
+            <img src="assets/images/aisha-logo-real.jpg" alt="Aisha Furniture &amp; Electronics Official Logo"
+              class="brand-crest-img">
+          </div>
+          <div class="brand-crest-text">
+            <span class="brand-crest-sub">FLAGSHIP SHOWROOM &bull; INDI, KARNATAKA</span>
+            <div class="brand-crest-name">AISHA FURNITURE &amp; ELECTRONICS</div>
+            <div class="brand-crest-tagline">&ldquo;Comfort for Your Home. Technology for Your Life.&rdquo;</div>
+          </div>
+        </div>
+
+        <!-- Main Headline -->
+        <h1 class="cinematic-hero-headline" id="cinematicHeroTitle">
+          <span class="headline-part line-1">MAKE YOUR HOME</span>
+          <span class="headline-part line-2 gold-shimmer">BEAUTIFUL</span>
+        </h1>
+
+        <!-- Supporting Text -->
+        <p class="cinematic-hero-supporting">
+          Discover stylish furniture and modern electronics for every corner of your home.
+        </p>
+
+        <!-- Two Clear Exploration Actions -->
+        <div class="cinematic-hero-actions">
+          <a href="furniture.html" class="btn btn-gold btn-lg cinematic-cta-btn">
+            <span>EXPLORE FURNITURE</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a href="electronics.html" class="btn btn-outline-light btn-lg cinematic-cta-btn">
+            <span>EXPLORE ELECTRONICS</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Showroom Trust Badges -->
+        <div class="cinematic-hero-trust">
+          <div class="hero-trust-item">
+            <div class="trust-stat">500<span>+</span></div>
+            <div class="trust-caption">Showroom Floor Pieces</div>
+          </div>
+          <div class="hero-trust-divider" aria-hidden="true"></div>
+          <div class="hero-trust-item">
+            <div class="trust-stat">2<span>Floors</span></div>
+            <div class="trust-caption">Curated Display Suites</div>
+          </div>
+          <div class="hero-trust-divider" aria-hidden="true"></div>
+          <div class="hero-trust-item">
+            <div class="trust-stat">100<span>%</span></div>
+            <div class="trust-caption">Genuine Brand Warranties</div>
+          </div>
+          <div class="hero-trust-divider" aria-hidden="true"></div>
+          <div class="hero-trust-item">
+            <div class="trust-stat">Indi</div>
+            <div class="trust-caption">Railway Station Road</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         2. SHOWROOM WELCOME & BENTO EXPERIENCE
+         ======================================================================== -->
+    <section class="showroom-welcome-section" id="showroomIntro" aria-labelledby="welcomeTitle">
+      <div class="container">
+        <!-- Heritage Insignia -->
+        <div class="text-center">
+          <div class="heritage-crest-wrap">
+            <span class="heritage-crest-line"></span>
+            <div class="heritage-crest-badge">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+              </svg>
+              <span>FLAGSHIP DESTINATION &bull; INDI, KARNATAKA</span>
+            </div>
+            <span class="heritage-crest-line right"></span>
+          </div>
+
+          <!-- Heroic Balanced Title -->
+          <h2 class="welcome-title-heroic" id="welcomeTitle">
+            Where Timeless <span class="gold-gradient-text">Craftsmanship</span><br>
+            Meets Modern <span class="gold-gradient-text">Innovation</span>
+          </h2>
+
+          <div class="luxury-gem-divider" aria-hidden="true" style="margin-bottom: 1.5rem;">
+            <span class="gem-line"></span>
+            <span class="gem-icon">◆</span>
+            <span class="gem-line right"></span>
+          </div>
+
+          <!-- Editorial Narrative Card -->
+          <div class="welcome-narrative-card">
+            <p class="welcome-narrative-text">
+              Step into Indi&rsquo;s premier physical showroom destination spanning two expansive floors. Designed not
+              as a crowded warehouse aisle, but as a series of fully realized architectural suites &mdash; pairing
+              handcrafted bespoke living collections with certified tier-1 smart electronics and white-glove doorstep
+              delivery.
+            </p>
+            <div class="welcome-narrative-footer">
+              <span>🏛️ Flagship Showroom</span>
+              <span>&bull;</span>
+              <span>📍 Railway Station Road, Indi</span>
+              <span>&bull;</span>
+              <span>✨ 1-on-1 Interior Guidance</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Luxury Bento Stat Cards (2x2 on Mobile, 4-col on Desktop) -->
+        <div class="showroom-bento-grid">
+          <!-- Bento 1: 2 Floors -->
+          <article class="bento-card" aria-label="2-Floor Living Showroom">
+            <div class="bento-card-top">
+              <div class="bento-stat-num">2<span class="bento-stat-unit">Floors</span></div>
+              <div class="bento-icon-emblem" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+              </div>
+            </div>
+            <h3 class="bento-card-title">2-Story Flagship</h3>
+            <p class="bento-card-desc">Fully staged living rooms, dining galleries &amp; bedroom suites in Indi.</p>
+            <div class="bento-chips-list">
+              <span class="bento-chip gold-chip">L1: Living &amp; TV</span>
+              <span class="bento-chip">L2: Bedroom Suites</span>
+            </div>
+          </article>
+
+          <!-- Bento 2: 500+ Designs -->
+          <article class="bento-card" aria-label="500+ Curated Designs">
+            <div class="bento-card-top">
+              <div class="bento-stat-num">500<span class="bento-stat-unit">+</span></div>
+              <div class="bento-icon-emblem" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 9V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v2"></path>
+                  <rect x="2" y="9" width="20" height="9" rx="2"></rect>
+                  <path d="M4 18v2"></path>
+                  <path d="M20 18v2"></path>
+                </svg>
+              </div>
+            </div>
+            <h3 class="bento-card-title">Curated Designs</h3>
+            <p class="bento-card-desc">Chesterfield sofas, hydraulic beds, marble dining &amp; solid teakwood.</p>
+            <div class="bento-chips-list">
+              <span class="bento-chip gold-chip">Solid Teakwood</span>
+              <span class="bento-chip">Luxury Sofas</span>
+            </div>
+          </article>
+
+          <!-- Bento 3: 100% Genuine -->
+          <article class="bento-card" aria-label="100% Genuine Brand Electronics">
+            <div class="bento-card-top">
+              <div class="bento-stat-num">100<span class="bento-stat-unit">%</span></div>
+              <div class="bento-icon-emblem" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+            </div>
+            <h3 class="bento-card-title">Authorized Brands</h3>
+            <p class="bento-card-desc">Official warranty on 4K OLED TVs, multi-door refrigerators &amp; appliances.</p>
+            <div class="bento-chips-list">
+              <span class="bento-chip gold-chip">Sony &bull; LG &bull; Haier</span>
+              <span class="bento-chip">Official Warranty</span>
+            </div>
+          </article>
+
+          <!-- Bento 4: Open 7 Days -->
+          <article class="bento-card" aria-label="Open 7 Days a Week">
+            <div class="bento-card-top">
+              <div class="bento-stat-num">7<span class="bento-stat-unit">Days</span></div>
+              <div class="bento-icon-emblem" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+            </div>
+            <h3 class="bento-card-title">Open Every Day</h3>
+            <p class="bento-card-desc">10:00 AM &ndash; 9:00 PM with free parking and personalized stylists.</p>
+            <div class="bento-chips-list">
+              <span class="bento-chip green-chip"><span class="live-green-pulse"></span> Open Today</span>
+              <span class="bento-chip">10:00 AM &ndash; 9:00 PM</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Showroom VIP / Virtual Tour Experience Ribbon -->
+        <div class="showroom-vip-strip" role="region" aria-label="Showroom Experience and Virtual Video Walkthrough">
+          <div class="vip-strip-left">
+            <div class="vip-strip-play-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+            </div>
+            <div>
+              <div class="vip-strip-kicker">★ 4.9/5 RATED &bull; SHOWROOM &amp; PRODUCTS REVIEW</div>
+              <h3 class="vip-strip-title">Tour Aisha Showroom &amp; In-Depth Products Review</h3>
+              <p class="vip-strip-desc">Experience an authentic photographic walkthrough of our 2-floor Indi showroom
+                with 38 real photos, solid handcrafted teakwood doors, luxury sofas, and verified electronics.</p>
+            </div>
+          </div>
+          <div class="vip-strip-actions">
+            <a href="showroom-review.html" class="btn btn-gold btn-sm" aria-label="Watch Showroom and Products Review">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              <span>Watch Showroom Review</span>
+            </a>
+            <a href="https://wa.me/919902403250?text=Hi%20Aisha%20Furniture,%20I%20would%20like%20a%20live%20video%20tour%20of%20your%20Indi%20showroom%20and%20product%20reviews."
+              target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm"
+              aria-label="Request Live Video Tour on WhatsApp">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.299.144.347.491 1.2.534 1.287.043.087.072.188.014.303-.058.116-.087.188-.173.289l-.26.303c-.087.087-.177.181-.076.355.101.173.449.741.964 1.2.662.591 1.221.774 1.394.86.173.086.275.072.376-.044.101-.116.433-.506.549-.679.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.824z" />
+              </svg>
+              <span>Request Video Tour</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         3. TWO MAIN EXPLORATION SECTIONS (FURNITURE & ELECTRONICS)
+         ======================================================================== -->
+    <section class="exploration-section" id="exploreCollections" aria-labelledby="explorationTitle">
+      <div class="container">
+        <div class="section-header text-center"
+          style="max-width: 760px; margin: 0 auto clamp(1.5rem, 3vw, 2.8rem) auto;">
+          <span class="welcome-eyebrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              aria-hidden="true">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+              </polygon>
+            </svg>
+            CURATED SHOWROOM DEPARTMENTS
+          </span>
+          <h2 class="section-title" id="explorationTitle">
+            Explore Our Flagship Collections
+          </h2>
+          <div class="luxury-gem-divider" aria-hidden="true">
+            <span class="gem-line"></span>
+            <span class="gem-icon">◆</span>
+            <span class="gem-line right"></span>
+          </div>
+          <p class="section-intro">
+            Choose a department below to browse the complete catalogue with technical specifications, authentic showroom
+            photos, and direct WhatsApp concierge assistance.
+          </p>
+        </div>
+
+        <div class="exploration-grid">
+          <!-- CARD 1 — EXPLORE FURNITURE -->
+          <article class="showcase-card" onclick="window.location.href='furniture.html'" role="region"
+            aria-label="Explore Furniture Collection">
+            <div class="showcase-image-wrap">
+              <img src="assets/images/furniture-explore-hero.jpg" alt="Aisha Luxury Furniture Showroom Living Room"
+                class="showcase-img" loading="eager" width="1200" height="750">
+              <div class="showcase-image-badges">
+                <span class="showcase-badge-pill">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                  </svg>
+                  Curated Showroom Designs
+                </span>
+                <span class="showcase-badge-pill luxury-pill">
+                  Bespoke Craftsmanship
+                </span>
+              </div>
+            </div>
+            <div class="showcase-card-body">
+              <span class="showcase-category-tag">LIVING &bull; BEDROOM &bull; DINING &bull; TEAKWOOD</span>
+              <h3 class="showcase-card-title">Explore Furniture</h3>
+              <p class="showcase-card-desc">
+                Discover elegant furniture designed for comfort, beauty and everyday living. Handcrafted luxury sofas,
+                hydraulic beds, and marble dining sets.
+              </p>
+
+              <div class="showcase-quick-chips">
+                <span class="showcase-chip-item">🛋️ Modular Sofas</span>
+                <span class="showcase-chip-item">🛏️ Hydraulic Storage Beds</span>
+                <span class="showcase-chip-item">🪑 Italian Marble Dining</span>
+                <span class="showcase-chip-item">🚪 Solid Teakwood Doors</span>
+              </div>
+              <div class="showcase-card-footer">
+                <div class="showcase-meta-row">
+                  <span class="showcase-meta-pill">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                    </svg>
+                    <span>Level 1 &amp; 2 Showroom Displays</span>
+                  </span>
+                  <span class="showcase-meta-badge">Indi Flagship</span>
+                </div>
+                <a href="furniture.html" class="showcase-cta-btn" aria-label="Explore Furniture Collection">
+                  <span>Explore Collection</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 2 — EXPLORE ELECTRONICS -->
+          <article class="showcase-card" onclick="window.location.href='electronics.html'" role="region"
+            aria-label="Explore Electronics Collection">
+            <div class="showcase-image-wrap">
+              <img src="assets/images/electronics-explore-hero.jpg"
+                alt="Aisha Electronics 4K OLED Smart TVs & Smart Appliances Wing" class="showcase-img" loading="eager"
+                width="1200" height="750">
+              <div class="showcase-image-badges">
+                <span class="showcase-badge-pill">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M21 16.5c0 .83-.67 1.5-1.5 1.5h-15c-.83 0-1.5-.67-1.5-1.5v-11c0-.83.67-1.5 1.5-1.5h15c.83 0 1.5.67 1.5 1.5v11z" />
+                  </svg>
+                  Certified Tier-1 Brands
+                </span>
+                <span class="showcase-badge-pill gold-pill">
+                  Brand Warranty
+                </span>
+              </div>
+            </div>
+            <div class="showcase-card-body">
+              <span class="showcase-category-tag">4K SMART TVS &bull; REFRIGERATORS &bull; HOME APPLIANCES</span>
+              <h3 class="showcase-card-title">Explore Electronics</h3>
+              <p class="showcase-card-desc">
+                Explore modern televisions, refrigerators and home appliances. Cinema OLED displays, smart
+                refrigerators, and home entertainment.
+              </p>
+
+              <div class="showcase-quick-chips">
+                <span class="showcase-chip-item">📺 85" 4K OLED TVs</span>
+                <span class="showcase-chip-item">❄️ Multi-Door Smart Fridges</span>
+                <span class="showcase-chip-item">🔊 Dolby Atmos Soundbars</span>
+                <span class="showcase-chip-item">⚡ AI Inverter Washers</span>
+              </div>
+              <div class="showcase-card-footer">
+                <div class="showcase-meta-row">
+                  <span class="showcase-meta-pill">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                    <span>Official Brand Authorizations</span>
+                  </span>
+                  <span class="showcase-meta-badge">100% Genuine</span>
+                </div>
+                <a href="electronics.html" class="showcase-cta-btn" aria-label="Explore Electronics Collection">
+                  <span>Explore Collection</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         4. SHOWROOM VISIT & CONCIERGE DESK (LUXURY REDESIGN)
+         ======================================================================== -->
+    <section class="contact-enquiry-section" id="showroomContact" aria-labelledby="contactTitle">
+      <div class="container">
+        <!-- Header with Luxury Crest & Balanced Typography -->
+        <div class="contact-header-wrap">
+          <span class="welcome-eyebrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            PHYSICAL SHOWROOM IN INDI
+          </span>
+          <h2 class="section-title" id="contactTitle">
+            Visit Our Showroom or Chat with Us
+          </h2>
+          <div class="luxury-gem-divider" aria-hidden="true">
+            <span class="gem-line"></span>
+            <span class="gem-icon">◆</span>
+            <span class="gem-line right"></span>
+          </div>
+          <p class="section-intro">
+            Experience the textures, sit on the luxury sofas, and see high-definition displays in person. Our
+            consultation team is available 7 days a week.
+          </p>
+        </div>
+
+        <!-- 3 Luxury Showroom Cards -->
+        <div class="contact-card-grid">
+          <!-- Card 1: Showroom Location -->
+          <article class="contact-info-card" aria-label="Showroom Location">
+            <div class="contact-card-top">
+              <div class="contact-icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <div class="contact-kicker-group">
+                <span class="contact-card-kicker">Flagship Destination</span>
+                <h3 class="contact-card-title">Showroom Location</h3>
+              </div>
+            </div>
+
+            <p class="contact-card-text">
+              Railway Station Road, Near Mahaveer Circle,<br>
+              <strong>Indi, Vijayapura &ndash; 586209</strong>, Karnataka
+            </p>
+
+            <div class="contact-pills-row">
+              <span class="contact-pill-tag gold-pill">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                </svg>
+                Two-Story Flagship Floor
+              </span>
+              <span class="contact-pill-tag">
+                Free Parking &amp; Valet
+              </span>
+            </div>
+
+            <a href="https://maps.google.com/?q=Aisha+Furniture+Indi+Karnataka" target="_blank"
+              rel="noopener noreferrer" class="contact-card-btn btn-outline-gold-card">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+              <span>Get Showroom Directions</span>
+            </a>
+          </article>
+
+          <!-- Card 2: Showroom Timings -->
+          <article class="contact-info-card" aria-label="Showroom Timings">
+            <div class="contact-card-top">
+              <div class="contact-icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div class="contact-kicker-group">
+                <span class="contact-card-kicker">Open 7 Days a Week</span>
+                <h3 class="contact-card-title">Showroom Timings</h3>
+              </div>
+            </div>
+
+            <div class="contact-timing-badge-box">
+              <div class="timing-big-time">10:00 AM &ndash; 9:00 PM</div>
+              <div class="timing-big-days">Monday to Sunday &bull; Open Every Day</div>
+            </div>
+
+            <div class="contact-pills-row">
+              <span class="contact-pill-tag green-pill">
+                <span class="live-green-pulse" aria-hidden="true"></span>
+                Open Today
+              </span>
+              <span class="contact-pill-tag">
+                Walk-Ins Welcome
+              </span>
+            </div>
+
+            <a href="tel:+919902403250" class="contact-card-btn btn-outline-gold-card">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                </path>
+              </svg>
+              <span>Call Showroom (+91 9902403250)</span>
+            </a>
+          </article>
+
+          <!-- Card 3: Instant WhatsApp Desk (Featured) -->
+          <article class="contact-info-card featured-card" aria-label="Instant WhatsApp Concierge Desk">
+            <div class="contact-card-top">
+              <div class="contact-icon-box whatsapp-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
+                </svg>
+              </div>
+              <div class="contact-kicker-group">
+                <span class="contact-card-kicker whatsapp-kicker">Instant Concierge</span>
+                <h3 class="contact-card-title">Instant WhatsApp Desk</h3>
+              </div>
+            </div>
+
+            <p class="contact-card-text">
+              Direct connection to our Indi showroom staff for live photos, instant pricing, discounts, and custom
+              orders.
+            </p>
+
+            <div class="contact-pills-row">
+              <span class="contact-pill-tag green-pill">
+                <span class="live-green-pulse" aria-hidden="true"></span>
+                Staff Online &bull; Quick Reply
+              </span>
+              <span class="contact-pill-tag">
+                Live Photos on Request
+              </span>
+            </div>
+
+            <a href="https://wa.me/919902403250?text=Hello%20Aisha%20Furniture,%20I%20would%20like%20to%20enquire%20about%20visiting%20your%20showroom%20and%20product%20details."
+              target="_blank" rel="noopener noreferrer" class="contact-card-btn btn-whatsapp-card">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
+              </svg>
+              <div class="btn-whatsapp-content">
+                <span class="btn-whatsapp-title">Chat with Showroom Concierge</span>
+                <span class="btn-whatsapp-subtitle">+91 9902403250</span>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       11. PROFESSIONAL FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <!-- Col 1: Brand & Showroom Credential -->
+        <div class="footer-brand">
+          <div class="footer-brand-header">
+            <img src="assets/images/aisha-logo-real.jpg" alt="Aisha Official Logo" class="footer-official-logo">
+            <div class="brand-text-wrap">
+              <div class="brand-title">AISHA<span>.</span></div>
+              <div class="brand-sub">Furniture &bull; Electronics &bull; Indi</div>
+            </div>
+          </div>
+          <p class="footer-desc">
+            Aisha Furniture &amp; Electronics is an established physical showroom destination in Indi, Vijayapura. We
+            pair handcrafted luxury furniture with certified tier-1 home electronics and personalized white-glove
+            service.
+          </p>
+          <div style="font-size: var(--text-xs); color: var(--color-gold-light);">
+            Railway Station Road, Near Mahaveer Circle, Indi, Vijayapura – 586209
+          </div>
+        </div>
+
+        <!-- Col 2: Furniture Directory -->
+        <div>
+          <h4 class="footer-heading">Furniture Collections</h4>
+          <ul class="footer-nav">
+            <li><a href="furniture.html?cat=living-room" class="footer-nav-link">Living Room (26 Subcategories)</a></li>
+            <li><a href="furniture.html?cat=bedroom" class="footer-nav-link">Bedroom Sanctuaries</a></li>
+            <li><a href="furniture.html?cat=dining-room" class="footer-nav-link">Marble Dining Suites</a></li>
+            <li><a href="luxury.html" class="footer-nav-link">Luxury Designer Series</a></li>
+            <li><a href="furniture.html?cat=office" class="footer-nav-link">Executive Office Furniture</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Electronics Directory -->
+        <div>
+          <h4 class="footer-heading">Electronics Gallery</h4>
+          <ul class="footer-nav">
+            <li><a href="electronics.html?cat=televisions-home-entertainment" class="footer-nav-link">Sony OLED &amp;
+                BRAVIA XR</a></li>
+            <li><a href="electronics.html?cat=televisions-home-entertainment" class="footer-nav-link">Samsung Neo QLED
+                8K</a></li>
+            <li><a href="electronics.html?cat=refrigerators" class="footer-nav-link">LG InstaView French Door</a></li>
+            <li><a href="electronics.html?cat=kitchen-appliances" class="footer-nav-link">Bosch Built-In Ovens</a></li>
+            <li><a href="electronics.html?cat=washing-machines" class="footer-nav-link">AI Inverter Washers</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Showroom Hours & Location -->
+        <div>
+          <h4 class="footer-heading">Showroom Visit</h4>
+          <div class="footer-showroom-details">
+            <div class="showroom-info-item">
+              <span class="showroom-info-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </span>
+              <span>Railway Station Road,<br>Near Mahaveer Circle, Indi,<br>Vijayapura – 586209, Karnataka</span>
+            </div>
+            <div class="showroom-info-item">
+              <span class="showroom-info-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </span>
+              <span>Monday to Sunday<br>10:00 AM – 9:00 PM</span>
+            </div>
+            <div class="showroom-info-item">
+              <span class="showroom-info-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
+                </svg>
+              </span>
+              <span>WhatsApp / Call:<br><strong>+91 9902403250</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 5: Connect With Us -->
+        <div class="footer-connect-col">
+          <h4 class="footer-heading">Connect With Us</h4>
+          <p class="footer-connect-desc">
+            Follow our verified showroom pages for fresh collections, festive electronics offers, and interior styling
+            inspirations.
+          </p>
+          <div class="footer-social-links">
+            <a href="https://www.instagram.com/aishafirnitures?vrfl=aXM4azNibnUzaXk0" target="_blank"
+              rel="noopener noreferrer" class="footer-social-item instagram"
+              aria-label="Follow Aisha Furniture on Instagram">
+              <span class="footer-social-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                </svg>
+              </span>
+              <div class="footer-social-text">
+                <span class="footer-social-label">Follow us on Instagram</span>
+                <span class="footer-social-sub">@aishafirnitures</span>
+              </div>
+            </a>
+            <a href="https://www.facebook.com/share/1KCypr4x1K/" target="_blank" rel="noopener noreferrer"
+              class="footer-social-item facebook" aria-label="Follow Aisha Furniture on Facebook">
+              <span class="footer-social-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                </svg>
+              </span>
+              <div class="footer-social-text">
+                <span class="footer-social-label">Follow us on Facebook</span>
+                <span class="footer-social-sub">Official Showroom Page</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 Aisha Furniture &amp; Electronics. All rights reserved. Physical showroom catalogue.
+        </div>
+        <div class="footer-legal-links">
+          <a href="luxury.html">Luxury Collection</a>
+          <a href="new-arrivals.html">New Arrivals</a>
+          <a href="offers.html">Offers</a>
+          <a href="about.html">About Showroom</a>
+          <a href="contact.html">Locate Us</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       12. MODALS & INTERACTIVE OVERLAYS
+       ======================================================================== -->
+
+  <!-- A. WHATSAPP ENQUIRY MODAL -->
+  <div class="modal-overlay" id="enquiryModal" role="dialog" aria-modal="true" aria-labelledby="enquiryModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close-btn" aria-label="Close modal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-header">
+        <span class="badge badge-gold" style="margin-bottom: 0.5rem;">Showroom Direct Enquiry</span>
+        <h3 class="form-title" id="enquiryModalTitle">Enquire via WhatsApp</h3>
+        <p class="section-subtitle" style="font-size: var(--text-xs); margin-bottom: 0;">
+          Connect with our showroom inventory desk for availability, finish swatches, and quotation.
+        </p>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-product-box">
+          <img src="" alt="" class="modal-product-img">
+          <div>
+            <div class="modal-product-cat"></div>
+            <div class="modal-product-title"></div>
+            <div class="modal-product-sku"></div>
+            <div class="modal-product-status badge badge-stock" style="margin-top: 0.25rem; font-size: 0.65rem;"></div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.25rem;">
+          <label class="form-label">Pre-Formatted WhatsApp Message:</label>
+          <textarea class="form-control modal-message-preview" style="min-height: 90px;"></textarea>
+        </div>
+
+        <div
+          style="background-color: var(--color-bg-base); padding: 0.75rem 1rem; border-radius: var(--radius-sm); border: 1px dashed var(--color-gold); margin-bottom: 1.25rem; font-size: 0.75rem; color: var(--color-text-secondary);">
+          <strong>Showroom WhatsApp:</strong> Direct connection to <strong>+91 9902403250</strong> (Showroom Concierge
+          Desk, Indi, Karnataka).
+        </div>
+
+        <div class="modal-btn-row">
+          <button type="button" class="btn btn-whatsapp" id="modalSendWaBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
+            </svg>
+            Send via WhatsApp (+91 9902403250)
+          </button>
+          <button type="button" class="btn btn-outline" id="modalCopyMsgBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            Copy Text
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B. QUICK VIEW SPECIFICATIONS MODAL -->
+  <div class="modal-overlay" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+    <div class="modal-card" style="max-width: 820px;">
+      <button type="button" class="modal-close-btn" aria-label="Close modal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-body">
+        <div class="quickview-container">
+          <div class="quickview-gallery">
+            <img src="" alt="" id="qvImg">
+          </div>
+
+          <div class="quickview-info">
+            <span class="quickview-cat" id="qvCategory"></span>
+            <h3 class="quickview-title" id="qvTitle"></h3>
+            <span class="quickview-sku" id="qvSku"></span>
+            <p class="quickview-desc" id="qvDescription"></p>
+
+            <table class="quickview-specs-table">
+              <tbody>
+                <tr>
+                  <td>Dimensions / Screen</td>
+                  <td id="qvDimensions"></td>
+                </tr>
+                <tr>
+                  <td>Materials &amp; Build</td>
+                  <td id="qvMaterial"></td>
+                </tr>
+                <tr>
+                  <td>Finish / Color</td>
+                  <td id="qvFinish"></td>
+                </tr>
+                <tr>
+                  <td>Warranty &amp; Service</td>
+                  <td id="qvWarranty"></td>
+                </tr>
+                <tr>
+                  <td>Showroom Floor Status</td>
+                  <td id="qvStatus"></td>
+                </tr>
+                <tr>
+                  <td>Offer Privilege</td>
+                  <td id="qvOffer" style="color: var(--color-gold-hover); font-weight: 600;"></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="quickview-actions">
+              <div class="card-price-status">
+                <span class="price-status-label">Showroom Pricing</span>
+                <span class="price-status-value">Price on Request</span>
+              </div>
+              <button type="button" class="btn btn-whatsapp" id="qvEnquireBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
+                </svg>
+                Enquire on WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C. LIVE SEARCH OVERLAY MODAL -->
+  <div class="modal-overlay" id="searchModal" role="dialog" aria-modal="true" aria-label="Search Showroom Catalogue">
+    <div class="search-modal-box">
+      <div class="search-input-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="catalogSearchInput" class="search-input-field"
+          placeholder="Search furniture collections, OLED TVs, refrigerators, SKUs..." autocomplete="off">
+        <button type="button" class="btn-icon modal-backdrop-close" aria-label="Close search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="search-results-tray" id="searchResultsTray">
+        <p style="padding: 1.5rem; text-align: center; color: var(--color-text-muted); font-size: var(--text-sm);">
+          Type at least 2 characters to search showroom displays...
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/919902403250?text=Hello%20Aisha%20Furniture,%20I%20am%20browsing%20your%20showroom%20website%20and%20would%20like%20assistance."
+    target="_blank" rel="noopener" class="floating-wa-btn" aria-label="Connect with Showroom Concierge on WhatsApp">
+    <div class="floating-wa-pulse" aria-hidden="true"></div>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+      <path
+        d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
+    </svg>
+    <span class="floating-wa-label">WhatsApp Concierge</span>
+  </a>
+
+  <!-- ========================================================================
+       SHOWROOM PHOTOGRAPHY LIGHTBOX MODAL
+       Full-Screen High-Resolution Gallery Viewer with Controls & Filmstrip
+       ======================================================================== -->
+  <div class="showroom-lightbox" id="showroomLightbox" role="dialog" aria-modal="true"
+    aria-label="Showroom Photo Preview" style="display: none;">
+    <div class="showroom-lightbox-backdrop" id="showroomLightboxBackdrop"></div>
+
+    <div class="showroom-lightbox-dialog">
+      <!-- Lightbox Header Bar -->
+      <div class="showroom-lightbox-header">
+        <div class="showroom-lightbox-meta">
+          <span class="lightbox-badge" id="lightboxCategoryBadge">Showroom Ambience</span>
+          <span class="lightbox-counter">
+            Photo <span id="lightboxCurrentNum">01</span> / <span id="lightboxTotalNum">38</span>
+          </span>
+        </div>
+        <div class="showroom-lightbox-controls">
+          <button type="button" class="lightbox-btn" id="lightboxFullscreenBtn" title="Toggle Fullscreen"
+            aria-label="Toggle Fullscreen">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+          </button>
+          <button type="button" class="lightbox-btn lightbox-close-btn" id="lightboxCloseBtn"
+            title="Close Lightbox (Esc)" aria-label="Close Lightbox">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Central Image Stage with Prev/Next Navigation -->
+      <div class="showroom-lightbox-stage">
+        <button type="button" class="lightbox-nav-btn lightbox-prev-btn" id="lightboxPrevBtn"
+          aria-label="Previous photograph">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="showroom-lightbox-img-wrap" id="lightboxImgWrap">
+          <img src="" alt="" id="lightboxMainImage" class="showroom-lightbox-img">
+        </div>
+
+        <button type="button" class="lightbox-nav-btn lightbox-next-btn" id="lightboxNextBtn"
+          aria-label="Next photograph">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Bottom Caption Bar -->
+      <div class="showroom-lightbox-caption">
+        <div class="lightbox-caption-text">
+          <h4 class="lightbox-caption-title" id="lightboxCaptionTitle">Grand Showroom Interior &amp; Mezzanine Level
+          </h4>
+          <p class="lightbox-caption-desc" id="lightboxCaptionDesc">Panoramic view of Aisha Furniture flagship floor
+            featuring official brand banners, staircase, and lounge galleries.</p>
+        </div>
+        <a href="#" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm lightbox-enquire-btn"
+          id="lightboxEnquireBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
+          </svg>
+          <span>Enquire on WhatsApp</span>
+        </a>
+      </div>
+
+      <!-- Interactive Filmstrip / Thumbnails Bar -->
+      <div class="showroom-lightbox-filmstrip" id="lightboxFilmstrip" aria-label="Photo thumbnails">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="js/products-data.js?v=9.8"></script>
+  <script src="js/new-arrivals-data.js?v=9.8"></script>
+  <script src="js/enquiry.js?v=9.8"></script>
+  <script src="js/main.js?v=9.8"></script>
+  <script src="js/cinematic-doors.js?v=9.8"></script>
+</body>
+
+</html>

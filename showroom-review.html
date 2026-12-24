@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Aisha Furniture &amp; Electronics &bull; Showroom &amp; Products Review</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/aisha-logo-real.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cinzel:wght@600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #D4AF37;
+      --gold-light: #FFF0B2;
+      --gold-dark: #8A6836;
+      --gold-gradient: linear-gradient(135deg, #FFF0B2 0%, #D4AF37 50%, #9B7829 100%);
+      --bg: #07080B;
+      --bg-card: rgba(16, 19, 28, 0.94);
+      --bg-card-hover: rgba(22, 27, 39, 0.98);
+      --border-gold: rgba(212, 175, 55, 0.35);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text: #FAF8F5;
+      --text-muted: #ACA8A0;
+      --success: #25D366;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: clamp(12px, 3vw, 24px);
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 60%),
+        radial-gradient(circle at 10% 90%, rgba(138, 104, 54, 0.09) 0%, transparent 50%);
+    }
+
+    /* Top Navigation Header */
+    .top-nav {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+      padding: 10px 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .nav-brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      object-fit: cover;
+    }
+
+    .nav-brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-brand-title {
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .nav-brand-sub {
+      font-size: 9px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .nav-link-btn:hover {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    /* Main Page Header */
+    .review-header {
+      text-align: center;
+      margin-bottom: 2rem;
+      max-width: 900px;
+    }
+
+    .review-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.85rem;
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.18);
+    }
+
+    .review-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      color: #FFF;
+      line-height: 1.2;
+      margin-bottom: 0.6rem;
+    }
+
+    .review-title span {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .review-subtitle {
+      font-size: clamp(0.9rem, 1.8vw, 1.05rem);
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto 1.25rem;
+      line-height: 1.55;
+    }
+
+    .highlights-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 0.5rem;
+    }
+
+    .highlight-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 11px;
+      color: #EDE8DF;
+    }
+
+    /* Main Showcase Section (Cinematic Player) */
+    .cinematic-player-section {
+      width: 100%;
+      max-width: 1120px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: clamp(14px, 2.5vw, 28px);
+      box-shadow: 
+        0 25px 70px rgba(0, 0, 0, 0.9),
+        0 0 50px rgba(212, 175, 55, 0.1);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      margin-bottom: 2.5rem;
+    }
+
+    .player-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .player-chapter-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .player-counter {
+      font-size: 11px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .player-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .player-icon-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .player-icon-btn:hover {
+      background: rgba(212, 175, 55, 0.15);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .player-icon-btn.active {
+      background: var(--gold-gradient);
+      color: #0E0B05;
+      font-weight: 700;
+      border-color: var(--gold);
+    }
+
+    /* Main Player Screen Frame */
+    .player-screen-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      max-height: 580px;
+      background: #000;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid rgba(212, 175, 55, 0.4);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 768px) {
+      .player-screen-frame {
+        aspect-ratio: 4 / 3;
+        max-height: 420px;
+      }
+    }
+
+    .player-image {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #060709;
+      transition: opacity 0.35s ease, transform 6s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .player-image.zooming {
+      transform: scale(1.04);
+    }
+
+    .player-watermark {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      backdrop-filter: blur(8px);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    .player-overlay-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 20px;
+      transition: all 0.25s ease;
+      z-index: 5;
+    }
+
+    .player-overlay-nav-btn:hover {
+      background: var(--gold-gradient);
+      color: #0E0B05;
+      border-color: var(--gold);
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .player-overlay-prev { left: 14px; }
+    .player-overlay-next { right: 14px; }
+
+    /* Progress Bar */
+    .player-progress-bar-wrap {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      position: relative;
+      margin-top: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .player-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--gold-gradient);
+      transition: width 0.1s linear;
+      box-shadow: 0 0 8px rgba(212, 175, 55, 0.8);
+    }
+
+    /* Player Live Info Card */
+    .player-live-card {
+      margin-top: 14px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: clamp(14px, 2vw, 20px);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (max-width: 680px) {
+      .player-live-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .live-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .live-rating-stars {
+      color: #FFC107;
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    .live-category-badge {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid var(--border-gold);
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .live-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      font-weight: 700;
+      color: #FFF;
+      margin-bottom: 6px;
+    }
+
+    .live-review-text {
+      font-size: 13px;
+      color: #DDD8CE;
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+
+    .live-specs-text {
+      font-size: 11px;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 6px 10px;
+      border-radius: 8px;
+      border-left: 3px solid var(--gold);
+      font-family: monospace;
+      word-break: break-word;
+    }
+
+    .live-action-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 190px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      border: none;
+      white-space: nowrap;
+    }
+
+    .btn-gold {
+      background: var(--gold-gradient);
+      color: #110E0A;
+      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.35);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(212, 175, 55, 0.55);
+    }
+
+    .btn-whatsapp {
+      background: #25D366;
+      color: #FFF;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
+    }
+
+    .btn-whatsapp:hover {
+      background: #1EBE5D;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.45);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FAF8F5;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--gold);
+    }
+
+    /* Filmstrip Thumbnails Row */
+    .filmstrip-container {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .filmstrip-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .filmstrip-scroller {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold) rgba(255, 255, 255, 0.05);
+    }
+
+    .filmstrip-scroller::-webkit-scrollbar {
+      height: 6px;
+    }
+    .filmstrip-scroller::-webkit-scrollbar-thumb {
+      background: var(--gold);
+      border-radius: 999px;
+    }
+
+    .filmstrip-thumb {
+      flex: 0 0 90px;
+      height: 60px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      position: relative;
+      background: #000;
+      transition: all 0.2s ease;
+    }
+
+    .filmstrip-thumb:hover {
+      transform: translateY(-2px);
+      border-color: rgba(212, 175, 55, 0.6);
+    }
+
+    .filmstrip-thumb.active {
+      border-color: var(--gold);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+      transform: scale(1.05);
+    }
+
+    .filmstrip-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Category Filter Tabs Section */
+    .review-catalogue-section {
+      width: 100%;
+      max-width: 1120px;
+      margin-bottom: 2.5rem;
+    }
+
+    .catalogue-section-header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .catalogue-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+      color: #FFF;
+      margin-bottom: 0.4rem;
+    }
+
+    .catalogue-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .category-filter-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
+    }
+
+    .category-tab-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .category-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFF;
+    }
+
+    .category-tab-btn.active {
+      background: var(--gold-gradient);
+      color: #0E0B05;
+      font-weight: 700;
+      border-color: var(--gold);
+      box-shadow: 0 2px 10px rgba(212, 175, 55, 0.35);
+    }
+
+    /* Review Cards Grid */
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 480px) {
+      .review-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .review-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .review-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7), 0 0 20px rgba(212, 175, 55, 0.15);
+    }
+
+    .review-card-media {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      background: #000;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .review-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .review-card:hover .review-card-media img {
+      transform: scale(1.05);
+    }
+
+    .review-card-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(0, 0, 0, 0.75);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      backdrop-filter: blur(6px);
+    }
+
+    .review-card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .review-card-rating-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .card-stars {
+      color: #FFC107;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .card-verified-tag {
+      font-size: 9px;
+      color: #55E68C;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .review-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFF;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .review-card-text {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 12px;
+      flex-grow: 1;
+    }
+
+    .review-card-specs {
+      font-size: 10px;
+      color: var(--gold-light);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 6px;
+      padding: 6px 8px;
+      margin-bottom: 12px;
+      line-height: 1.4;
+      font-family: monospace;
+    }
+
+    .review-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .review-card-actions .btn {
+      flex: 1;
+      padding: 9px 12px;
+      font-size: 11px;
+    }
+
+    /* Showroom Trust & Verdict Section */
+    .verdict-section {
+      width: 100%;
+      max-width: 1120px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(16, 19, 28, 0.95) 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: clamp(20px, 3vw, 36px);
+      margin-bottom: 2.5rem;
+    }
+
+    .verdict-header {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .verdict-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 2.5vw, 2.1rem);
+      font-weight: 800;
+      color: #FFF;
+      margin-bottom: 0.5rem;
+    }
+
+    .verdict-score-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      background: rgba(212, 175, 55, 0.2);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      color: var(--gold-light);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 1.5rem;
+    }
+
+    .verdict-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .verdict-box h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .verdict-box p {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Concierge Footer Desk */
+    .concierge-desk-banner {
+      width: 100%;
+      max-width: 1120px;
+      background: rgba(16, 19, 28, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 2rem;
+    }
+
+    .concierge-left {
+      max-width: 600px;
+    }
+
+    .concierge-left h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: #FFF;
+      margin-bottom: 4px;
+    }
+
+    .concierge-left p {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .concierge-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Page Footer */
+    .page-footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-top: 1rem;
+      padding-bottom: 2rem;
+    }
+
+    .page-footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    /* Lightbox Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content-box {
+      max-width: 880px;
+      width: 100%;
+      background: #0E1017;
+      border: 1.5px solid var(--border-gold);
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.9);
+      animation: modalFadeIn 0.25s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.7);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #FFF;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .modal-img-wrap {
+      width: 100%;
+      max-height: 480px;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-img-wrap img {
+      max-width: 100%;
+      max-height: 480px;
+      object-fit: contain;
+    }
+
+    .modal-info-bar {
+      padding: 18px 22px;
+    }
+
+    @media (max-width: 680px) {
+      .top-nav {
+        flex-direction: column;
+        border-radius: 18px;
+        padding: 12px;
+      }
+      .concierge-desk-banner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .concierge-right {
+        justify-content: stretch;
+      }
+      .concierge-right .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <nav class="top-nav" aria-label="Main Navigation">
+    <a href="index.html" class="nav-brand">
+      <img src="assets/images/aisha-logo-real.jpg" alt="Aisha Furniture &amp; Electronics Emblem">
+      <div class="nav-brand-text">
+        <span class="nav-brand-title">AISHA FURNITURE &amp; ELECTRONICS</span>
+        <span class="nav-brand-sub">FLAGSHIP SHOWROOM &bull; INDI, VIJAYAPURA</span>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <a href="index.html" class="nav-link-btn">🏠 Showroom Home</a>
+      <a href="furniture.html" class="nav-link-btn">🛋️ Furniture (0)</a>
+      <a href="electronics.html" class="nav-link-btn">⚡ Electronics (0)</a>
+      <a href="https://wa.me/919902403250?text=Hi%20Aisha%20Furniture,%20I%20am%20viewing%20your%20showroom%20reviews%20and%20need%20assistance."
+         target="_blank" rel="noopener noreferrer" class="nav-link-btn" style="background: rgba(37,211,102,0.15); border-color: rgba(37,211,102,0.3); color: #55E68C;">
+        💬 WhatsApp Desk
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Review Header -->
+  <header class="review-header">
+    <div class="review-pill">
+      <span>★ 4.9/5 RATED</span>
+      <span>&bull;</span>
+      <span>AUTHENTIC SHOWROOM &amp; PRODUCTS REVIEW</span>
+    </div>
+    <h1 class="review-title">INSIDE OUR <span>FLAGSHIP SHOWROOM</span></h1>
+    <p class="review-subtitle">
+      Take an authentic photographic tour of our 2-floor showroom in Indi, Karnataka. Reviewing our real handcrafted solid teakwood doors, Italian-finish velvet sofas, hydraulic storage beds, and genuine tier-1 brand electronics.
+    </p>
+    <div class="highlights-row">
+      <span class="highlight-chip">🏛️ 2 Expansive Floors</span>
+      <span class="highlight-chip">🌲 100% Solid Seasoned Teak</span>
+      <span class="highlight-chip">🛋️ Curated Designs</span>
+      <span class="highlight-chip">⚡ Sony &bull; LG &bull; Haier Authorized</span>
+      <span class="highlight-chip">📍 Railway Station Road, Indi</span>
+    </div>
+  </header>
+
+  <!-- Interactive Cinematic Review Player -->
+  <section class="cinematic-player-section" aria-label="Interactive Showroom Review Player">
+    <!-- Player Top Bar -->
+    <div class="player-top-bar">
+      <div class="player-chapter-badge">
+        <span id="playerChapterIcon">🏛️</span>
+        <span id="playerChapterText">CHAPTER 1: SHOWROOM TOUR &amp; MEZZANINE</span>
+      </div>
+      <div class="player-top-actions">
+        <span class="player-counter" id="playerCounter">0 Featured Reviews</span>
+        <button type="button" class="player-icon-btn" id="audioToggleBtn" onclick="toggleAudio()" title="Toggle relaxing ambient luxury audio">
+          <span id="audioIcon">🎵</span>
+          <span id="audioLabel">Ambient Audio: OFF</span>
+        </button>
+        <button type="button" class="player-icon-btn" id="playPauseBtn" onclick="togglePlayPause()">
+          <span id="playIcon">⏸</span>
+          <span id="playLabel">Pause</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Player Screen Frame -->
+    <div class="player-screen-frame" id="playerScreen">
+      <span class="player-watermark">✓ VERIFIED SHOWROOM ASSET &bull; INDI FLAGSHIP</span>
+      <img src="assets/images/showroom/aisha-showroom-exterior.jpg" alt="Aisha Furniture &amp; Electronics Flagship Showroom" class="player-image" id="playerMainImage">
+      <button type="button" class="player-overlay-nav-btn player-overlay-prev" onclick="prevSlide()" aria-label="Previous Review">‹</button>
+      <button type="button" class="player-overlay-nav-btn player-overlay-next" onclick="nextSlide()" aria-label="Next Review">›</button>
+    </div>
+
+    <!-- Slide Progress Bar -->
+    <div class="player-progress-bar-wrap">
+      <div class="player-progress-fill" id="playerProgressFill"></div>
+    </div>
+
+    <!-- Live Review Card Beneath Screen -->
+    <article class="player-live-card" id="playerLiveCard">
+      <div class="live-info-col">
+        <div class="live-meta-row">
+          <span class="live-rating-stars" id="liveRatingStars">★★★★★</span>
+          <span class="live-category-badge" id="liveCategoryBadge">FLAGSHIP SHOWROOM</span>
+          <span style="font-size: 10px; color: #55E68C; font-weight: 700;">✓ Indi Flagship</span>
+        </div>
+        <h3 class="live-title" id="liveTitle">No product reviews added yet.</h3>
+        <p class="live-review-text" id="liveReview">
+          New showroom product reviews and floor photos are coming soon. Visit our Railway Station Road flagship showroom in Indi or enquire directly on WhatsApp.
+        </p>
+        <div class="live-specs-text" id="liveSpecs">
+          Facility: 2 Complete Floors • Location: Railway Station Road, Indi • Open Daily 10:00 AM – 9:00 PM
+        </div>
+      </div>
+      <div class="live-action-col">
+        <a href="#" id="liveWhatsAppBtn" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.299.144.347.491 1.2.534 1.287.043.087.072.188.014.303-.058.116-.087.188-.173.289l-.26.303c-.087.087-.177.181-.076.355.101.173.449.741.964 1.2.662.591 1.221.774 1.394.86.173.086.275.072.376-.044.101-.116.433-.506.549-.679.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.824z"/>
+          </svg>
+          <span>Enquire on WhatsApp</span>
+        </a>
+        <button type="button" class="btn btn-secondary" onclick="openCurrentModal()">
+          <span>🔍 Fullscreen Photo</span>
+        </button>
+      </div>
+    </article>
+
+    <!-- Filmstrip Thumbnails -->
+    <div class="filmstrip-container">
+      <div class="filmstrip-header">
+        <span>📸 Featured Review Timeline (Tap any photo to jump)</span>
+        <span>Swipe horizontally &rarr;</span>
+      </div>
+      <div class="filmstrip-scroller" id="filmstripScroller">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Curated Product Reviews Section with Tabs -->
+  <section class="review-catalogue-section" aria-label="Curated Product Reviews">
+    <div class="catalogue-section-header">
+      <h2 class="catalogue-title">Curated Products Review (0 Items)</h2>
+      <p class="catalogue-desc">
+        Browse detailed craftsmanship reviews, technical specifications, and timber details for every furniture and appliance category in our showroom.
+      </p>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div class="category-filter-tabs" role="tablist">
+      <button type="button" class="category-tab-btn active" onclick="filterReviews('all', this)">All Reviews (0)</button>
+      <button type="button" class="category-tab-btn" onclick="filterReviews('showroom', this)">🏛️ Showroom Tour (0)</button>
+      <button type="button" class="category-tab-btn" onclick="filterReviews('living', this)">🛋️ Sofas &amp; Living (0)</button>
+      <button type="button" class="category-tab-btn" onclick="filterReviews('teakwood', this)">🚪 Teakwood &amp; Doors (0)</button>
+      <button type="button" class="category-tab-btn" onclick="filterReviews('bedroom', this)">🛏️ Beds &amp; Wardrobes (0)</button>
+      <button type="button" class="category-tab-btn" onclick="filterReviews('electronics', this)">📺 Electronics Wing (0)</button>
+    </div>
+
+    <!-- Product Reviews Grid -->
+    <div class="review-grid" id="reviewGrid">
+      <!-- Rendered dynamically via JS -->
+    </div>
+  </section>
+
+  <!-- Showroom Trust & Overall Verdict -->
+  <section class="verdict-section" aria-label="Overall Showroom Review Verdict">
+    <div class="verdict-header">
+      <div class="verdict-score-badge">
+        <span>★ 4.9 OUT OF 5.0</span>
+        <span>&bull;</span>
+        <span>VERIFIED SHOWROOM VERDICT</span>
+      </div>
+      <h3 class="verdict-title" style="margin-top: 12px;">Why Families in Indi Choose Aisha Furniture &amp; Electronics</h3>
+      <p style="font-size: 13px; color: var(--text-muted); max-width: 650px; margin: 0 auto;">
+        Reviewed and verified over 15+ years of delivering heirloom timber, luxury living furniture, and certified home electronics to thousands of homes across North Karnataka.
+      </p>
+    </div>
+
+    <div class="verdict-grid">
+      <div class="verdict-box">
+        <h4><span>🌲</span> 100% Genuine Timber</h4>
+        <p>Zero hollow particle boards. We use seasoned Nilambur teak and treated sal wood that withstands humidity and termites for generations.</p>
+      </div>
+      <div class="verdict-box">
+        <h4><span>🛋️</span> Complete 2-Floor Display</h4>
+        <p>No guessing from digital catalogs. Walk through staged living rooms, test cushion densities, and feel the natural grain in person.</p>
+      </div>
+      <div class="verdict-box">
+        <h4><span>⚡</span> Authorized Brand Warranty</h4>
+        <p>100% genuine electronics with direct brand warranties from Sony, LG, Samsung, and Haier with authorized local service support.</p>
+      </div>
+      <div class="verdict-box">
+        <h4><span>🚚</span> White-Glove Delivery</h4>
+        <p>Dedicated safe transit with specialized furniture handling staff covering Indi, Vijayapura, Sindagi, and neighboring taluks.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Concierge Desk Banner -->
+  <aside class="concierge-desk-banner" aria-label="Showroom Concierge Contact">
+    <div class="concierge-left">
+      <h3>Have Questions About Any Reviewed Product?</h3>
+      <p>
+        Chat directly with our showroom team on WhatsApp. Share the photo ID or product name for live videos, instant quotes, custom sizing, and doorstep delivery scheduling.
+      </p>
+    </div>
+    <div class="concierge-right">
+      <a href="https://wa.me/919902403250?text=Hello%20Aisha%20Furniture,%20I%20reviewed%20your%20showroom%20products%20online%20and%20want%20to%20check%20pricing%20and%20availability."
+         target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.299.144.347.491 1.2.534 1.287.043.087.072.188.014.303-.058.116-.087.188-.173.289l-.26.303c-.087.087-.177.181-.076.355.101.173.449.741.964 1.2.662.591 1.221.774 1.394.86.173.086.275.072.376-.044.101-.116.433-.506.549-.679.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.824z"/>
+        </svg>
+        <span>Chat on WhatsApp (+91 9902403250)</span>
+      </a>
+      <a href="https://maps.google.com/?q=Railway+Station+Road+Near+Mahaveer+Circle+Indi+Karnataka+586209"
+         target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+        <span>📍 Google Maps Directions</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Page Footer -->
+  <footer class="page-footer">
+    <p>&copy; 2026 Aisha Furniture &amp; Electronics &bull; Official Showroom &amp; Product Review</p>
+    <p>Flagship Showroom: Railway Station Road, Near Mahaveer Circle, Indi, Karnataka – 586209</p>
+    <p>Hours: Open Daily 10:00 AM – 9:00 PM &bull; Phone / WhatsApp: <a href="https://wa.me/919902403250">+91 9902403250</a></p>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-overlay" id="lightboxModal" onclick="closeModal(event)">
+    <div class="modal-content-box" onclick="event.stopPropagation()">
+      <button type="button" class="modal-close-btn" onclick="closeModalDirect()" aria-label="Close photo preview">&times;</button>
+      <div class="modal-img-wrap">
+        <img src="" alt="Enlarged Showroom Review" id="modalImage">
+      </div>
+      <div class="modal-info-bar">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <span id="modalRating" style="color: #FFC107; font-size: 13px;">★★★★★</span>
+          <span id="modalBadge" style="font-size: 10px; color: var(--gold-light); background: rgba(212,175,55,0.2); padding: 2px 8px; border-radius: 999px;">SHOWROOM REVIEW</span>
+        </div>
+        <h3 id="modalTitle" style="font-family: 'Playfair Display', serif; font-size: 1.25rem; color: #FFF; margin-bottom: 6px;"></h3>
+        <p id="modalReview" style="font-size: 12px; color: #CCC; line-height: 1.45; margin-bottom: 10px;"></p>
+        <div id="modalSpecs" style="font-size: 11px; color: var(--gold-light); background: rgba(255,255,255,0.04); padding: 6px 10px; border-radius: 6px; font-family: monospace; margin-bottom: 12px;"></div>
+        <div style="display: flex; gap: 10px;">
+          <a href="#" id="modalWhatsAppBtn" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="flex: 1;">
+            <span>Enquire on WhatsApp</span>
+          </a>
+          <button type="button" class="btn btn-secondary" onclick="closeModalDirect()">
+            <span>Close</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Review Dataset & Controller Script -->
+  <script>
+    // Review dataset cleared for fresh real product uploads
+    const SHOWROOM_REVIEWS = [];
+
+    // Filter featured items for cinematic player
+    const FEATURED_REVIEWS = SHOWROOM_REVIEWS.filter(item => item.featured);
+
+    let currentSlideIndex = 0;
+    let isPlaying = true;
+    let slideTimer = null;
+    let progressTimer = null;
+    let progressPercent = 0;
+    const SLIDE_DURATION = 5000; // 5 seconds per slide
+    const PROGRESS_INTERVAL = 50;
+
+    // Web Audio API ambient chime synthesizer
+    let audioCtx = null;
+    let isAudioOn = false;
+    let audioInterval = null;
+
+    function initAudio() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+          audioCtx = new AudioContext();
+        }
+      } catch (e) {
+        console.warn("Web Audio not supported", e);
+      }
+    }
+
+    function playGentleChime() {
+      if (!audioCtx || !isAudioOn) return;
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      // Pentatonic soothing notes in Hz
+      const notes = [261.63, 329.63, 392.00, 523.25, 659.25];
+      const freq = notes[Math.floor(Math.random() * notes.length)];
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.1);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.0);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 2.1);
+    }
+
+    function toggleAudio() {
+      if (!audioCtx) initAudio();
+      isAudioOn = !isAudioOn;
+      const btn = document.getElementById('audioToggleBtn');
+      const label = document.getElementById('audioLabel');
+
+      if (isAudioOn) {
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        btn.classList.add('active');
+        label.textContent = "Ambient Audio: ON";
+        playGentleChime();
+        if (audioInterval) clearInterval(audioInterval);
+        audioInterval = setInterval(playGentleChime, 3000);
+      } else {
+        btn.classList.remove('active');
+        label.textContent = "Ambient Audio: OFF";
+        if (audioInterval) clearInterval(audioInterval);
+      }
+    }
+
+    // Player View Update
+    function updatePlayerView(index) {
+      const item = FEATURED_REVIEWS[index];
+      if (!item) return;
+
+      const img = document.getElementById('playerMainImage');
+      const counter = document.getElementById('playerCounter');
+      const chapterText = document.getElementById('playerChapterText');
+      const chapterIcon = document.getElementById('playerChapterIcon');
+      const liveTitle = document.getElementById('liveTitle');
+      const liveReview = document.getElementById('liveReview');
+      const liveSpecs = document.getElementById('liveSpecs');
+      const liveCategory = document.getElementById('liveCategoryBadge');
+      const liveWhatsApp = document.getElementById('liveWhatsAppBtn');
+
+      // Update Chapter Header
+      let icon = '🏛️';
+      let chapter = 'CHAPTER 1: SHOWROOM TOUR & MEZZANINE';
+      if (item.category === 'living') {
+        icon = '🛋️';
+        chapter = 'CHAPTER 2: LUXURY LIVING ROOM & VELVET SOFAS';
+      } else if (item.category === 'teakwood') {
+        icon = '🚪';
+        chapter = 'CHAPTER 3: SOLID TEAKWOOD & HAND-CARVED DOORS';
+      } else if (item.category === 'bedroom') {
+        icon = '🛏️';
+        chapter = 'CHAPTER 4: MASTER BEDROOMS & HYDRAULIC BEDS';
+      } else if (item.category === 'electronics') {
+        icon = '📺';
+        chapter = 'CHAPTER 5: SMART 4K OLED TVS & APPLIANCES';
+      }
+
+      chapterIcon.textContent = icon;
+      chapterText.textContent = chapter;
+      counter.textContent = `${index + 1} / ${FEATURED_REVIEWS.length} Featured Reviews`;
+
+      // Soft crossfade image
+      img.style.opacity = '0.3';
+      img.classList.remove('zooming');
+      setTimeout(() => {
+        img.src = item.src;
+        img.alt = item.title;
+        img.style.opacity = '1';
+        img.classList.add('zooming');
+      }, 150);
+
+      // Info Card Text
+      liveTitle.textContent = item.title;
+      liveReview.textContent = item.review;
+      liveSpecs.textContent = item.specs;
+      liveCategory.textContent = item.categoryLabel;
+
+      // WhatsApp link pre-filled
+      const waText = encodeURIComponent(`Hi Aisha Furniture, I am reviewing the "${item.title}" (Showroom Review #${item.id}) and would like pricing, dimensions, and availability at your Indi showroom.`);
+      liveWhatsApp.href = `https://wa.me/919902403250?text=${waText}`;
+
+      // Update Filmstrip Thumbnails Active State
+      const thumbs = document.querySelectorAll('.filmstrip-thumb');
+      thumbs.forEach((thumb, idx) => {
+        if (idx === index) {
+          thumb.classList.add('active');
+          thumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        } else {
+          thumb.classList.remove('active');
+        }
+      });
+
+      // Play soft sound if enabled
+      if (isAudioOn) playGentleChime();
+    }
+
+    function resetProgress() {
+      progressPercent = 0;
+      const fill = document.getElementById('playerProgressFill');
+      if (fill) fill.style.width = '0%';
+    }
+
+    function startSlideTimer() {
+      stopSlideTimer();
+      resetProgress();
+      if (FEATURED_REVIEWS.length === 0) return;
+
+      progressTimer = setInterval(() => {
+        progressPercent += (PROGRESS_INTERVAL / SLIDE_DURATION) * 100;
+        const fill = document.getElementById('playerProgressFill');
+        if (fill) fill.style.width = Math.min(progressPercent, 100) + '%';
+      }, PROGRESS_INTERVAL);
+
+      slideTimer = setTimeout(() => {
+        nextSlide();
+      }, SLIDE_DURATION);
+    }
+
+    function stopSlideTimer() {
+      if (slideTimer) clearTimeout(slideTimer);
+      if (progressTimer) clearInterval(progressTimer);
+      slideTimer = null;
+      progressTimer = null;
+    }
+
+    function nextSlide() {
+      if (FEATURED_REVIEWS.length === 0) return;
+      currentSlideIndex = (currentSlideIndex + 1) % FEATURED_REVIEWS.length;
+      updatePlayerView(currentSlideIndex);
+      if (isPlaying) startSlideTimer();
+    }
+
+    function prevSlide() {
+      if (FEATURED_REVIEWS.length === 0) return;
+      currentSlideIndex = (currentSlideIndex - 1 + FEATURED_REVIEWS.length) % FEATURED_REVIEWS.length;
+      updatePlayerView(currentSlideIndex);
+      if (isPlaying) startSlideTimer();
+    }
+
+    function jumpToSlide(index) {
+      if (FEATURED_REVIEWS.length === 0) return;
+      currentSlideIndex = index;
+      updatePlayerView(currentSlideIndex);
+      if (isPlaying) startSlideTimer();
+    }
+
+    function togglePlayPause() {
+      isPlaying = !isPlaying;
+      const icon = document.getElementById('playIcon');
+      const label = document.getElementById('playLabel');
+      const btn = document.getElementById('playPauseBtn');
+
+      if (isPlaying) {
+        icon.textContent = '⏸';
+        label.textContent = 'Pause';
+        btn.classList.remove('active');
+        startSlideTimer();
+      } else {
+        icon.textContent = '▶';
+        label.textContent = 'Play';
+        btn.classList.add('active');
+        stopSlideTimer();
+      }
+    }
+
+    // Render Filmstrip
+    function renderFilmstrip() {
+      const container = document.getElementById('filmstripScroller');
+      if (!container) return;
+      if (FEATURED_REVIEWS.length === 0) {
+        container.innerHTML = `<div style="padding: 0.75rem 1rem; color: var(--text-muted); font-size: 12px;">No featured review photos added yet.</div>`;
+        return;
+      }
+      container.innerHTML = FEATURED_REVIEWS.map((item, idx) => `
+        <div class="filmstrip-thumb ${idx === 0 ? 'active' : ''}" onclick="jumpToSlide(${idx})" title="${item.title}">
+          <img src="${item.src}" alt="${item.title}" loading="lazy">
+        </div>
+      `).join('');
+    }
+
+    // Render Review Cards Grid
+    function renderReviewGrid(filterCat = 'all') {
+      const grid = document.getElementById('reviewGrid');
+      if (!grid) return;
+      const filtered = filterCat === 'all' 
+        ? SHOWROOM_REVIEWS 
+        : SHOWROOM_REVIEWS.filter(item => item.category === filterCat);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="catalog-empty-state" style="grid-column: 1 / -1; text-align: center; padding: 4.5rem 1.5rem; background: rgba(255,255,255,0.03); border: 1px dashed rgba(212,175,55,0.35); border-radius: 14px;">
+            <h3 style="font-size: 1.3rem; color: var(--gold-light); margin-bottom: 0.5rem;">
+              No products added yet.
+            </h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); max-width: 440px; margin: 0 auto; line-height: 1.6;">
+              New showroom models and product reviews coming soon.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="review-card" data-category="${item.category}">
+          <div class="review-card-media" onclick="openModalById(${item.id})" title="Click to view full photo and review">
+            <img src="${item.src}" alt="${item.title}" loading="lazy">
+            <span class="review-card-badge">${item.categoryLabel}</span>
+          </div>
+          <div class="review-card-body">
+            <div class="review-card-rating-row">
+              <span class="card-stars">★★★★★ ${item.rating}</span>
+              <span class="card-verified-tag">✓ Verified Showroom Piece</span>
+            </div>
+            <h3 class="review-card-title">${item.title}</h3>
+            <p class="review-card-text">${item.review}</p>
+            <div class="review-card-specs">${item.specs}</div>
+            <div class="review-card-actions">
+              <a href="https://wa.me/919902403250?text=${encodeURIComponent('Hi Aisha Furniture, I am interested in: ' + item.title + ' (Showroom Review #' + item.id + '). Please send price and delivery details.')}"
+                 target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                <span>💬 WhatsApp</span>
+              </a>
+              <button type="button" class="btn btn-secondary" onclick="openModalById(${item.id})">
+                <span>🔍 Zoom</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterReviews(category, btnElem) {
+      document.querySelectorAll('.category-tab-btn').forEach(btn => btn.classList.remove('active'));
+      if (btnElem) btnElem.classList.add('active');
+      renderReviewGrid(category);
+    }
+
+    // Lightbox Modal
+    function openModalById(id) {
+      const item = SHOWROOM_REVIEWS.find(r => r.id === id);
+      if (!item) return;
+
+      document.getElementById('modalImage').src = item.src;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalReview').textContent = item.review;
+      document.getElementById('modalSpecs').textContent = item.specs;
+      document.getElementById('modalBadge').textContent = item.categoryLabel.toUpperCase();
+      document.getElementById('modalWhatsAppBtn').href = `https://wa.me/919902403250?text=${encodeURIComponent('Hi Aisha Furniture, I am viewing ' + item.title + ' (Showroom Review #' + item.id + '). Please share price and custom options.')}`;
+
+      document.getElementById('lightboxModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openCurrentModal() {
+      const current = FEATURED_REVIEWS[currentSlideIndex];
+      if (current) openModalById(current.id);
+    }
+
+    function closeModalDirect() {
+      document.getElementById('lightboxModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function closeModal(e) {
+      if (e.target.id === 'lightboxModal') {
+        closeModalDirect();
+      }
+    }
+
+    // Keyboard support
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModalDirect();
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+      if (e.key === ' ') {
+        e.preventDefault();
+        togglePlayPause();
+      }
+    });
+
+    // Initialize on DOM ready
+    document.addEventListener('DOMContentLoaded', () => {
+      renderFilmstrip();
+      renderReviewGrid('all');
+      updatePlayerView(0);
+      startSlideTimer();
+    });
+  </script>
+</body>
+</html>
