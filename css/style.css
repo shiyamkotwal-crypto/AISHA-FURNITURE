@@ -2,8 +2,8 @@
    Aisha Furniture & Electronics - Homepage & Master Stylesheet
    ========================================================================== */
 
-@import url('design-system.css?v=9.9');
-@import url('components.css?v=9.9');
+@import url('design-system.css?v=10.1');
+@import url('components.css?v=10.1');
 
 /* --------------------------------------------------------------------------
    1. CINEMATIC LUXURY SHOWROOM OPENING HERO
@@ -2636,7 +2636,7 @@ textarea.form-control {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #8F7249;
+  color: #6F5633;
   margin-bottom: 0.45rem;
   display: block;
 }
@@ -2997,14 +2997,14 @@ textarea.form-control {
 
 .bento-chip.gold-chip {
   background: rgba(184, 151, 104, 0.15);
-  color: #8F7249;
+  color: #6B5330;
   border-color: rgba(184, 151, 104, 0.4);
 }
 
 .bento-chip.green-chip {
   background: rgba(37, 211, 102, 0.12);
-  color: #128C7E;
-  border-color: rgba(37, 211, 102, 0.35);
+  color: #0D6B5E;
+  border-color: rgba(13, 107, 94, 0.35);
   display: inline-flex;
   align-items: center;
   justify-content: center;

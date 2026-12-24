@@ -38,7 +38,7 @@ const ShowroomEnquiry = (function () {
    */
   function openProductEnquiry(productId) {
     const list = window.MASTER_PRODUCTS || SHOWROOM_PRODUCTS || [];
-    const product = list.find(p => p.id === productId);
+    const product = list.find(p => String(p.id) === String(productId));
     if (!product) return;
 
     activeProduct = product;
@@ -58,7 +58,7 @@ const ShowroomEnquiry = (function () {
       imgEl.src = product.image;
       imgEl.onerror = function() {
         this.onerror = null;
-        this.src = 'assets/images/showroom/aisha-showroom-exterior.jpg';
+        this.src = 'assets/images/showroom/aisha-showroom-exterior.webp';
       };
 
       let wm = modal.querySelector(".qv-watermark");
@@ -87,7 +87,8 @@ const ShowroomEnquiry = (function () {
     }
     if (statusEl) statusEl.textContent = floorStatus;
 
-    const defaultMessage = `Hello Aisha Furniture & Electronics, I am interested in inquiring about "${product.name}" (SKU: ${product.sku}) displayed in your Indi showroom catalogue. Please share current showroom privilege pricing and floor availability.`;
+    const priceLine = product.price && product.price !== "Price on Request" ? ` Listed price: ${product.price}.` : "";
+    const defaultMessage = `Hello Aisha Furniture & Electronics, I am interested in inquiring about "${product.name}" (SKU: ${product.sku}) displayed in your Indi showroom catalogue.${priceLine} Please share current showroom privilege pricing and floor availability.`;
 
     if (messagePreviewEl) {
       messagePreviewEl.value = defaultMessage;
@@ -102,7 +103,7 @@ const ShowroomEnquiry = (function () {
    */
   function openQuickView(productId) {
     const list = window.MASTER_PRODUCTS || SHOWROOM_PRODUCTS || [];
-    const product = list.find(p => p.id === productId);
+    const product = list.find(p => String(p.id) === String(productId));
     if (!product) return;
 
     const modal = document.getElementById("quickViewModal");
@@ -125,7 +126,7 @@ const ShowroomEnquiry = (function () {
       imgEl.src = product.image;
       imgEl.onerror = function() {
         this.onerror = null;
-        this.src = 'assets/images/showroom/aisha-showroom-exterior.jpg';
+        this.src = 'assets/images/showroom/aisha-showroom-exterior.webp';
       };
 
       let wm = modal.querySelector(".qv-watermark");
@@ -158,7 +159,7 @@ const ShowroomEnquiry = (function () {
       }
     }
     if (statusEl) statusEl.textContent = floorStatus;
-    if (offerEl) offerEl.textContent = product.offerHighlight || "Showroom Privilege Offer Available";
+    if (offerEl) offerEl.textContent = product.price || product.offerHighlight || "Price on Request";
 
     if (enquireBtn) {
       enquireBtn.onclick = () => {

@@ -106,7 +106,7 @@ function initNavigation() {
     drawerHeader.className = "nav-drawer-header";
     drawerHeader.innerHTML = `
       <div class="nav-drawer-brand">
-        <img src="assets/images/aisha-logo-real.jpg" alt="Aisha" class="nav-drawer-logo">
+        <img src="assets/images/aisha-logo-real.webp" alt="Aisha" class="nav-drawer-logo">
         <div class="nav-drawer-title-group">
           <span class="nav-drawer-title">AISHA FURNITURE</span>
           <span class="nav-drawer-subtitle">&amp; Electronics &bull; Indi Flagship</span>
@@ -294,21 +294,32 @@ function createProductCardHtml(product, options = {}) {
     specs.push({ label: "Warranty", value: cleanWarr });
   }
 
+  const esc = typeof window.escapeHtml === "function"
+    ? window.escapeHtml
+    : (v => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"));
+  const safeImg = typeof window.safeImageUrl === "function"
+    ? window.safeImageUrl(product.image)
+    : (product.image || "assets/images/showroom/aisha-showroom-exterior.webp");
+  const safeId = esc(product.id);
+  const safeName = esc(product.name);
+  const safeCatLabel = esc(categoryLabel);
+  const safePrice = esc(product.price || "Price on Request");
+
   const specsHtml = specs.slice(0, 3).map(s => `
     <div class="card-spec-row">
-      <span class="card-spec-label">${s.label}:</span>
-      <span class="card-spec-value">${s.value}</span>
+      <span class="card-spec-label">${esc(s.label)}:</span>
+      <span class="card-spec-value">${esc(s.value)}</span>
     </div>
   `).join("");
 
   return `
-    <article class="product-card" data-id="${product.id}">
-      <div class="card-media" onclick="ShowroomEnquiry.openQuickView('${product.id}')" title="Quick View ${product.name}">
-        <img src="${product.image}" alt="${product.name}" class="card-product-img" loading="lazy" onerror="this.onerror=null; this.src='assets/images/showroom/aisha-showroom-exterior.jpg';">
+    <article class="product-card" data-id="${safeId}">
+      <div class="card-media" onclick="ShowroomEnquiry.openQuickView(this.closest('article').dataset.id)" title="Quick View ${safeName}">
+        <img src="${esc(safeImg)}" alt="${safeName}" class="card-product-img" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='assets/images/showroom/aisha-showroom-exterior.webp';">
 
         <!-- Discreet Aisha Brand Logo on Side (Top-Left) -->
         <div class="card-brand-badge" style="position: absolute; top: 9px; left: 9px; display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px 2px 3px; background: rgba(10, 12, 16, 0.92); border: 1px solid rgba(212, 175, 55, 0.7); border-radius: 999px; z-index: 5; pointer-events: none; width: auto; max-width: 90px; height: 24px; box-sizing: border-box;">
-          <span class="brand-badge-logo" style="width: 18px; height: 18px; min-width: 18px; max-width: 18px; min-height: 18px; max-height: 18px; border-radius: 50%; background-image: url('assets/images/aisha-logo-real.jpg'); background-size: cover; background-position: center; border: 1px solid #D4AF37; display: inline-block; flex-shrink: 0; box-sizing: border-box;"></span>
+          <span class="brand-badge-logo" style="width: 18px; height: 18px; min-width: 18px; max-width: 18px; min-height: 18px; max-height: 18px; border-radius: 50%; background-image: url('assets/images/aisha-logo-real.webp'); background-size: cover; background-position: center; border: 1px solid #D4AF37; display: inline-block; flex-shrink: 0; box-sizing: border-box;"></span>
           <span class="brand-badge-text" style="font-size: 0.62rem; font-weight: 800; color: #FFF0B2; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1;">AISHA</span>
         </div>
 
@@ -324,23 +335,23 @@ function createProductCardHtml(product, options = {}) {
       <div class="card-content">
         <div class="card-category-row">
           <div style="display: flex; align-items: center; gap: 6px; min-width: 0;">
-            <span style="width: 15px; height: 15px; min-width: 15px; border-radius: 50%; background-image: url('assets/images/aisha-logo-real.jpg'); background-size: cover; background-position: center; border: 1px solid #D4AF37; display: inline-block; flex-shrink: 0;"></span>
-            <span class="card-category" style="margin-bottom: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${categoryLabel}</span>
+            <span style="width: 15px; height: 15px; min-width: 15px; border-radius: 50%; background-image: url('assets/images/aisha-logo-real.webp'); background-size: cover; background-position: center; border: 1px solid #D4AF37; display: inline-block; flex-shrink: 0;"></span>
+            <span class="card-category" style="margin-bottom: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${safeCatLabel}</span>
           </div>
           ${(isNewArrivalsSection && product.isNewArrival && arrivalStatus.isEligible) ? `
             <span class="card-verified-tag" title="Verified Showroom Floor Piece (20-Day Active Spotlight)">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
               <span>Fresh 20D</span>
             </span>
           ` : `
-            <span class="card-verified-tag" style="color: #8F7249; background: rgba(143,114,73,0.08); border-color: rgba(143,114,73,0.25);">
+            <span class="card-verified-tag" style="color: #6F5633; background: rgba(143,114,73,0.1); border-color: rgba(143,114,73,0.3);">
               <span>Floor Staged</span>
             </span>
           `}
         </div>
 
         <h3 class="card-title">
-          <a href="javascript:void(0)" onclick="ShowroomEnquiry.openQuickView('${product.id}')">${product.name}</a>
+          <a href="javascript:void(0)" onclick="ShowroomEnquiry.openQuickView(this.closest('article').dataset.id)">${safeName}</a>
         </h3>
 
         <div class="card-specs">
@@ -349,9 +360,9 @@ function createProductCardHtml(product, options = {}) {
 
         <div class="card-footer">
           <div class="card-price">
-            <span class="card-price-value">Price on Request</span>
+            <span class="card-price-value">${safePrice}</span>
           </div>
-          <button type="button" class="btn-whatsapp card-wa-btn" onclick="ShowroomEnquiry.openProductEnquiry('${product.id}')" aria-label="Enquire on WhatsApp about ${product.name}">
+          <button type="button" class="btn-whatsapp card-wa-btn" onclick="ShowroomEnquiry.openProductEnquiry(this.closest('article').dataset.id)" aria-label="Enquire on WhatsApp about ${safeName}">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
             </svg>
@@ -485,7 +496,7 @@ function initSearchSystem() {
 
     resultsTray.innerHTML = matches.map(item => `
       <div class="search-item" onclick="ShowroomEnquiry.openQuickView('${item.id}'); document.getElementById('searchModal').classList.remove('is-active'); document.body.style.overflow='';">
-        <img src="${item.image}" alt="${item.name}" class="search-item-img" onerror="this.onerror=null; this.src='assets/images/showroom/aisha-showroom-exterior.jpg';">
+        <img src="${item.image}" alt="${item.name}" class="search-item-img" onerror="this.onerror=null; this.src='assets/images/showroom/aisha-showroom-exterior.webp';">
         <div class="search-item-info">
           <span class="search-item-title">${item.name}</span>
           <span class="search-item-meta">${item.subCategory || item.categoryName} • SKU: ${item.sku} • ${item.availability || 'Available on Display'}</span>

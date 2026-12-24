@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Showroom Admin Panel | Aisha Furniture &amp; Electronics</title>
+  <link rel="icon" type="image/webp" href="assets/images/aisha-logo-real.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/design-system.css?v=10.1">
+  <style>
+    body {
+      background-color: var(--color-bg-base);
+      color: var(--color-text-primary);
+      font-family: var(--font-body);
+      min-height: 100vh;
+    }
+
+    /* Admin Top Bar */
+    .admin-header {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF6EE 100%);
+      border-bottom: 2px solid var(--color-gold);
+      box-shadow: 0 4px 18px rgba(18, 19, 22, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .admin-header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .admin-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .admin-brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--color-gold);
+      flex-shrink: 0;
+    }
+
+    .admin-brand-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--color-text-primary);
+    }
+
+    .admin-brand-title span {
+      color: var(--color-gold);
+    }
+
+    .admin-brand-sub {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-gold-hover);
+      margin-top: 0.15rem;
+    }
+
+    .admin-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .admin-user-pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      background: var(--color-bg-alt);
+      border: 1px solid var(--color-border);
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-full);
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Buttons */
+    .a-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.6rem 1.15rem;
+      border-radius: var(--radius-full);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .a-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .a-btn-gold {
+      background-color: var(--color-gold);
+      color: #181410;
+      border-color: var(--color-gold);
+      font-weight: 700;
+    }
+
+    .a-btn-gold:hover:not(:disabled) {
+      background-color: var(--color-gold-hover);
+      border-color: var(--color-gold-hover);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .a-btn-outline {
+      background-color: #FFFFFF;
+      color: var(--color-text-primary);
+      border-color: var(--color-border);
+    }
+
+    .a-btn-outline:hover:not(:disabled) {
+      border-color: var(--color-gold);
+      color: var(--color-gold-hover);
+    }
+
+    .a-btn-danger {
+      background-color: #FFFFFF;
+      color: #A62626;
+      border-color: #E6B8B8;
+      padding: 0.42rem 0.85rem;
+      font-size: 0.76rem;
+    }
+
+    .a-btn-danger:hover:not(:disabled) {
+      background-color: #A62626;
+      border-color: #A62626;
+      color: #FFFFFF;
+    }
+
+    .a-btn-sm {
+      padding: 0.45rem 0.9rem;
+      font-size: 0.78rem;
+    }
+
+    /* Main Container */
+    .admin-main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+      width: 100%;
+      box-sizing: border-box;
+      overflow-x: hidden;
+    }
+
+    /* Status / Alert Banners */
+    .admin-alert {
+      padding: 0.85rem 1.1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+      border: 1px solid transparent;
+      display: none;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      line-height: 1.5;
+    }
+
+    .admin-alert.is-visible {
+      display: flex;
+    }
+
+    .admin-alert-success {
+      background-color: #EBF7F0;
+      color: #0D5C30;
+      border-color: #A7DFBE;
+    }
+
+    .admin-alert-error {
+      background-color: #FDF0F0;
+      color: #8F1D1D;
+      border-color: #E8B4B4;
+    }
+
+    .admin-alert-close {
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 0.25rem;
+    }
+
+    /* Loading Overlay Inline */
+    .admin-boot-loader {
+      text-align: center;
+      padding: 5rem 1.5rem;
+      color: var(--color-text-muted);
+    }
+
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid var(--color-border);
+      border-top-color: var(--color-gold);
+      border-radius: 50%;
+      animation: adminSpin 0.8s linear infinite;
+      display: inline-block;
+    }
+
+    .spinner-sm {
+      width: 14px;
+      height: 14px;
+      border-width: 2px;
+      border-color: rgba(24, 20, 16, 0.25);
+      border-top-color: currentColor;
+    }
+
+    @keyframes adminSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Login View */
+    .login-shell {
+      min-height: calc(100vh - 140px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 0;
+      width: 100%;
+    }
+
+    .login-card {
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border);
+      border-top: 3px solid var(--color-gold);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      width: 100%;
+      max-width: min(430px, 100%);
+      padding: 2.25rem 2rem;
+      box-sizing: border-box;
+    }
+
+    .login-card-logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--color-gold);
+      margin: 0 auto 1rem;
+      display: block;
+    }
+
+    .login-title {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      text-align: center;
+      color: var(--color-text-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .login-subtitle {
+      font-size: 0.84rem;
+      color: var(--color-text-muted);
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    /* Forms */
+    .field-group {
+      margin-bottom: 1rem;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--color-text-secondary);
+      margin-bottom: 0.35rem;
+      letter-spacing: 0.02em;
+    }
+
+    .field-req {
+      color: #A62626;
+    }
+
+    .field-input,
+    .field-select {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      color: var(--color-text-primary);
+      background-color: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-input:focus,
+    .field-select:focus {
+      outline: none;
+      border-color: var(--color-gold);
+      box-shadow: 0 0 0 3px var(--color-gold-glaze);
+    }
+
+    .field-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .field-hint {
+      font-size: 0.72rem;
+      color: var(--color-text-muted);
+      margin-top: 0.3rem;
+    }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .stat-card {
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-gold-hover);
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--color-text-primary);
+      line-height: 1.1;
+    }
+
+    /* Dashboard Grid */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .panel-card {
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--color-text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .panel-sub {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    /* File Upload Drop Area */
+    .upload-box {
+      border: 2px dashed var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      text-align: center;
+      background: var(--color-bg-base);
+      transition: border-color 0.2s ease;
+    }
+
+    .upload-box:hover {
+      border-color: var(--color-gold);
+    }
+
+    .upload-preview {
+      width: 100%;
+      max-height: 190px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      margin-top: 0.75rem;
+      border: 1px solid var(--color-border);
+      display: none;
+    }
+
+    .upload-preview.is-visible {
+      display: block;
+    }
+
+    /* Filter Toolbar */
+    .list-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      background: var(--color-bg-base);
+      border: 1px solid var(--color-border);
+      color: var(--color-text-secondary);
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--color-text-primary);
+      border-color: var(--color-text-primary);
+      color: #FFFFFF;
+    }
+
+    .search-mini {
+      max-width: 240px;
+      width: 100%;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.82rem;
+    }
+
+    /* Product Table & List */
+    .products-table-wrap {
+      overflow-x: auto;
+    }
+
+    .products-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+    }
+
+    .products-table th {
+      text-align: left;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-text-muted);
+      padding: 0.65rem 0.6rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .products-table td {
+      padding: 0.75rem 0.6rem;
+      border-bottom: 1px solid var(--color-border-subtle);
+      vertical-align: middle;
+      font-size: 0.84rem;
+    }
+
+    .prod-cell {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 200px;
+    }
+
+    .prod-thumb {
+      width: 54px;
+      height: 54px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      border: 1px solid var(--color-border);
+      background: var(--color-bg-alt);
+      flex-shrink: 0;
+    }
+
+    .prod-name {
+      font-weight: 700;
+      color: var(--color-text-primary);
+      line-height: 1.3;
+    }
+
+    .prod-meta {
+      font-size: 0.74rem;
+      color: var(--color-text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .sec-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--radius-full);
+    }
+
+    .sec-furniture {
+      background: rgba(184, 151, 104, 0.18);
+      color: #6B5330;
+    }
+
+    .sec-electronics {
+      background: rgba(15, 122, 62, 0.12);
+      color: #0D5C30;
+    }
+
+    .empty-list {
+      text-align: center;
+      padding: 3rem 1.25rem;
+      border: 1px dashed var(--color-border);
+      border-radius: var(--radius-md);
+      background: var(--color-bg-base);
+    }
+
+    .empty-list h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .empty-list p {
+      font-size: 0.84rem;
+      color: var(--color-text-muted);
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .admin-main {
+        padding: 1.25rem 0.9rem 3rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.55rem;
+      }
+
+      .stat-card {
+        padding: 0.85rem 0.7rem;
+      }
+
+      .stat-value {
+        font-size: 1.45rem;
+      }
+
+      .field-row-2 {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .login-card {
+        padding: 1.65rem 1.25rem;
+      }
+
+      .panel-card {
+        padding: 1.15rem;
+      }
+
+      .search-mini {
+        max-width: 100%;
+      }
+
+      .admin-user-pill {
+        max-width: 180px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- TOP ADMIN BAR -->
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <a href="index.html" class="admin-brand" aria-label="Return to Aisha Furniture & Electronics Storefront">
+        <img src="assets/images/aisha-logo-real.webp" alt="Aisha Official Logo" class="admin-brand-logo" width="42" height="42">
+        <div>
+          <div class="admin-brand-title">AISHA<span>.</span> Admin</div>
+          <div class="admin-brand-sub">Showroom Catalogue Manager</div>
+        </div>
+      </a>
+
+      <div class="admin-header-actions">
+        <a href="furniture.html" class="a-btn a-btn-outline a-btn-sm">Furniture</a>
+        <a href="electronics.html" class="a-btn a-btn-outline a-btn-sm">Electronics</a>
+        <span id="adminUserEmail" class="admin-user-pill is-hidden"></span>
+        <button type="button" id="logoutBtn" class="a-btn a-btn-danger is-hidden">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <!-- Global Alert Banner -->
+    <div id="adminAlert" class="admin-alert" role="status" aria-live="polite">
+      <span id="adminAlertText"></span>
+      <button type="button" id="adminAlertClose" class="admin-alert-close" aria-label="Dismiss notification">&times;</button>
+    </div>
+
+    <!-- Boot Loader -->
+    <div id="bootLoader" class="admin-boot-loader" role="status" aria-live="polite">
+      <div class="spinner"></div>
+      <p style="margin-top: 0.75rem; font-size: 0.88rem;">Checking admin session...</p>
+    </div>
+
+    <!-- 1. LOGIN VIEW (Unauthenticated) -->
+    <section id="loginView" class="login-shell is-hidden" aria-labelledby="loginHeading">
+      <div class="login-card">
+        <img src="assets/images/aisha-logo-real.webp" alt="Aisha Furniture & Electronics" class="login-card-logo" width="60" height="60">
+        <h1 id="loginHeading" class="login-title">Admin Sign In</h1>
+        <p class="login-subtitle">Sign in with your Supabase admin account to manage showroom products.</p>
+
+        <form id="loginForm" novalidate>
+          <div class="field-group">
+            <label for="loginEmail" class="field-label">Email Address <span class="field-req">*</span></label>
+            <input type="email" id="loginEmail" class="field-input" placeholder="admin@aishafurniture.com" autocomplete="email" required>
+          </div>
+
+          <div class="field-group">
+            <label for="loginPassword" class="field-label">Password <span class="field-req">*</span></label>
+            <input type="password" id="loginPassword" class="field-input" placeholder="Enter your password" autocomplete="current-password" required>
+          </div>
+
+          <button type="submit" id="loginSubmitBtn" class="a-btn a-btn-gold" style="width: 100%; padding: 0.75rem 1rem; margin-top: 0.4rem;">
+            Sign In to Dashboard
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. DASHBOARD VIEW (Authenticated Only) -->
+    <section id="dashboardView" class="is-hidden" aria-label="Product Management Dashboard">
+      <!-- Live Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Products</div>
+          <div class="stat-value" id="statTotal">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Furniture</div>
+          <div class="stat-value" id="statFurniture">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Electronics</div>
+          <div class="stat-value" id="statElectronics">0</div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- Left: Add Product Form -->
+        <aside class="panel-card" aria-labelledby="addProductHeading">
+          <h2 id="addProductHeading" class="panel-title">Add Product</h2>
+          <p class="panel-sub">Uploads image to Supabase Storage and saves to the live catalogue.</p>
+
+          <form id="addProductForm">
+            <div class="field-group">
+              <label for="prodTitle" class="field-label">Product Title <span class="field-req">*</span></label>
+              <input type="text" id="prodTitle" class="field-input" placeholder="e.g., Royal Teakwood 3-Seater Sofa" required>
+            </div>
+
+            <div class="field-row-2">
+              <div class="field-group">
+                <label for="prodSection" class="field-label">Section <span class="field-req">*</span></label>
+                <select id="prodSection" class="field-select" required>
+                  <option value="furniture">Furniture</option>
+                  <option value="electronics">Electronics</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="prodCategory" class="field-label">Category <span class="field-req">*</span></label>
+                <input type="text" id="prodCategory" class="field-input" list="categorySuggestions" placeholder="e.g., Sofas, Smart TVs" required>
+                <datalist id="categorySuggestions"></datalist>
+              </div>
+            </div>
+
+            <div class="field-row-2">
+              <div class="field-group">
+                <label for="prodDimensions" class="field-label">Dimensions / Size</label>
+                <input type="text" id="prodDimensions" class="field-input" placeholder="e.g., 7ft x 3ft / 55 inch">
+              </div>
+              <div class="field-group">
+                <label for="prodMaterial" class="field-label">Material / Build</label>
+                <input type="text" id="prodMaterial" class="field-input" placeholder="e.g., Solid Teakwood / OLED">
+              </div>
+            </div>
+
+            <div class="field-row-2">
+              <div class="field-group">
+                <label for="prodWarranty" class="field-label">Warranty</label>
+                <input type="text" id="prodWarranty" class="field-input" placeholder="e.g., 5 Years / 1 Year Brand">
+              </div>
+              <div class="field-group">
+                <label for="prodPrice" class="field-label">Price</label>
+                <input type="text" id="prodPrice" class="field-input" value="Price on Request" placeholder="Price on Request">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="prodImage" class="field-label">Product Image <span class="field-req">*</span></label>
+              <div class="upload-box">
+                <input type="file" id="prodImage" accept="image/jpeg,image/png,image/webp,image/gif" required style="width: 100%; font-size: 0.8rem;">
+                <p class="field-hint">JPG, PNG, WebP, or GIF &bull; Max 10 MB</p>
+                <img id="imagePreview" class="upload-preview" alt="Selected product preview">
+              </div>
+            </div>
+
+            <button type="submit" id="addSubmitBtn" class="a-btn a-btn-gold" style="width: 100%; padding: 0.75rem 1rem; margin-top: 0.35rem;">
+              Upload &amp; Save Product
+            </button>
+          </form>
+        </aside>
+
+        <!-- Right: Existing Products List -->
+        <section class="panel-card" aria-labelledby="existingProductsHeading">
+          <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+            <div>
+              <h2 id="existingProductsHeading" class="panel-title">Existing Products</h2>
+              <p class="panel-sub">Manage live showroom items displayed on your website.</p>
+            </div>
+            <button type="button" id="refreshProductsBtn" class="a-btn a-btn-outline a-btn-sm">Refresh</button>
+          </div>
+
+          <div class="list-toolbar">
+            <div class="filter-pills" role="group" aria-label="Filter products by section">
+              <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="filter-pill" data-filter="furniture" aria-pressed="false">Furniture</button>
+              <button type="button" class="filter-pill" data-filter="electronics" aria-pressed="false">Electronics</button>
+            </div>
+            <input type="search" id="adminSearchInput" class="field-input search-mini" placeholder="Search title or category..." aria-label="Search existing products">
+          </div>
+
+          <div id="productsListContainer">
+            <div style="text-align: center; padding: 2.5rem 1rem; color: var(--color-text-muted);">
+              <div class="spinner"></div>
+              <p style="margin-top: 0.65rem; font-size: 0.84rem;">Loading products...</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js?v=10.3"></script>
+  <script>
+    (function () {
+      const sb = window.supabaseClient;
+      const cfg = window.SUPABASE_CONFIG;
+      const esc = window.escapeHtml;
+      const safeImg = window.safeImageUrl;
+
+      const bootLoader = document.getElementById("bootLoader");
+      const loginView = document.getElementById("loginView");
+      const dashboardView = document.getElementById("dashboardView");
+      const adminUserEmail = document.getElementById("adminUserEmail");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const adminAlert = document.getElementById("adminAlert");
+      const adminAlertText = document.getElementById("adminAlertText");
+      const adminAlertClose = document.getElementById("adminAlertClose");
+
+      const loginForm = document.getElementById("loginForm");
+      const loginSubmitBtn = document.getElementById("loginSubmitBtn");
+      const addProductForm = document.getElementById("addProductForm");
+      const addSubmitBtn = document.getElementById("addSubmitBtn");
+      const prodImage = document.getElementById("prodImage");
+      const imagePreview = document.getElementById("imagePreview");
+      const categorySuggestions = document.getElementById("categorySuggestions");
+
+      const productsListContainer = document.getElementById("productsListContainer");
+      const refreshProductsBtn = document.getElementById("refreshProductsBtn");
+      const adminSearchInput = document.getElementById("adminSearchInput");
+      const statTotal = document.getElementById("statTotal");
+      const statFurniture = document.getElementById("statFurniture");
+      const statElectronics = document.getElementById("statElectronics");
+
+      let allRows = [];
+      let activeFilter = "all";
+      let previewObjectUrl = null;
+
+      function showAlert(message, type = "success") {
+        adminAlert.classList.remove("admin-alert-success", "admin-alert-error");
+        adminAlert.classList.add(type === "error" ? "admin-alert-error" : "admin-alert-success", "is-visible");
+        adminAlert.setAttribute("role", type === "error" ? "alert" : "status");
+        adminAlertText.textContent = message;
+      }
+
+      function clearAlert() {
+        adminAlert.classList.remove("is-visible");
+        adminAlertText.textContent = "";
+      }
+
+      adminAlertClose.addEventListener("click", clearAlert);
+
+      function setButtonLoading(btn, isLoading, loadingText, idleText) {
+        btn.disabled = isLoading;
+        if (isLoading) {
+          btn.innerHTML = `<span class="spinner spinner-sm" aria-hidden="true"></span><span>${esc(loadingText)}</span>`;
+        } else {
+          btn.textContent = idleText;
+        }
+      }
+
+      function showView(session) {
+        bootLoader.classList.add("is-hidden");
+        if (session && session.user) {
+          loginView.classList.add("is-hidden");
+          dashboardView.classList.remove("is-hidden");
+          adminUserEmail.textContent = session.user.email || "Admin";
+          adminUserEmail.classList.remove("is-hidden");
+          logoutBtn.classList.remove("is-hidden");
+          loadAdminProducts();
+        } else {
+          dashboardView.classList.add("is-hidden");
+          adminUserEmail.classList.add("is-hidden");
+          logoutBtn.classList.add("is-hidden");
+          loginView.classList.remove("is-hidden");
+          allRows = [];
+        }
+      }
+
+      function updateStatsAndSuggestions() {
+        const furnCount = allRows.filter(r => r.section === "furniture").length;
+        const elecCount = allRows.filter(r => r.section === "electronics").length;
+        statTotal.textContent = String(allRows.length);
+        statFurniture.textContent = String(furnCount);
+        statElectronics.textContent = String(elecCount);
+
+        const cats = Array.from(new Set(allRows.map(r => (r.category || "").trim()).filter(Boolean))).sort();
+        categorySuggestions.innerHTML = cats.map(c => `<option value="${esc(c)}"></option>`).join("");
+      }
+
+      function renderProductsList() {
+        const q = (adminSearchInput.value || "").trim().toLowerCase();
+        const filtered = allRows.filter(row => {
+          if (activeFilter !== "all" && row.section !== activeFilter) return false;
+          if (!q) return true;
+          return (
+            String(row.title || "").toLowerCase().includes(q) ||
+            String(row.category || "").toLowerCase().includes(q) ||
+            String(row.material || "").toLowerCase().includes(q)
+          );
+        });
+
+        if (filtered.length === 0) {
+          productsListContainer.innerHTML = `
+            <div class="empty-list">
+              <h3>No products added yet.</h3>
+              <p>${q || activeFilter !== "all" ? "No products match your current filter." : "Use the Add Product form to upload your first showroom model."}</p>
+            </div>
+          `;
+          return;
+        }
+
+        const rowsHtml = filtered.map(row => {
+          const idAttr = esc(row.id);
+          const title = esc(row.title || "Untitled");
+          const sec = row.section === "electronics" ? "electronics" : "furniture";
+          const secLabel = sec === "electronics" ? "Electronics" : "Furniture";
+          const cat = esc(row.category || "General");
+          const price = esc(row.price || "Price on Request");
+          const img = esc(safeImg(row.image_url));
+          const metaParts = [row.dimensions, row.material, row.warranty].filter(Boolean).map(esc);
+
+          return `
+            <tr>
+              <td>
+                <div class="prod-cell">
+                  <img src="${img}" alt="${title}" class="prod-thumb" loading="lazy" onerror="this.onerror=null; this.src='${esc(cfg.fallbackImage)}';">
+                  <div>
+                    <div class="prod-name">${title}</div>
+                    ${metaParts.length ? `<div class="prod-meta">${metaParts.join(" &bull; ")}</div>` : ""}
+                  </div>
+                </div>
+              </td>
+              <td><span class="sec-badge sec-${sec}">${secLabel}</span></td>
+              <td>${cat}</td>
+              <td>${price}</td>
+              <td style="text-align: right;">
+                <button type="button" class="a-btn a-btn-danger js-delete-btn" data-id="${idAttr}" data-title="${title}" data-img="${esc(row.image_url || "")}">
+                  Delete
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        productsListContainer.innerHTML = `
+          <div class="products-table-wrap">
+            <table class="products-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Section</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th style="text-align: right;">Action</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        `;
+
+        productsListContainer.querySelectorAll(".js-delete-btn").forEach(btn => {
+          btn.addEventListener("click", () => handleDeleteProduct(btn));
+        });
+      }
+
+      async function loadAdminProducts() {
+        productsListContainer.innerHTML = `
+          <div style="text-align: center; padding: 2.5rem 1rem; color: var(--color-text-muted);" role="status">
+            <div class="spinner"></div>
+            <p style="margin-top: 0.65rem; font-size: 0.84rem;">Loading products...</p>
+          </div>
+        `;
+        try {
+          const { data, error } = await sb
+            .from(cfg.table)
+            .select("id, title, section, category, dimensions, material, warranty, price, image_url, created_at")
+            .order("created_at", { ascending: false });
+
+          if (error) throw error;
+          allRows = Array.isArray(data) ? data : [];
+          updateStatsAndSuggestions();
+          renderProductsList();
+        } catch (err) {
+          console.error("Failed to load products:", err);
+          showAlert(`Could not load products: ${err.message || "Unknown error"}`, "error");
+          productsListContainer.innerHTML = `
+            <div class="empty-list">
+              <h3>Could not load products</h3>
+              <p>${esc(err.message || "Check your Supabase connection and RLS SELECT policy.")}</p>
+            </div>
+          `;
+        }
+      }
+
+      async function handleDeleteProduct(btn) {
+        const id = btn.dataset.id;
+        const title = btn.dataset.title || "this product";
+        const imageUrl = btn.dataset.img || "";
+
+        if (!window.confirm(`Delete "${title}" permanently from the showroom catalogue?`)) {
+          return;
+        }
+
+        clearAlert();
+        setButtonLoading(btn, true, "Deleting...", "Delete");
+
+        try {
+          const { error } = await sb.from(cfg.table).delete().eq("id", id);
+          if (error) throw error;
+
+          // Best-effort cleanup of corresponding storage object
+          const storagePath = window.extractStoragePathFromPublicUrl(imageUrl);
+          if (storagePath) {
+            const { error: rmErr } = await sb.storage.from(cfg.bucket).remove([storagePath]);
+            if (rmErr) console.warn("Storage cleanup warning:", rmErr.message);
+          }
+
+          allRows = allRows.filter(r => String(r.id) !== String(id));
+          updateStatsAndSuggestions();
+          renderProductsList();
+          showAlert(`Deleted "${title}" successfully.`, "success");
+        } catch (err) {
+          console.error("Delete error:", err);
+          setButtonLoading(btn, false, "Deleting...", "Delete");
+          showAlert(`Failed to delete product: ${err.message || "Check RLS DELETE policy."}`, "error");
+        }
+      }
+
+      // Image preview
+      prodImage.addEventListener("change", () => {
+        if (previewObjectUrl) {
+          URL.revokeObjectURL(previewObjectUrl);
+          previewObjectUrl = null;
+        }
+        const file = prodImage.files && prodImage.files[0];
+        if (!file) {
+          imagePreview.classList.remove("is-visible");
+          imagePreview.removeAttribute("src");
+          return;
+        }
+        if (file.size > 10 * 1024 * 1024) {
+          showAlert("Image file must be 10 MB or smaller.", "error");
+          prodImage.value = "";
+          imagePreview.classList.remove("is-visible");
+          return;
+        }
+        previewObjectUrl = URL.createObjectURL(file);
+        imagePreview.src = previewObjectUrl;
+        imagePreview.classList.add("is-visible");
+      });
+
+      // Login
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearAlert();
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+
+        if (!email || !password) {
+          showAlert("Please enter both your email address and password.", "error");
+          return;
+        }
+
+        setButtonLoading(loginSubmitBtn, true, "Signing in...", "Sign In to Dashboard");
+        try {
+          const { data, error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          loginForm.reset();
+          showAlert("Signed in successfully.", "success");
+          showView(data.session);
+        } catch (err) {
+          console.error("Login error:", err);
+          showAlert(`Sign-in failed: ${err.message || "Invalid credentials."}`, "error");
+        } finally {
+          setButtonLoading(loginSubmitBtn, false, "Signing in...", "Sign In to Dashboard");
+        }
+      });
+
+      // Logout
+      logoutBtn.addEventListener("click", async () => {
+        clearAlert();
+        try {
+          const { error } = await sb.auth.signOut();
+          if (error) throw error;
+          showAlert("Signed out successfully.", "success");
+          showView(null);
+        } catch (err) {
+          showAlert(`Sign-out failed: ${err.message || "Unknown error"}`, "error");
+        }
+      });
+
+      // Add Product
+      addProductForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearAlert();
+
+        const title = document.getElementById("prodTitle").value.trim();
+        const section = document.getElementById("prodSection").value;
+        const category = document.getElementById("prodCategory").value.trim();
+        const dimensions = document.getElementById("prodDimensions").value.trim();
+        const material = document.getElementById("prodMaterial").value.trim();
+        const warranty = document.getElementById("prodWarranty").value.trim();
+        const price = document.getElementById("prodPrice").value.trim() || "Price on Request";
+        const file = prodImage.files && prodImage.files[0];
+
+        if (!title || !category || !file) {
+          showAlert("Please fill Title, Category, and select a Product Image.", "error");
+          return;
+        }
+
+        const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+        if (!allowedTypes.includes(file.type)) {
+          showAlert("Unsupported image format. Please choose a JPG, PNG, WebP, or GIF image.", "error");
+          return;
+        }
+        if (file.size > 10 * 1024 * 1024) {
+          showAlert("Image file must be 10 MB or smaller.", "error");
+          return;
+        }
+
+        setButtonLoading(addSubmitBtn, true, "Uploading & saving...", "Upload & Save Product");
+        let uploadedPath = null;
+
+        try {
+          const extMatch = (file.name || "").match(/\.([a-z0-9]+)$/i);
+          const ext = extMatch ? extMatch[1].toLowerCase() : (file.type.split("/")[1] || "jpg").replace("jpeg", "jpg");
+          const baseName = (file.name || "product").replace(/\.[^.]+$/, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "product";
+          uploadedPath = `${section}/${Date.now()}-${baseName}.${ext}`;
+
+          const { error: uploadErr } = await sb.storage
+            .from(cfg.bucket)
+            .upload(uploadedPath, file, { contentType: file.type, upsert: false });
+
+          if (uploadErr) throw uploadErr;
+
+          const { data: pubData } = sb.storage.from(cfg.bucket).getPublicUrl(uploadedPath);
+          const imageUrl = pubData && pubData.publicUrl ? pubData.publicUrl : "";
+          if (!imageUrl) throw new Error("Failed to resolve uploaded image public URL.");
+
+          const payload = {
+            title,
+            section,
+            category,
+            dimensions: dimensions || null,
+            material: material || null,
+            warranty: warranty || null,
+            price,
+            image_url: imageUrl
+          };
+
+          const { data: inserted, error: insertErr } = await sb
+            .from(cfg.table)
+            .insert([payload])
+            .select("id, title, section, category, dimensions, material, warranty, price, image_url, created_at")
+            .single();
+
+          if (insertErr) throw insertErr;
+
+          uploadedPath = null; // Insert succeeded — keep image
+          allRows.unshift(inserted);
+          updateStatsAndSuggestions();
+          renderProductsList();
+
+          addProductForm.reset();
+          document.getElementById("prodPrice").value = "Price on Request";
+          if (previewObjectUrl) {
+            URL.revokeObjectURL(previewObjectUrl);
+            previewObjectUrl = null;
+          }
+          imagePreview.classList.remove("is-visible");
+          imagePreview.removeAttribute("src");
+          showAlert(`Added "${title}" to ${section === "electronics" ? "Electronics" : "Furniture"} successfully.`, "success");
+        } catch (err) {
+          console.error("Add product error:", err);
+          if (uploadedPath) {
+            await sb.storage.from(cfg.bucket).remove([uploadedPath]).catch(() => {});
+          }
+          showAlert(`Failed to add product: ${err.message || "Check Supabase Storage & RLS policies."}`, "error");
+        } finally {
+          setButtonLoading(addSubmitBtn, false, "Uploading & saving...", "Upload & Save Product");
+        }
+      });
+
+      // Filter & Search
+      document.querySelectorAll(".filter-pill").forEach(pill => {
+        pill.addEventListener("click", () => {
+          document.querySelectorAll(".filter-pill").forEach(p => {
+            p.classList.remove("active");
+            p.setAttribute("aria-pressed", "false");
+          });
+          pill.classList.add("active");
+          pill.setAttribute("aria-pressed", "true");
+          activeFilter = pill.dataset.filter;
+          renderProductsList();
+        });
+      });
+
+      adminSearchInput.addEventListener("input", renderProductsList);
+      refreshProductsBtn.addEventListener("click", () => {
+        clearAlert();
+        loadAdminProducts();
+      });
+
+      // Boot Auth Session
+      async function initAdmin() {
+        if (!sb) {
+          bootLoader.classList.add("is-hidden");
+          showAlert("Supabase SDK failed to load. Please check your internet connection and refresh.", "error");
+          return;
+        }
+        try {
+          const { data, error } = await sb.auth.getSession();
+          if (error) throw error;
+          showView(data.session);
+        } catch (err) {
+          console.error("Session check error:", err);
+          showView(null);
+          showAlert(`Session check error: ${err.message || "Unknown error"}`, "error");
+        }
+      }
+
+      initAdmin();
+    })();
+  </script>
+</body>
+
+</html>

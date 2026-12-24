@@ -19,13 +19,19 @@
   <meta property="og:type" content="website">
 
   <!-- Favicon (Official Supplied Logo) -->
-  <link rel="icon" type="image/jpeg" href="assets/images/aisha-logo-real.jpg">
+  <link rel="icon" type="image/webp" href="assets/images/aisha-logo-real.webp">
+
+  <!-- Resource Hints & Early Font Loading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap">
+  <link rel="preload" as="image" href="assets/images/aisha-showroom-hero-bg.webp" fetchpriority="high">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=9.8">
-  <link rel="stylesheet" href="css/style.css?v=9.8">
-  <link rel="stylesheet" href="css/responsive.css?v=9.8">
-  <link rel="stylesheet" href="css/cinematic-doors.css?v=10.0">
+  <link rel="stylesheet" href="css/style.css?v=10.1">
+  <link rel="stylesheet" href="css/responsive.css?v=10.1">
+  <link rel="preload" as="style" href="css/cinematic-doors.css?v=10.1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="css/cinematic-doors.css?v=10.1"></noscript>
   <!-- Instant Fail-Safe Mobile Navigation Controller -->
   <script>
     (function () {
@@ -115,7 +121,7 @@
       <!-- Luxury Brand Hero Introduction Card -->
       <div class="doors-brand-hero">
         <div class="doors-logo-emblem">
-          <img src="assets/images/aisha-logo-real.jpg" alt="Aisha Official Logo">
+          <img src="assets/images/aisha-logo-real.webp" alt="Aisha Official Logo">
         </div>
         <div class="doors-eyebrow">Flagship Showroom &bull; Indi, Vijayapura</div>
         <h1 class="doors-welcome-title">
@@ -217,7 +223,7 @@
         <div class="plaque-outer-carved-rim">
           <div class="plaque-brass-bezel">
             <div class="plaque-logo-wrap">
-              <img src="assets/images/aisha-logo-real.jpg" alt="Aisha Furniture & Electronics Official Logo"
+              <img src="assets/images/aisha-logo-real.webp" alt="Aisha Furniture & Electronics Official Logo"
                 class="plaque-logo-img">
             </div>
           </div>
@@ -270,7 +276,7 @@
       <nav class="nav-container" aria-label="Main Navigation">
         <!-- Brand Logo with Actual Supplied Logo -->
         <a href="index.html" class="nav-brand" aria-label="Aisha Furniture & Electronics Home">
-          <img src="assets/images/aisha-logo-real.jpg" alt="Aisha Official Logo" class="brand-official-logo">
+          <img src="assets/images/aisha-logo-real.webp" alt="Aisha Official Logo" class="brand-official-logo" width="44" height="44" decoding="async">
           <div class="brand-text-wrap">
             <div class="brand-title">AISHA<span>.</span></div>
             <div class="brand-sub">Furniture &bull; Electronics &bull; Indi</div>
@@ -282,7 +288,7 @@
           <!-- Mobile Drawer Branded Header & Close Button -->
           <li class="nav-drawer-header">
             <div class="nav-drawer-brand">
-              <img src="assets/images/aisha-logo-real.jpg" alt="Aisha" class="nav-drawer-logo">
+              <img src="assets/images/aisha-logo-real.webp" alt="Aisha" class="nav-drawer-logo">
               <div class="nav-drawer-title-group">
                 <span class="nav-drawer-title">AISHA FURNITURE</span>
                 <span class="nav-drawer-subtitle">&amp; Electronics &bull; Indi Flagship</span>
@@ -332,7 +338,7 @@
         <!-- Header Actions -->
         <div class="nav-actions">
           <button type="button" class="nav-search-btn trigger-search-modal" aria-label="Search Catalogue">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
@@ -362,8 +368,8 @@
           </div>
 
           <a href="https://wa.me/919902403250?text=Hello%20Aisha%20Furniture,%20I%20would%20like%20to%20enquire%20about%20a%20showroom%20visit."
-            target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm" aria-label="WhatsApp Showroom Enquiry Desk">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path
                 d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
             </svg>
@@ -373,7 +379,7 @@
           <!-- Mobile Toggle Button -->
           <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle mobile menu"
             aria-expanded="false" onclick="window.toggleAishaMobileNav && window.toggleAishaMobileNav(event)">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <line x1="3" y1="12" x2="21" y2="12"></line>
               <line x1="3" y1="6" x2="21" y2="6"></line>
               <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -390,9 +396,9 @@
          ======================================================================== -->
     <section class="cinematic-hero" id="heroOpening" aria-labelledby="cinematicHeroTitle">
       <div class="cinematic-hero-bg-wrap" aria-hidden="true">
-        <img src="assets/images/aisha-showroom-hero-bg.jpg"
+        <img src="assets/images/aisha-showroom-hero-bg.webp"
           onerror="this.src='https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2400&q=85'"
-          alt="Aisha Luxury Showroom Living Space" class="cinematic-hero-bg-img" fetchpriority="high">
+          alt="Aisha Luxury Showroom Living Space" class="cinematic-hero-bg-img" width="1376" height="768" fetchpriority="high" decoding="async">
         <div class="cinematic-hero-overlay"></div>
         <div class="cinematic-hero-cove-light"></div>
       </div>
@@ -401,7 +407,7 @@
         <!-- Brand Crest with Official Logo & Tagline -->
         <div class="cinematic-brand-crest">
           <div class="brand-crest-emblem">
-            <img src="assets/images/aisha-logo-real.jpg" alt="Aisha Furniture &amp; Electronics Official Logo"
+            <img src="assets/images/aisha-logo-real.webp" alt="Aisha Furniture &amp; Electronics Official Logo"
               class="brand-crest-img">
           </div>
           <div class="brand-crest-text">
@@ -667,7 +673,7 @@
           <article class="showcase-card" onclick="window.location.href='furniture.html'" role="region"
             aria-label="Explore Furniture Collection">
             <div class="showcase-image-wrap">
-              <img src="assets/images/furniture-explore-hero.jpg" alt="Aisha Luxury Furniture Showroom Living Room"
+              <img src="assets/images/furniture-explore-hero.webp" alt="Aisha Luxury Furniture Showroom Living Room"
                 class="showcase-img" loading="eager" width="1200" height="750">
               <div class="showcase-image-badges">
                 <span class="showcase-badge-pill">
@@ -721,7 +727,7 @@
           <article class="showcase-card" onclick="window.location.href='electronics.html'" role="region"
             aria-label="Explore Electronics Collection">
             <div class="showcase-image-wrap">
-              <img src="assets/images/electronics-explore-hero.jpg"
+              <img src="assets/images/electronics-explore-hero.webp"
                 alt="Aisha Electronics 4K OLED Smart TVs & Smart Appliances Wing" class="showcase-img" loading="eager"
                 width="1200" height="750">
               <div class="showcase-image-badges">
@@ -948,7 +954,7 @@
         <!-- Col 1: Brand & Showroom Credential -->
         <div class="footer-brand">
           <div class="footer-brand-header">
-            <img src="assets/images/aisha-logo-real.jpg" alt="Aisha Official Logo" class="footer-official-logo">
+            <img src="assets/images/aisha-logo-real.webp" alt="Aisha Official Logo" class="footer-official-logo">
             <div class="brand-text-wrap">
               <div class="brand-title">AISHA<span>.</span></div>
               <div class="brand-sub">Furniture &bull; Electronics &bull; Indi</div>
@@ -1333,11 +1339,11 @@
   </div>
 
   <!-- SCRIPTS -->
-  <script src="js/products-data.js?v=9.8"></script>
-  <script src="js/new-arrivals-data.js?v=9.8"></script>
-  <script src="js/enquiry.js?v=9.8"></script>
-  <script src="js/main.js?v=9.8"></script>
-  <script src="js/cinematic-doors.js?v=9.8"></script>
+  <script src="js/products-data.js?v=10.1"></script>
+  <script src="js/new-arrivals-data.js?v=10.1"></script>
+  <script src="js/enquiry.js?v=10.1"></script>
+  <script src="js/main.js?v=10.1"></script>
+  <script src="js/cinematic-doors.js?v=10.1"></script>
 </body>
 
 </html>

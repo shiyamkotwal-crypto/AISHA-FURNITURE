@@ -7,7 +7,7 @@
   <title>Electronics Catalogue | Aisha Furniture &amp; Electronics</title>
   <meta name="description"
     content="Explore all 10 home electronics categories at Aisha Electronics showroom, Indi, Vijayapura. Sony OLEDs, Samsung Neo QLEDs, LG French Door Refrigerators, Bosch ovens, and Inverter ACs.">
-  <link rel="icon" type="image/jpeg" href="assets/images/aisha-logo-real.jpg">
+  <link rel="icon" type="image/webp" href="assets/images/aisha-logo-real.webp">
   <link rel="stylesheet" href="css/style.css?v=9.4">
   <link rel="stylesheet" href="css/responsive.css?v=9.4">
   <style>
@@ -293,7 +293,7 @@
       <nav class="nav-container" aria-label="Main Navigation">
         <!-- Brand Logo with Actual Supplied Logo -->
         <a href="index.html" class="nav-brand" aria-label="Aisha Furniture & Electronics Home">
-          <img src="assets/images/aisha-logo-real.jpg" alt="Aisha Official Logo" class="brand-official-logo">
+          <img src="assets/images/aisha-logo-real.webp" alt="Aisha Official Logo" class="brand-official-logo">
           <div class="brand-text-wrap">
             <div class="brand-title">AISHA<span>.</span></div>
             <div class="brand-sub">Furniture &bull; Electronics &bull; Indi</div>
@@ -305,7 +305,7 @@
           <!-- Mobile Drawer Branded Header & Close Button -->
           <li class="nav-drawer-header">
             <div class="nav-drawer-brand">
-              <img src="assets/images/aisha-logo-real.jpg" alt="Aisha" class="nav-drawer-logo">
+              <img src="assets/images/aisha-logo-real.webp" alt="Aisha" class="nav-drawer-logo">
               <div class="nav-drawer-title-group">
                 <span class="nav-drawer-title">AISHA FURNITURE</span>
                 <span class="nav-drawer-subtitle">&amp; Electronics &bull; Indi Flagship</span>
@@ -467,7 +467,7 @@
           <div class="showroom-hero-media">
             <div class="showroom-building-card" onclick="window.location.href='showroom-review.html'"
               title="Aisha Furniture &amp; Electronics Grand Showroom Front View, Indi">
-              <img src="assets/images/showroom/aisha-showroom-exterior.jpg"
+              <img src="assets/images/showroom/aisha-showroom-exterior.webp"
                 alt="Aisha Furniture &amp; Electronics Grand Showroom Front View, Railway Station Road, Indi"
                 class="showroom-building-img">
               <div class="showroom-building-badge">
@@ -560,7 +560,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <div class="footer-brand-header">
-            <img src="assets/images/aisha-logo-real.jpg" alt="Aisha Official Logo" class="footer-official-logo">
+            <img src="assets/images/aisha-logo-real.webp" alt="Aisha Official Logo" class="footer-official-logo">
             <div class="brand-text-wrap">
               <div class="brand-title">AISHA<span>.</span></div>
               <div class="brand-sub">Furniture &bull; Electronics &bull; Indi</div>
@@ -800,10 +800,12 @@
     </div>
   </div>
 
-  <script src="js/products-data.js?v=9.4"></script>
-  <script src="js/new-arrivals-data.js?v=9.4"></script>
-  <script src="js/enquiry.js?v=9.4"></script>
-  <script src="js/main.js?v=9.4"></script>
+  <script src="js/products-data.js?v=10.1"></script>
+  <script src="js/new-arrivals-data.js?v=10.1"></script>
+  <script src="js/enquiry.js?v=10.1"></script>
+  <script src="js/main.js?v=10.1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js?v=10.3"></script>
   <script>
     (function () {
       function getCardHtml(product) {
@@ -822,17 +824,17 @@
         return `
         <article class="product-card" data-id="${product.id}">
           <div class="card-media" onclick="if(window.ShowroomEnquiry && ShowroomEnquiry.openQuickView) ShowroomEnquiry.openQuickView('${product.id}')" title="Quick View ${product.name}">
-            <img src="${product.image}" alt="${product.name}" class="card-product-img" loading="lazy" onerror="this.onerror=null; this.src='assets/images/showroom/aisha-showroom-exterior.jpg';">
+            <img src="${product.image}" alt="${product.name}" class="card-product-img" loading="lazy" onerror="this.onerror=null; this.src='assets/images/showroom/aisha-showroom-exterior.webp';">
             <!-- Discreet Aisha Brand Logo on Side (Top-Left) -->
             <div class="card-brand-badge" style="position: absolute; top: 9px; left: 9px; display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px 2px 3px; background: rgba(10, 12, 16, 0.92); border: 1px solid rgba(212, 175, 55, 0.7); border-radius: 999px; z-index: 5; pointer-events: none; width: auto; max-width: 90px; height: 24px; box-sizing: border-box;">
-              <span class="brand-badge-logo" style="width: 18px; height: 18px; min-width: 18px; max-width: 18px; min-height: 18px; max-height: 18px; border-radius: 50%; background-image: url('assets/images/aisha-logo-real.jpg'); background-size: cover; background-position: center; border: 1px solid #D4AF37; display: inline-block; flex-shrink: 0; box-sizing: border-box;"></span>
+              <span class="brand-badge-logo" style="width: 18px; height: 18px; min-width: 18px; max-width: 18px; min-height: 18px; max-height: 18px; border-radius: 50%; background-image: url('assets/images/aisha-logo-real.webp'); background-size: cover; background-position: center; border: 1px solid #D4AF37; display: inline-block; flex-shrink: 0; box-sizing: border-box;"></span>
               <span class="brand-badge-text" style="font-size: 0.62rem; font-weight: 800; color: #FFF0B2; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1;">AISHA</span>
             </div>
           </div>
           <div class="card-content">
             <div class="card-category-row">
               <div style="display: flex; align-items: center; gap: 6px; min-width: 0;">
-                <span style="width: 15px; height: 15px; min-width: 15px; border-radius: 50%; background-image: url('assets/images/aisha-logo-real.jpg'); background-size: cover; background-position: center; border: 1px solid #D4AF37; display: inline-block; flex-shrink: 0;"></span>
+                <span style="width: 15px; height: 15px; min-width: 15px; border-radius: 50%; background-image: url('assets/images/aisha-logo-real.webp'); background-size: cover; background-position: center; border: 1px solid #D4AF37; display: inline-block; flex-shrink: 0;"></span>
                 <span class="card-category" style="margin-bottom: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${catLabel}</span>
               </div>
               <span class="card-verified-tag" style="color: #8F7249; background: rgba(143,114,73,0.08); border-color: rgba(143,114,73,0.25);" title="Permanent Floor Staged Collection">
@@ -875,9 +877,54 @@
         let selectedCatSlug = urlParams.get("cat") || "all";
         let activeSubcat = urlParams.get("sub") || null;
 
-        const masterList = window.MASTER_PRODUCTS || (typeof MASTER_PRODUCTS !== "undefined" ? MASTER_PRODUCTS : []) || [];
-        const allElectronics = masterList.filter(p => p.mainCategory === "electronics" || p.category === "electronics" || (p.id && p.id.startsWith("e-")));
-        const taxonomy = window.ELECTRONICS_TAXONOMY || (typeof ELECTRONICS_TAXONOMY !== "undefined" ? ELECTRONICS_TAXONOMY : []) || [];
+        let allElectronics = [];
+        let taxonomy = Array.isArray(window.ELECTRONICS_TAXONOMY) ? [...window.ELECTRONICS_TAXONOMY] : [];
+        let isLoading = true;
+        let loadError = null;
+
+        function buildDynamicTaxonomy(items) {
+          const base = Array.isArray(window.ELECTRONICS_TAXONOMY) ? window.ELECTRONICS_TAXONOMY : [];
+          const map = new Map();
+          base.forEach(c => map.set(c.slug, { ...c, subcategories: [...(c.subcategories || [])] }));
+          items.forEach(p => {
+            const slug = p.categorySlug || (window.slugifyCategory ? window.slugifyCategory(p.categoryName) : "general");
+            const name = p.categoryName || "General";
+            if (!map.has(slug)) {
+              map.set(slug, {
+                slug,
+                name,
+                description: `Live showroom ${name} collection at Aisha Electronics, Indi.`,
+                subcategories: []
+              });
+            }
+          });
+          return Array.from(map.values());
+        }
+
+        function setGridLoading() {
+          if (count) count.textContent = "Loading...";
+          grid.innerHTML = `
+            <div class="catalog-empty-state" style="grid-column: 1 / -1; text-align: center; padding: 4rem 1.5rem; background-color: var(--color-bg-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg);" role="status" aria-live="polite">
+              <div style="width: 38px; height: 38px; margin: 0 auto 1rem; border: 3px solid var(--color-border); border-top-color: var(--color-gold); border-radius: 50%; animation: aishaSpin 0.8s linear infinite;"></div>
+              <p style="font-size: var(--text-sm); color: var(--color-text-muted); margin: 0;">Loading showroom electronics...</p>
+            </div>
+            <style>@keyframes aishaSpin { to { transform: rotate(360deg); } }</style>
+          `;
+        }
+
+        function renderErrorState(message) {
+          const esc = window.escapeHtml || (v => String(v));
+          if (count) count.textContent = "0 Display Models";
+          grid.innerHTML = `
+            <div class="catalog-empty-state" style="grid-column: 1 / -1; text-align: center; padding: 4rem 1.5rem; background-color: var(--color-bg-surface); border: 1px dashed #B84C4C; border-radius: var(--radius-lg);" role="alert">
+              <h3 style="font-family: var(--font-display); font-size: var(--text-xl); color: var(--color-text-primary); margin-bottom: 0.5rem;">Unable to load products</h3>
+              <p style="font-size: var(--text-sm); color: var(--color-text-muted); max-width: 460px; margin: 0 auto 1.25rem;">${esc(message || "Please check your connection and try again.")}</p>
+              <button type="button" class="btn btn-gold btn-sm" id="retryElectronicsLoadBtn">Retry</button>
+            </div>
+          `;
+          const retryBtn = document.getElementById("retryElectronicsLoadBtn");
+          if (retryBtn) retryBtn.addEventListener("click", loadLiveElectronics);
+        }
 
         function matchesSubcat(product, targetSub) {
           if (!targetSub) return true;
@@ -1105,7 +1152,10 @@
             }
           }
 
-          if (count) count.textContent = `${displayItems.length} Display Models`;
+          if (count) {
+            const label = displayItems.length === 1 ? "Display Model" : "Display Models";
+            count.textContent = `${displayItems.length} ${label}`;
+          }
 
           if (displayItems.length === 0) {
             grid.innerHTML = `
@@ -1227,22 +1277,56 @@
           }
         }
 
-        try {
+        function refreshAllViews() {
           renderNav();
           renderCatalogue();
           renderMobileCategoryNav();
-        } catch (err) {
-          console.error("Error during electronics render:", err);
-          grid.innerHTML = allElectronics.map(p => getCardHtml(p)).join("");
         }
+
+        async function loadLiveElectronics() {
+          isLoading = true;
+          loadError = null;
+          setGridLoading();
+          try {
+            if (typeof window.fetchShowroomProducts !== "function") {
+              throw new Error("Supabase configuration failed to load.");
+            }
+            allElectronics = await window.fetchShowroomProducts("electronics");
+            taxonomy = buildDynamicTaxonomy(allElectronics);
+            if (selectedCatSlug !== "all" && !taxonomy.some(c => c.slug === selectedCatSlug)) {
+              selectedCatSlug = "all";
+            }
+            isLoading = false;
+            refreshAllViews();
+            const mobBtn = document.querySelector("#electronicsMobileCatBar .mobile-cat-toggle-btn span");
+            if (mobBtn) mobBtn.textContent = `Divisions (${taxonomy.length})`;
+          } catch (err) {
+            isLoading = false;
+            loadError = err && err.message ? err.message : "Could not connect to the showroom database.";
+            console.error("Electronics Supabase fetch error:", err);
+            allElectronics = [];
+            taxonomy = buildDynamicTaxonomy([]);
+            renderNav();
+            renderMobileCategoryNav();
+            renderErrorState(loadError);
+          }
+        }
+
+        loadLiveElectronics();
+      }
+
+      let electronicsBooted = false;
+      function bootElectronics() {
+        if (electronicsBooted) return;
+        electronicsBooted = true;
+        initElectronicsCatalogue();
       }
 
       if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initElectronicsCatalogue);
+        document.addEventListener("DOMContentLoaded", bootElectronics);
       } else {
-        initElectronicsCatalogue();
+        bootElectronics();
       }
-      setTimeout(initElectronicsCatalogue, 100);
     })();
   </script>
   <!-- FLOATING WHATSAPP BUTTON -->

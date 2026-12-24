@@ -19,7 +19,7 @@ const SHOWROOM_CONFIG = {
   country: "India",
   showroomTimings: "Monday to Sunday: 10:00 AM – 9:00 PM",
   landmark: "Near Mahaveer Circle & Railway Station Road",
-  officialLogo: "assets/images/aisha-logo-real.jpg"
+  officialLogo: "assets/images/aisha-logo-real.webp"
 };
 
 /* ==========================================================================
