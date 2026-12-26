@@ -28,10 +28,23 @@
   <link rel="preload" as="image" href="assets/images/aisha-showroom-hero-bg.webp" fetchpriority="high">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=10.1">
-  <link rel="stylesheet" href="css/responsive.css?v=10.1">
-  <link rel="preload" as="style" href="css/cinematic-doors.css?v=10.1" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="css/cinematic-doors.css?v=10.1"></noscript>
+  <link rel="stylesheet" href="css/style.css?v=10.7">
+  <link rel="stylesheet" href="css/responsive.css?v=10.7">
+  <link rel="stylesheet" href="css/cinematic-doors.css?v=10.7">
+  <style>
+    html.doors-already-seen #cinematicDoorsOverlay { display: none !important; }
+  </style>
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var forceIntro = params.get('intro') === '1' || params.get('intro') === 'true' || window.location.hash === '#intro';
+        if (!forceIntro && window.sessionStorage && window.sessionStorage.getItem('aisha_cinematic_doors_seen')) {
+          document.documentElement.classList.add('doors-already-seen');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <!-- Instant Fail-Safe Mobile Navigation Controller -->
   <script>
     (function () {
@@ -1342,8 +1355,10 @@
   <script src="js/products-data.js?v=10.1"></script>
   <script src="js/new-arrivals-data.js?v=10.1"></script>
   <script src="js/enquiry.js?v=10.1"></script>
-  <script src="js/main.js?v=10.1"></script>
-  <script src="js/cinematic-doors.js?v=10.1"></script>
+  <script src="js/main.js?v=10.7"></script>
+  <script src="js/cinematic-doors.js?v=10.7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js?v=10.7"></script>
 </body>
 
 </html>

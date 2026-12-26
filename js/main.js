@@ -304,6 +304,18 @@ function createProductCardHtml(product, options = {}) {
   const safeName = esc(product.name);
   const safeCatLabel = esc(categoryLabel);
   const safePrice = esc(product.price || "Price on Request");
+  const statusVal = String(product.status || "In Stock").trim();
+  const isSoldOut = statusVal === "Sold Out";
+  const isNewStatus = statusVal === "New Arrival";
+  const waHref = typeof window.buildProductWhatsAppLink === "function"
+    ? window.buildProductWhatsAppLink(product)
+    : `https://wa.me/919902403250?text=${encodeURIComponent(`Hello Aisha Furniture & Electronics, I would like to ask the price and availability for: ${product.name} (${categoryLabel}) - ${product.price || "Price on Request"}`)}`;
+
+  const statusBadgeHtml = isSoldOut
+    ? `<span class="card-status-badge card-status-sold" aria-label="Sold Out">Sold Out</span>`
+    : (isNewStatus
+      ? `<span class="card-status-badge card-status-new" aria-label="New Arrival"><span class="card-status-dot" aria-hidden="true"></span>New Arrival</span>`
+      : '');
 
   const specsHtml = specs.slice(0, 3).map(s => `
     <div class="card-spec-row">
@@ -313,7 +325,7 @@ function createProductCardHtml(product, options = {}) {
   `).join("");
 
   return `
-    <article class="product-card" data-id="${safeId}">
+    <article class="product-card ${isSoldOut ? 'is-sold-out' : ''}" data-id="${safeId}">
       <div class="card-media" onclick="ShowroomEnquiry.openQuickView(this.closest('article').dataset.id)" title="Quick View ${safeName}">
         <img src="${esc(safeImg)}" alt="${safeName}" class="card-product-img" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='assets/images/showroom/aisha-showroom-exterior.webp';">
 
@@ -323,13 +335,8 @@ function createProductCardHtml(product, options = {}) {
           <span class="brand-badge-text" style="font-size: 0.62rem; font-weight: 800; color: #FFF0B2; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1;">AISHA</span>
         </div>
 
-        <!-- 20-Day Showroom Lifecycle Countdown Badge (Top-Right) -->
-        ${(isNewArrivalsSection && product.isNewArrival && arrivalStatus.isEligible) ? `
-          <div class="card-countdown-badge" style="position: absolute; top: 9px; right: 9px; display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; background: rgba(12, 16, 20, 0.92); border: 1px solid rgba(37, 211, 102, 0.65); border-radius: 999px; z-index: 5; pointer-events: none; height: 24px; box-sizing: border-box;" title="Active New Arrival (20-Day Showroom Floor Spotlight)">
-            <span class="countdown-pulse-dot" style="width: 6px; height: 6px; border-radius: 50%; background: #25D366; box-shadow: 0 0 6px #25D366; flex-shrink: 0;"></span>
-            <span class="countdown-text" style="font-size: 0.62rem; font-weight: 700; color: #85F5B5; white-space: nowrap; line-height: 1;">${arrivalStatus.daysRemaining} Days Left</span>
-          </div>
-        ` : ''}
+        <!-- Stock Status Badge (New Arrival / Sold Out) -->
+        ${statusBadgeHtml}
       </div>
 
       <div class="card-content">
@@ -338,16 +345,19 @@ function createProductCardHtml(product, options = {}) {
             <span style="width: 15px; height: 15px; min-width: 15px; border-radius: 50%; background-image: url('assets/images/aisha-logo-real.webp'); background-size: cover; background-position: center; border: 1px solid #D4AF37; display: inline-block; flex-shrink: 0;"></span>
             <span class="card-category" style="margin-bottom: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${safeCatLabel}</span>
           </div>
-          ${(isNewArrivalsSection && product.isNewArrival && arrivalStatus.isEligible) ? `
-            <span class="card-verified-tag" title="Verified Showroom Floor Piece (20-Day Active Spotlight)">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              <span>Fresh 20D</span>
+          ${isSoldOut ? `
+            <span class="card-verified-tag" style="color: #8F1D1D; background: #FDF0F0; border-color: #E8B4B4;">
+              <span>Sold Out</span>
+            </span>
+          ` : (isNewStatus ? `
+            <span class="card-verified-tag" style="color: #0D5C30; background: #EBF7F0; border-color: #A7DFBE;">
+              <span>New Arrival</span>
             </span>
           ` : `
             <span class="card-verified-tag" style="color: #6F5633; background: rgba(143,114,73,0.1); border-color: rgba(143,114,73,0.3);">
-              <span>Floor Staged</span>
+              <span>In Stock</span>
             </span>
-          `}
+          `)}
         </div>
 
         <h3 class="card-title">
@@ -362,12 +372,12 @@ function createProductCardHtml(product, options = {}) {
           <div class="card-price">
             <span class="card-price-value">${safePrice}</span>
           </div>
-          <button type="button" class="btn-whatsapp card-wa-btn" onclick="ShowroomEnquiry.openProductEnquiry(this.closest('article').dataset.id)" aria-label="Enquire on WhatsApp about ${safeName}">
+          <a href="${esc(waHref)}" target="_blank" rel="noopener" class="btn-whatsapp card-wa-btn" aria-label="Ask price on WhatsApp for ${safeName}">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
             </svg>
-            <span>Enquire on WhatsApp</span>
-          </button>
+            <span>Ask Price on WhatsApp</span>
+          </a>
         </div>
       </div>
     </article>

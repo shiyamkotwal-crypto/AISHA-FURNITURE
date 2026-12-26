@@ -485,7 +485,7 @@
     .products-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 580px;
+      min-width: 700px;
     }
 
     .products-table th {
@@ -576,6 +576,199 @@
 
     .is-hidden {
       display: none !important;
+    }
+
+    /* Top Offer Banner Manager Card */
+    .banner-manager-card {
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border);
+      border-left: 4px solid var(--color-gold);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .banner-manager-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+
+    .banner-manager-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--color-text-primary);
+      margin-bottom: 0.15rem;
+    }
+
+    .banner-manager-sub {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      margin: 0;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--color-text-primary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-track {
+      position: relative;
+      width: 46px;
+      height: 26px;
+      background-color: #CFC7BA;
+      border-radius: 999px;
+      transition: background-color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .toggle-track::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .toggle-input:checked + .toggle-track {
+      background-color: #0F7A3E;
+    }
+
+    .toggle-input:checked + .toggle-track::after {
+      transform: translateX(20px);
+    }
+
+    .toggle-input:focus-visible + .toggle-track {
+      box-shadow: 0 0 0 3px var(--color-gold-glaze);
+    }
+
+    .banner-form-row {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .banner-form-row .field-input {
+      flex: 1 1 260px;
+    }
+
+    .banner-live-preview {
+      margin-top: 0.85rem;
+      background: linear-gradient(90deg, #1B1610 0%, #2C2214 50%, #1B1610 100%);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: #FFF4CC;
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.9rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-align: center;
+    }
+
+    .banner-live-preview.is-off {
+      background: var(--color-bg-alt);
+      border-color: var(--color-border);
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+
+    .banner-preview-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #D4AF37;
+      flex-shrink: 0;
+    }
+
+    .banner-live-preview.is-off .banner-preview-dot {
+      background: #B0A89C;
+    }
+
+    /* Inline Stock Status Select in Products Table */
+    .status-select-inline {
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.34rem 0.55rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background-color: #FFFFFF;
+      color: var(--color-text-primary);
+      cursor: pointer;
+      min-width: 118px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .status-select-inline.status-in-stock {
+      border-color: #D5CAB8;
+      background-color: #FAF6EE;
+      color: #6B5330;
+    }
+
+    .status-select-inline.status-new-arrival {
+      border-color: #9AD7B4;
+      background-color: #EBF7F0;
+      color: #0D5C30;
+    }
+
+    .status-select-inline.status-sold-out {
+      border-color: #E6B8B8;
+      background-color: #FDF0F0;
+      color: #8F1D1D;
+    }
+
+    .status-select-inline:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    /* Compression Stats Note */
+    .compress-info {
+      margin-top: 0.5rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #0D5C30;
+      background: #EBF7F0;
+      border: 1px solid #A7DFBE;
+      border-radius: var(--radius-sm);
+      padding: 0.35rem 0.65rem;
+      display: none;
+    }
+
+    .compress-info.is-visible {
+      display: block;
+    }
+
+    .compress-info.is-warn {
+      color: #6B5330;
+      background: #FAF3E3;
+      border-color: #DFC896;
     }
 
     /* Responsive */
@@ -704,6 +897,31 @@
         </div>
       </div>
 
+      <!-- Top Offer Banner Manager -->
+      <section class="banner-manager-card" aria-labelledby="bannerManagerHeading">
+        <div class="banner-manager-top">
+          <div>
+            <h2 id="bannerManagerHeading" class="banner-manager-title">Top Offer Banner</h2>
+            <p class="banner-manager-sub">Displays a sleek dismissible festival or discount bar across Home, Furniture, and Electronics.</p>
+          </div>
+          <label class="toggle-label" for="bannerEnabledToggle">
+            <input type="checkbox" id="bannerEnabledToggle" class="toggle-input">
+            <span class="toggle-track" aria-hidden="true"></span>
+            <span id="bannerToggleStateText">OFF</span>
+          </label>
+        </div>
+
+        <form id="bannerSettingsForm" class="banner-form-row">
+          <input type="text" id="bannerTextInput" class="field-input" maxlength="160" placeholder="e.g., Shaadi Season Offer: 15% Off on All Sofas &amp; Beds" aria-label="Offer banner text">
+          <button type="submit" id="saveBannerBtn" class="a-btn a-btn-gold">Save Banner</button>
+        </form>
+
+        <div id="bannerLivePreview" class="banner-live-preview is-off" aria-live="polite">
+          <span class="banner-preview-dot" aria-hidden="true"></span>
+          <span id="bannerPreviewText">Banner is currently OFF (hidden on storefront).</span>
+        </div>
+      </section>
+
       <div class="dashboard-grid">
         <!-- Left: Add Product Form -->
         <aside class="panel-card" aria-labelledby="addProductHeading">
@@ -742,14 +960,23 @@
               </div>
             </div>
 
+            <div class="field-group">
+              <label for="prodWarranty" class="field-label">Warranty</label>
+              <input type="text" id="prodWarranty" class="field-input" placeholder="e.g., 5 Years / 1 Year Brand">
+            </div>
+
             <div class="field-row-2">
-              <div class="field-group">
-                <label for="prodWarranty" class="field-label">Warranty</label>
-                <input type="text" id="prodWarranty" class="field-input" placeholder="e.g., 5 Years / 1 Year Brand">
-              </div>
               <div class="field-group">
                 <label for="prodPrice" class="field-label">Price</label>
                 <input type="text" id="prodPrice" class="field-input" value="Price on Request" placeholder="Price on Request">
+              </div>
+              <div class="field-group">
+                <label for="prodStatus" class="field-label">Stock Status</label>
+                <select id="prodStatus" class="field-select">
+                  <option value="In Stock">In Stock</option>
+                  <option value="New Arrival">New Arrival</option>
+                  <option value="Sold Out">Sold Out</option>
+                </select>
               </div>
             </div>
 
@@ -757,7 +984,8 @@
               <label for="prodImage" class="field-label">Product Image <span class="field-req">*</span></label>
               <div class="upload-box">
                 <input type="file" id="prodImage" accept="image/jpeg,image/png,image/webp,image/gif" required style="width: 100%; font-size: 0.8rem;">
-                <p class="field-hint">JPG, PNG, WebP, or GIF &bull; Max 10 MB</p>
+                <p class="field-hint">JPG, PNG, WebP, or GIF &bull; Auto-resized to max 1200px &amp; compressed (~under 200 KB)</p>
+                <div id="compressInfo" class="compress-info" role="status" aria-live="polite"></div>
                 <img id="imagePreview" class="upload-preview" alt="Selected product preview">
               </div>
             </div>
@@ -799,13 +1027,15 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/supabase-config.js?v=10.3"></script>
+  <script src="js/supabase-config.js?v=10.7"></script>
   <script>
     (function () {
       const sb = window.supabaseClient;
       const cfg = window.SUPABASE_CONFIG;
       const esc = window.escapeHtml;
       const safeImg = window.safeImageUrl;
+      const normStatus = window.normalizeStatus || (v => String(v || "In Stock"));
+      const settingsTable = cfg.settingsTable || "site_settings";
 
       const bootLoader = document.getElementById("bootLoader");
       const loginView = document.getElementById("loginView");
@@ -822,7 +1052,16 @@
       const addSubmitBtn = document.getElementById("addSubmitBtn");
       const prodImage = document.getElementById("prodImage");
       const imagePreview = document.getElementById("imagePreview");
+      const compressInfo = document.getElementById("compressInfo");
       const categorySuggestions = document.getElementById("categorySuggestions");
+
+      const bannerSettingsForm = document.getElementById("bannerSettingsForm");
+      const bannerEnabledToggle = document.getElementById("bannerEnabledToggle");
+      const bannerTextInput = document.getElementById("bannerTextInput");
+      const bannerToggleStateText = document.getElementById("bannerToggleStateText");
+      const bannerLivePreview = document.getElementById("bannerLivePreview");
+      const bannerPreviewText = document.getElementById("bannerPreviewText");
+      const saveBannerBtn = document.getElementById("saveBannerBtn");
 
       const productsListContainer = document.getElementById("productsListContainer");
       const refreshProductsBtn = document.getElementById("refreshProductsBtn");
@@ -834,6 +1073,97 @@
       let allRows = [];
       let activeFilter = "all";
       let previewObjectUrl = null;
+      let preparedUploadFile = null;
+      let preparedUploadSeq = 0;
+
+      function formatKB(bytes) {
+        return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+      }
+
+      function statusClassSuffix(status) {
+        const s = normStatus(status);
+        if (s === "New Arrival") return "new-arrival";
+        if (s === "Sold Out") return "sold-out";
+        return "in-stock";
+      }
+
+      function updateBannerPreview() {
+        const enabled = Boolean(bannerEnabledToggle.checked);
+        const text = (bannerTextInput.value || "").trim();
+        bannerToggleStateText.textContent = enabled ? "ON" : "OFF";
+        if (enabled && text) {
+          bannerLivePreview.classList.remove("is-off");
+          bannerPreviewText.textContent = text;
+        } else if (enabled) {
+          bannerLivePreview.classList.add("is-off");
+          bannerPreviewText.textContent = "Enter offer text above so the banner displays on the website.";
+        } else {
+          bannerLivePreview.classList.add("is-off");
+          bannerPreviewText.textContent = "Banner is currently OFF (hidden on storefront).";
+        }
+      }
+
+      async function loadBannerSettings() {
+        try {
+          const { data, error } = await sb
+            .from(settingsTable)
+            .select("id, banner_enabled, banner_text")
+            .eq("id", 1)
+            .maybeSingle();
+
+          if (error) {
+            if (/site_settings|does not exist|relation/i.test(String(error.message || ""))) {
+              bannerPreviewText.textContent = "Run the site_settings SQL setup in Supabase to enable the Top Offer Banner.";
+              return;
+            }
+            throw error;
+          }
+          if (data) {
+            bannerEnabledToggle.checked = Boolean(data.banner_enabled);
+            bannerTextInput.value = String(data.banner_text || "");
+          }
+          updateBannerPreview();
+        } catch (err) {
+          console.warn("Banner settings load warning:", err);
+        }
+      }
+
+      bannerEnabledToggle.addEventListener("change", updateBannerPreview);
+      bannerTextInput.addEventListener("input", updateBannerPreview);
+
+      bannerSettingsForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearAlert();
+        const banner_enabled = Boolean(bannerEnabledToggle.checked);
+        const banner_text = (bannerTextInput.value || "").trim();
+
+        if (banner_enabled && !banner_text) {
+          showAlert("Please enter offer text before turning the banner ON.", "error");
+          bannerTextInput.focus();
+          return;
+        }
+
+        setButtonLoading(saveBannerBtn, true, "Saving...", "Save Banner");
+        try {
+          const { error } = await sb
+            .from(settingsTable)
+            .upsert({ id: 1, banner_enabled, banner_text }, { onConflict: "id" });
+
+          if (error) throw error;
+          updateBannerPreview();
+          showAlert(
+            banner_enabled
+              ? "Top Offer Banner saved and turned ON for all storefront pages."
+              : "Top Offer Banner saved and turned OFF.",
+            "success"
+          );
+        } catch (err) {
+          console.error("Save banner error:", err);
+          showAlert(`Could not save banner: ${err.message || "Ensure site_settings table and RLS policies exist."}`, "error");
+        } finally {
+          setButtonLoading(saveBannerBtn, false, "Saving...", "Save Banner");
+        }
+      });
 
       function showAlert(message, type = "success") {
         adminAlert.classList.remove("admin-alert-success", "admin-alert-error");
@@ -866,6 +1196,7 @@
           adminUserEmail.textContent = session.user.email || "Admin";
           adminUserEmail.classList.remove("is-hidden");
           logoutBtn.classList.remove("is-hidden");
+          loadBannerSettings();
           loadAdminProducts();
         } else {
           dashboardView.classList.add("is-hidden");
@@ -874,6 +1205,108 @@
           loginView.classList.remove("is-hidden");
           allRows = [];
         }
+      }
+
+      function canvasToBlob(canvas, mimeType, quality) {
+        return new Promise((resolve) => {
+          try {
+            canvas.toBlob((blob) => resolve(blob), mimeType, quality);
+          } catch (_) {
+            resolve(null);
+          }
+        });
+      }
+
+      function loadImageFromFile(file) {
+        return new Promise((resolve, reject) => {
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            URL.revokeObjectURL(url);
+            resolve(img);
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(url);
+            reject(new Error("Could not decode the selected image."));
+          };
+          img.src = url;
+        });
+      }
+
+      async function compressImageFile(file) {
+        // Keep animated GIFs intact
+        if (file.type === "image/gif") {
+          return { file, originalBytes: file.size, compressedBytes: file.size, note: `GIF kept original (${formatKB(file.size)})` };
+        }
+
+        const TARGET_BYTES = 200 * 1024;
+        const img = await loadImageFromFile(file);
+        const origW = img.naturalWidth || img.width;
+        const origH = img.naturalHeight || img.height;
+        const baseName = (file.name || "product").replace(/\.[^.]+$/, "") || "product";
+
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          return { file, originalBytes: file.size, compressedBytes: file.size, note: `Uploaded original (${formatKB(file.size)})` };
+        }
+
+        const attempts = [
+          { maxW: 1200, quality: 0.75 },
+          { maxW: 1100, quality: 0.65 },
+          { maxW: 1000, quality: 0.56 },
+          { maxW: 900, quality: 0.48 }
+        ];
+
+        // Prefer WebP if supported, fall back to JPEG
+        let chosenMime = "image/webp";
+        let chosenExt = "webp";
+        let bestBlob = null;
+
+        for (const step of attempts) {
+          const scale = Math.min(1, step.maxW / origW);
+          const w = Math.max(1, Math.round(origW * scale));
+          const h = Math.max(1, Math.round(origH * scale));
+          canvas.width = w;
+          canvas.height = h;
+          ctx.clearRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+
+          let blob = await canvasToBlob(canvas, "image/webp", step.quality);
+          if (!blob || blob.type !== "image/webp") {
+            chosenMime = "image/jpeg";
+            chosenExt = "jpg";
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            blob = await canvasToBlob(canvas, "image/jpeg", step.quality);
+          }
+
+          if (blob) {
+            if (!bestBlob || blob.size < bestBlob.size) {
+              bestBlob = blob;
+            }
+            if (blob.size <= TARGET_BYTES) {
+              break;
+            }
+          }
+        }
+
+        if (!bestBlob || (bestBlob.size >= file.size && origW <= 1200)) {
+          return { file, originalBytes: file.size, compressedBytes: file.size, note: `Optimized already (${formatKB(file.size)})` };
+        }
+
+        const compressedFile = new File([bestBlob], `${baseName}.${chosenExt}`, {
+          type: chosenMime,
+          lastModified: Date.now()
+        });
+        const savedPct = Math.max(0, Math.round((1 - compressedFile.size / file.size) * 100));
+        return {
+          file: compressedFile,
+          originalBytes: file.size,
+          compressedBytes: compressedFile.size,
+          note: `Compressed: ${formatKB(file.size)} → ${formatKB(compressedFile.size)} (${chosenExt.toUpperCase()}, saved ${savedPct}%)`
+        };
       }
 
       function updateStatsAndSuggestions() {
@@ -895,7 +1328,8 @@
           return (
             String(row.title || "").toLowerCase().includes(q) ||
             String(row.category || "").toLowerCase().includes(q) ||
-            String(row.material || "").toLowerCase().includes(q)
+            String(row.material || "").toLowerCase().includes(q) ||
+            String(row.status || "In Stock").toLowerCase().includes(q)
           );
         });
 
@@ -916,6 +1350,8 @@
           const secLabel = sec === "electronics" ? "Electronics" : "Furniture";
           const cat = esc(row.category || "General");
           const price = esc(row.price || "Price on Request");
+          const status = normStatus(row.status);
+          const sClass = statusClassSuffix(status);
           const img = esc(safeImg(row.image_url));
           const metaParts = [row.dimensions, row.material, row.warranty].filter(Boolean).map(esc);
 
@@ -932,6 +1368,13 @@
               </td>
               <td><span class="sec-badge sec-${sec}">${secLabel}</span></td>
               <td>${cat}</td>
+              <td>
+                <select class="status-select-inline status-${sClass} js-status-select" data-id="${idAttr}" data-title="${title}" data-prev="${esc(status)}" aria-label="Change stock status for ${title}">
+                  <option value="In Stock" ${status === "In Stock" ? "selected" : ""}>In Stock</option>
+                  <option value="New Arrival" ${status === "New Arrival" ? "selected" : ""}>New Arrival</option>
+                  <option value="Sold Out" ${status === "Sold Out" ? "selected" : ""}>Sold Out</option>
+                </select>
+              </td>
               <td>${price}</td>
               <td style="text-align: right;">
                 <button type="button" class="a-btn a-btn-danger js-delete-btn" data-id="${idAttr}" data-title="${title}" data-img="${esc(row.image_url || "")}">
@@ -950,6 +1393,7 @@
                   <th>Product</th>
                   <th>Section</th>
                   <th>Category</th>
+                  <th>Status</th>
                   <th>Price</th>
                   <th style="text-align: right;">Action</th>
                 </tr>
@@ -959,9 +1403,45 @@
           </div>
         `;
 
+        productsListContainer.querySelectorAll(".js-status-select").forEach(sel => {
+          sel.addEventListener("change", () => handleStatusChange(sel));
+        });
+
         productsListContainer.querySelectorAll(".js-delete-btn").forEach(btn => {
           btn.addEventListener("click", () => handleDeleteProduct(btn));
         });
+      }
+
+      async function handleStatusChange(sel) {
+        const id = sel.dataset.id;
+        const title = sel.dataset.title || "product";
+        const prevStatus = sel.dataset.prev || "In Stock";
+        const nextStatus = normStatus(sel.value);
+
+        clearAlert();
+        sel.disabled = true;
+
+        try {
+          const { error } = await sb
+            .from(cfg.table)
+            .update({ status: nextStatus })
+            .eq("id", id);
+
+          if (error) throw error;
+
+          const row = allRows.find(r => String(r.id) === String(id));
+          if (row) row.status = nextStatus;
+
+          sel.dataset.prev = nextStatus;
+          sel.className = `status-select-inline status-${statusClassSuffix(nextStatus)} js-status-select`;
+          showAlert(`Updated "${title}" status to ${nextStatus}.`, "success");
+        } catch (err) {
+          console.error("Status update error:", err);
+          sel.value = prevStatus;
+          showAlert(`Could not update status: ${err.message || "Make sure the products.status column exists in Supabase."}`, "error");
+        } finally {
+          sel.disabled = false;
+        }
       }
 
       async function loadAdminProducts() {
@@ -972,13 +1452,25 @@
           </div>
         `;
         try {
-          const { data, error } = await sb
+          let { data, error } = await sb
             .from(cfg.table)
-            .select("id, title, section, category, dimensions, material, warranty, price, image_url, created_at")
+            .select("id, title, section, category, dimensions, material, warranty, price, status, image_url, created_at")
             .order("created_at", { ascending: false });
 
+          if (error && /status/i.test(String(error.message || ""))) {
+            const fb = await sb
+              .from(cfg.table)
+              .select("id, title, section, category, dimensions, material, warranty, price, image_url, created_at")
+              .order("created_at", { ascending: false });
+            data = fb.data;
+            error = fb.error;
+            if (!error) {
+              showAlert("Note: Add the 'status' column to Supabase 'products' table to save Stock Status updates.", "error");
+            }
+          }
+
           if (error) throw error;
-          allRows = Array.isArray(data) ? data : [];
+          allRows = (Array.isArray(data) ? data : []).map(r => ({ ...r, status: normStatus(r.status) }));
           updateStatsAndSuggestions();
           renderProductsList();
         } catch (err) {
@@ -1027,27 +1519,48 @@
         }
       }
 
-      // Image preview
-      prodImage.addEventListener("change", () => {
+      // Image preview + live client-side compression
+      prodImage.addEventListener("change", async () => {
+        const mySeq = ++preparedUploadSeq;
+        preparedUploadFile = null;
         if (previewObjectUrl) {
           URL.revokeObjectURL(previewObjectUrl);
           previewObjectUrl = null;
         }
+        compressInfo.classList.remove("is-visible", "is-warn");
+        compressInfo.textContent = "";
+
         const file = prodImage.files && prodImage.files[0];
         if (!file) {
           imagePreview.classList.remove("is-visible");
           imagePreview.removeAttribute("src");
           return;
         }
-        if (file.size > 10 * 1024 * 1024) {
-          showAlert("Image file must be 10 MB or smaller.", "error");
+        if (file.size > 15 * 1024 * 1024) {
+          showAlert("Image file must be 15 MB or smaller.", "error");
           prodImage.value = "";
           imagePreview.classList.remove("is-visible");
           return;
         }
+
         previewObjectUrl = URL.createObjectURL(file);
         imagePreview.src = previewObjectUrl;
         imagePreview.classList.add("is-visible");
+        compressInfo.textContent = "Optimizing image for fast upload...";
+        compressInfo.classList.add("is-visible", "is-warn");
+
+        try {
+          const result = await compressImageFile(file);
+          if (mySeq !== preparedUploadSeq) return;
+          preparedUploadFile = result.file;
+          compressInfo.classList.remove("is-warn");
+          compressInfo.textContent = result.note;
+        } catch (err) {
+          if (mySeq !== preparedUploadSeq) return;
+          preparedUploadFile = file;
+          compressInfo.classList.add("is-warn");
+          compressInfo.textContent = `Using original image (${formatKB(file.size)})`;
+        }
       });
 
       // Login
@@ -1102,35 +1615,37 @@
         const material = document.getElementById("prodMaterial").value.trim();
         const warranty = document.getElementById("prodWarranty").value.trim();
         const price = document.getElementById("prodPrice").value.trim() || "Price on Request";
-        const file = prodImage.files && prodImage.files[0];
+        const status = normStatus(document.getElementById("prodStatus").value);
+        const rawFile = prodImage.files && prodImage.files[0];
 
-        if (!title || !category || !file) {
+        if (!title || !category || !rawFile) {
           showAlert("Please fill Title, Category, and select a Product Image.", "error");
           return;
         }
 
         const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
-        if (!allowedTypes.includes(file.type)) {
+        if (!allowedTypes.includes(rawFile.type)) {
           showAlert("Unsupported image format. Please choose a JPG, PNG, WebP, or GIF image.", "error");
           return;
         }
-        if (file.size > 10 * 1024 * 1024) {
-          showAlert("Image file must be 10 MB or smaller.", "error");
+        if (rawFile.size > 15 * 1024 * 1024) {
+          showAlert("Image file must be 15 MB or smaller.", "error");
           return;
         }
 
-        setButtonLoading(addSubmitBtn, true, "Uploading & saving...", "Upload & Save Product");
+        setButtonLoading(addSubmitBtn, true, "Compressing & uploading...", "Upload & Save Product");
         let uploadedPath = null;
 
         try {
-          const extMatch = (file.name || "").match(/\.([a-z0-9]+)$/i);
-          const ext = extMatch ? extMatch[1].toLowerCase() : (file.type.split("/")[1] || "jpg").replace("jpeg", "jpg");
-          const baseName = (file.name || "product").replace(/\.[^.]+$/, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "product";
+          const fileToUpload = preparedUploadFile || (await compressImageFile(rawFile)).file;
+          const extMatch = (fileToUpload.name || "").match(/\.([a-z0-9]+)$/i);
+          const ext = extMatch ? extMatch[1].toLowerCase() : (fileToUpload.type.split("/")[1] || "webp").replace("jpeg", "jpg");
+          const baseName = (rawFile.name || "product").replace(/\.[^.]+$/, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "product";
           uploadedPath = `${section}/${Date.now()}-${baseName}.${ext}`;
 
           const { error: uploadErr } = await sb.storage
             .from(cfg.bucket)
-            .upload(uploadedPath, file, { contentType: file.type, upsert: false });
+            .upload(uploadedPath, fileToUpload, { contentType: fileToUpload.type, upsert: false });
 
           if (uploadErr) throw uploadErr;
 
@@ -1146,31 +1661,54 @@
             material: material || null,
             warranty: warranty || null,
             price,
+            status,
             image_url: imageUrl
           };
 
-          const { data: inserted, error: insertErr } = await sb
+          let { data: inserted, error: insertErr } = await sb
             .from(cfg.table)
             .insert([payload])
-            .select("id, title, section, category, dimensions, material, warranty, price, image_url, created_at")
+            .select("id, title, section, category, dimensions, material, warranty, price, status, image_url, created_at")
             .single();
+
+          let missingStatusCol = false;
+          if (insertErr && /status/i.test(String(insertErr.message || ""))) {
+            missingStatusCol = true;
+            delete payload.status;
+            const fbRes = await sb
+              .from(cfg.table)
+              .insert([payload])
+              .select("id, title, section, category, dimensions, material, warranty, price, image_url, created_at")
+              .single();
+            inserted = fbRes.data ? { ...fbRes.data, status: "In Stock" } : null;
+            insertErr = fbRes.error;
+          }
 
           if (insertErr) throw insertErr;
 
           uploadedPath = null; // Insert succeeded — keep image
-          allRows.unshift(inserted);
+          allRows.unshift({ ...inserted, status: normStatus(inserted.status) });
           updateStatsAndSuggestions();
           renderProductsList();
 
           addProductForm.reset();
           document.getElementById("prodPrice").value = "Price on Request";
+          document.getElementById("prodStatus").value = "In Stock";
+          preparedUploadFile = null;
           if (previewObjectUrl) {
             URL.revokeObjectURL(previewObjectUrl);
             previewObjectUrl = null;
           }
           imagePreview.classList.remove("is-visible");
           imagePreview.removeAttribute("src");
-          showAlert(`Added "${title}" to ${section === "electronics" ? "Electronics" : "Furniture"} successfully.`, "success");
+          compressInfo.classList.remove("is-visible", "is-warn");
+          compressInfo.textContent = "";
+          showAlert(
+            missingStatusCol
+              ? `Added "${title}" (${formatKB(fileToUpload.size)}). Add the 'status' column in Supabase to save status badges.`
+              : `Added "${title}" to ${section === "electronics" ? "Electronics" : "Furniture"} (${formatKB(fileToUpload.size)}) successfully.`,
+            missingStatusCol ? "error" : "success"
+          );
         } catch (err) {
           console.error("Add product error:", err);
           if (uploadedPath) {
@@ -1178,7 +1716,7 @@
           }
           showAlert(`Failed to add product: ${err.message || "Check Supabase Storage & RLS policies."}`, "error");
         } finally {
-          setButtonLoading(addSubmitBtn, false, "Uploading & saving...", "Upload & Save Product");
+          setButtonLoading(addSubmitBtn, false, "Compressing & uploading...", "Upload & Save Product");
         }
       });
 

@@ -1095,23 +1095,26 @@ img, picture, svg, video {
 
   .card-media {
     width: 100% !important;
-    height: 250px !important;
-    max-height: 280px !important;
-    aspect-ratio: auto !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    background-color: #F8F6F2 !important;
-    padding: 6px !important;
+    aspect-ratio: 4 / 3 !important;
+    height: auto !important;
+    max-height: none !important;
+    display: block !important;
+    background-color: #F4EFEA !important;
+    padding: 0 !important;
+    position: relative !important;
+    overflow: hidden !important;
   }
 
   .card-media img {
+    position: absolute !important;
+    inset: 0 !important;
     width: 100% !important;
     height: 100% !important;
     max-width: 100% !important;
     max-height: 100% !important;
-    object-fit: contain !important;
+    object-fit: cover !important;
     object-position: center !important;
+    display: block !important;
   }
 
   .card-content {
@@ -2120,29 +2123,31 @@ html.nav-menu-open .floating-wa-btn {
   border-color: #D6CEBE !important;
 }
 
-/* Image Presentation: Strict aspect ratio, clean padding, never overlaps text */
+/* Image Presentation: Full-bleed edge-to-edge 4:3 framing, never overlaps text */
 .card-media {
   position: relative !important;
   width: 100% !important;
   aspect-ratio: 4 / 3 !important;
   height: auto !important;
   max-height: none !important;
-  background-color: #F8F6F2 !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  padding: clamp(8px, 1.8vw, 14px) !important;
+  background-color: #F4EFEA !important;
+  display: block !important;
+  padding: 0 !important;
   overflow: hidden !important;
   flex-shrink: 0 !important;
+  border-bottom: 1px solid #EFECE6 !important;
 }
 
 .card-media img {
+  position: absolute !important;
+  inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
   max-width: 100% !important;
   max-height: 100% !important;
-  object-fit: contain !important;
+  object-fit: cover !important;
   object-position: center !important;
+  display: block !important;
 }
 
 /* Card Body & Spacing */
@@ -2243,9 +2248,8 @@ html.nav-menu-open .floating-wa-btn {
   width: 100% !important;
 }
 
-/* Mobile & Tablet Specific Layout (≤ 768px) */
-@media (max-width: 768px) {
-  /* 2 Clean Balanced Columns on Mobile */
+/* Tablet Layout (641px - 768px): 2 Clean Balanced Columns */
+@media (max-width: 768px) and (min-width: 641px) {
   .product-grid,
   .catalogue-layout .product-grid,
   #furnitureGrid,
@@ -2255,62 +2259,121 @@ html.nav-menu-open .floating-wa-btn {
   #luxuryProductsGrid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: clamp(0.5rem, 2.5vw, 0.95rem) !important;
+    gap: 1rem !important;
+    width: 100% !important;
+  }
+
+  .card-wa-btn,
+  .card-footer .btn-whatsapp {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 0.75rem !important;
+    font-size: 0.78rem !important;
+    justify-content: center !important;
+  }
+}
+
+/* Mobile Phone Layout (≤ 640px): Crisp Full-Width Single Column Cards */
+@media (max-width: 640px) {
+  .product-grid,
+  .catalogue-layout .product-grid,
+  #furnitureGrid,
+  #electronicsGrid,
+  #featuredProductsGrid,
+  #newArrivalsGrid,
+  #luxuryProductsGrid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem !important;
     width: 100% !important;
   }
 
   .product-card {
-    border-radius: 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
   }
 
   .card-media {
-    padding: 6px !important;
+    padding: 0 !important;
+    aspect-ratio: 4 / 3 !important;
     border-bottom: 1px solid #EFECE6 !important;
   }
 
   .card-content,
   .card-body {
-    padding: 0.65rem 0.65rem 0.75rem 0.65rem !important;
+    padding: 1.1rem 1.15rem 1.2rem !important;
+  }
+
+  .card-category-row {
+    gap: 0.5rem !important;
+    margin-bottom: 0.45rem !important;
+  }
+
+  .card-category {
+    font-size: 0.74rem !important;
+    letter-spacing: 0.08em !important;
   }
 
   .card-title {
-    font-size: clamp(0.82rem, 2.4vw, 0.92rem) !important;
-    min-height: 2.7em !important;
+    font-size: 1.15rem !important;
+    min-height: auto !important;
     line-height: 1.35 !important;
-    margin-bottom: 0.4rem !important;
+    margin-bottom: 0.65rem !important;
     -webkit-line-clamp: 2 !important;
   }
 
   .card-specs,
   .card-specs-list {
-    margin-bottom: 0.4rem !important;
-    padding-bottom: 0.4rem !important;
-    gap: 0.2rem !important;
+    margin-bottom: 0.9rem !important;
+    padding-bottom: 0.85rem !important;
+    gap: 0.35rem !important;
   }
 
   .card-spec-row,
   .card-spec-item {
-    font-size: 0.7rem !important;
+    font-size: 0.84rem !important;
+    line-height: 1.4 !important;
   }
 
   .card-spec-label {
-    min-width: 55px !important;
-    font-size: 0.68rem !important;
+    min-width: 82px !important;
+    font-size: 0.8rem !important;
   }
 
   .card-spec-value {
-    font-size: 0.7rem !important;
+    font-size: 0.84rem !important;
   }
 
+  .card-footer {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.7rem !important;
+    width: 100% !important;
+  }
+
+  .card-footer .card-price-value {
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+  }
+
+  .card-wa-btn,
+  .card-footer .btn-whatsapp,
   .btn-card-enquire,
   .btn-whatsapp-sm {
-    font-size: 0.72rem !important;
-    padding: 0.45rem 0.65rem !important;
-    height: auto !important;
-    min-height: 36px !important;
-    border-radius: 6px !important;
+    font-size: 0.88rem !important;
+    font-weight: 600 !important;
+    padding: 0 1rem !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    border-radius: 9999px !important;
     justify-content: center !important;
+    align-items: center !important;
+    gap: 0.45rem !important;
     width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
   }
 }
 

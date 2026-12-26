@@ -8,8 +8,8 @@
   <meta name="description"
     content="Explore all 10 home electronics categories at Aisha Electronics showroom, Indi, Vijayapura. Sony OLEDs, Samsung Neo QLEDs, LG French Door Refrigerators, Bosch ovens, and Inverter ACs.">
   <link rel="icon" type="image/webp" href="assets/images/aisha-logo-real.webp">
-  <link rel="stylesheet" href="css/style.css?v=9.4">
-  <link rel="stylesheet" href="css/responsive.css?v=9.4">
+  <link rel="stylesheet" href="css/style.css?v=10.7">
+  <link rel="stylesheet" href="css/responsive.css?v=10.7">
   <style>
     .catalogue-layout {
       display: grid;
@@ -544,6 +544,26 @@
                 style="font-size: var(--text-xs); font-weight: 700; color: var(--color-gold-hover);"></span>
             </div>
 
+            <!-- Live Search & Stock Status Filter Bar -->
+            <div class="catalog-filter-bar" role="search" aria-label="Search and filter electronics products">
+              <div class="catalog-search-wrap">
+                <span class="catalog-search-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                </span>
+                <input type="search" id="electronicsSearchInput" class="catalog-search-input" placeholder="Search by title, category, material..." aria-label="Search electronics products">
+              </div>
+              <select id="electronicsStatusFilter" class="catalog-status-select" aria-label="Filter electronics by stock status">
+                <option value="all">All Status</option>
+                <option value="In Stock">In Stock</option>
+                <option value="New Arrival">New Arrival</option>
+                <option value="Sold Out">Sold Out</option>
+              </select>
+              <button type="button" id="electronicsClearFiltersBtn" class="catalog-filter-clear-btn is-hidden">Clear Filters</button>
+            </div>
+
             <!-- Product Cards Grid -->
             <div class="product-grid" id="electronicsGrid">
               <!-- Rendered by JS -->
@@ -803,9 +823,9 @@
   <script src="js/products-data.js?v=10.1"></script>
   <script src="js/new-arrivals-data.js?v=10.1"></script>
   <script src="js/enquiry.js?v=10.1"></script>
-  <script src="js/main.js?v=10.1"></script>
+  <script src="js/main.js?v=10.7"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/supabase-config.js?v=10.3"></script>
+  <script src="js/supabase-config.js?v=10.7"></script>
   <script>
     (function () {
       function getCardHtml(product) {
@@ -820,41 +840,53 @@
         const catLabel = (product.subCategory || product.categoryName || "Authorized Electronics").toUpperCase();
         const dims = product.dimensions || "";
         const mat = product.material || "";
+        const esc = window.escapeHtml || (v => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"));
+        const statusVal = String(product.status || "In Stock").trim();
+        const isSoldOut = statusVal === "Sold Out";
+        const isNewStatus = statusVal === "New Arrival";
+        const waHref = typeof window.buildProductWhatsAppLink === "function"
+          ? window.buildProductWhatsAppLink(product)
+          : `https://wa.me/919902403250?text=${encodeURIComponent(`Hello Aisha Furniture & Electronics, I would like to ask the price and availability for: ${product.name} (${catLabel}) - ${product.price || "Price on Request"}`)}`;
+        const statusBadgeHtml = isSoldOut
+          ? `<span class="card-status-badge card-status-sold" aria-label="Sold Out">Sold Out</span>`
+          : (isNewStatus
+            ? `<span class="card-status-badge card-status-new" aria-label="New Arrival"><span class="card-status-dot" aria-hidden="true"></span>New Arrival</span>`
+            : '');
 
         return `
-        <article class="product-card" data-id="${product.id}">
-          <div class="card-media" onclick="if(window.ShowroomEnquiry && ShowroomEnquiry.openQuickView) ShowroomEnquiry.openQuickView('${product.id}')" title="Quick View ${product.name}">
-            <img src="${product.image}" alt="${product.name}" class="card-product-img" loading="lazy" onerror="this.onerror=null; this.src='assets/images/showroom/aisha-showroom-exterior.webp';">
-            <!-- Discreet Aisha Brand Logo on Side (Top-Left) -->
+        <article class="product-card ${isSoldOut ? 'is-sold-out' : ''}" data-id="${esc(product.id)}">
+          <div class="card-media" onclick="if(window.ShowroomEnquiry && ShowroomEnquiry.openQuickView) ShowroomEnquiry.openQuickView(this.closest('article').dataset.id)" title="Quick View ${esc(product.name)}">
+            <img src="${esc(product.image)}" alt="${esc(product.name)}" class="card-product-img" loading="lazy" onerror="this.onerror=null; this.src='assets/images/showroom/aisha-showroom-exterior.webp';">
             <div class="card-brand-badge" style="position: absolute; top: 9px; left: 9px; display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px 2px 3px; background: rgba(10, 12, 16, 0.92); border: 1px solid rgba(212, 175, 55, 0.7); border-radius: 999px; z-index: 5; pointer-events: none; width: auto; max-width: 90px; height: 24px; box-sizing: border-box;">
               <span class="brand-badge-logo" style="width: 18px; height: 18px; min-width: 18px; max-width: 18px; min-height: 18px; max-height: 18px; border-radius: 50%; background-image: url('assets/images/aisha-logo-real.webp'); background-size: cover; background-position: center; border: 1px solid #D4AF37; display: inline-block; flex-shrink: 0; box-sizing: border-box;"></span>
               <span class="brand-badge-text" style="font-size: 0.62rem; font-weight: 800; color: #FFF0B2; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1;">AISHA</span>
             </div>
+            ${statusBadgeHtml}
           </div>
           <div class="card-content">
             <div class="card-category-row">
               <div style="display: flex; align-items: center; gap: 6px; min-width: 0;">
                 <span style="width: 15px; height: 15px; min-width: 15px; border-radius: 50%; background-image: url('assets/images/aisha-logo-real.webp'); background-size: cover; background-position: center; border: 1px solid #D4AF37; display: inline-block; flex-shrink: 0;"></span>
-                <span class="card-category" style="margin-bottom: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${catLabel}</span>
+                <span class="card-category" style="margin-bottom: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${esc(catLabel)}</span>
               </div>
-              <span class="card-verified-tag" style="color: #8F7249; background: rgba(143,114,73,0.08); border-color: rgba(143,114,73,0.25);" title="Permanent Floor Staged Collection">
-                <span>Floor Staged</span>
+              <span class="card-verified-tag" style="color: ${isSoldOut ? '#8F1D1D' : (isNewStatus ? '#0D5C30' : '#6F5633')}; background: ${isSoldOut ? '#FDF0F0' : (isNewStatus ? '#EBF7F0' : 'rgba(143,114,73,0.1)')}; border-color: ${isSoldOut ? '#E8B4B4' : (isNewStatus ? '#A7DFBE' : 'rgba(143,114,73,0.3)')};">
+                <span>${esc(statusVal)}</span>
               </span>
             </div>
             <h3 class="card-title">
-              <a href="javascript:void(0)" onclick="if(window.ShowroomEnquiry && ShowroomEnquiry.openQuickView) ShowroomEnquiry.openQuickView('${product.id}')">${product.name}</a>
+              <a href="javascript:void(0)" onclick="if(window.ShowroomEnquiry && ShowroomEnquiry.openQuickView) ShowroomEnquiry.openQuickView(this.closest('article').dataset.id)">${esc(product.name)}</a>
             </h3>
             <div class="card-specs">
-              ${dims ? `<div class="card-spec-row"><span class="card-spec-label">Dimensions:</span><span class="card-spec-value">${dims}</span></div>` : ''}
-              ${mat ? `<div class="card-spec-row"><span class="card-spec-label">Material:</span><span class="card-spec-value">${mat.substring(0, 50)}</span></div>` : ''}
+              ${dims ? `<div class="card-spec-row"><span class="card-spec-label">Dimensions:</span><span class="card-spec-value">${esc(dims)}</span></div>` : ''}
+              ${mat ? `<div class="card-spec-row"><span class="card-spec-label">Material:</span><span class="card-spec-value">${esc(mat.substring(0, 50))}</span></div>` : ''}
             </div>
             <div class="card-footer">
               <div class="card-price">
-                <span class="card-price-value">Price on Request</span>
+                <span class="card-price-value">${esc(product.price || "Price on Request")}</span>
               </div>
-              <button type="button" class="btn-whatsapp card-wa-btn" onclick="ShowroomEnquiry.openProductEnquiry('${product.id}')" aria-label="Enquire on WhatsApp about ${product.name}">
-                <span>Enquire on WhatsApp</span>
-              </button>
+              <a href="${esc(waHref)}" target="_blank" rel="noopener" class="btn-whatsapp card-wa-btn" aria-label="Ask price on WhatsApp for ${esc(product.name)}">
+                <span>Ask Price on WhatsApp</span>
+              </a>
             </div>
           </div>
         </article>
@@ -876,6 +908,44 @@
         const urlParams = new URLSearchParams(window.location.search);
         let selectedCatSlug = urlParams.get("cat") || "all";
         let activeSubcat = urlParams.get("sub") || null;
+        let searchQuery = "";
+        let statusFilter = "all";
+
+        const searchInput = document.getElementById("electronicsSearchInput");
+        const statusSelect = document.getElementById("electronicsStatusFilter");
+        const clearFiltersBtn = document.getElementById("electronicsClearFiltersBtn");
+
+        function updateClearBtnVisibility() {
+          if (!clearFiltersBtn) return;
+          const hasFilter = Boolean(searchQuery || statusFilter !== "all" || selectedCatSlug !== "all" || activeSubcat);
+          clearFiltersBtn.classList.toggle("is-hidden", !hasFilter);
+        }
+
+        function resetAllFilters() {
+          searchQuery = "";
+          statusFilter = "all";
+          selectedCatSlug = "all";
+          activeSubcat = null;
+          if (searchInput) searchInput.value = "";
+          if (statusSelect) statusSelect.value = "all";
+          refreshAllViews();
+        }
+
+        if (searchInput) {
+          searchInput.addEventListener("input", () => {
+            searchQuery = (searchInput.value || "").trim().toLowerCase();
+            renderCatalogue();
+          });
+        }
+        if (statusSelect) {
+          statusSelect.addEventListener("change", () => {
+            statusFilter = statusSelect.value || "all";
+            renderCatalogue();
+          });
+        }
+        if (clearFiltersBtn) {
+          clearFiltersBtn.addEventListener("click", resetAllFilters);
+        }
 
         let allElectronics = [];
         let taxonomy = Array.isArray(window.ELECTRONICS_TAXONOMY) ? [...window.ELECTRONICS_TAXONOMY] : [];
@@ -1146,11 +1216,28 @@
               displayItems = baseItems.filter(p => matchesSubcat(p, activeSubcat));
             }
 
-            if (displayItems.length === 0 && baseItems.length > 0) {
+            if (displayItems.length === 0 && baseItems.length > 0 && !searchQuery && statusFilter === "all") {
               isZeroMatch = true;
               displayItems = baseItems;
             }
           }
+
+          if (statusFilter !== "all") {
+            displayItems = displayItems.filter(p => String(p.status || "In Stock") === statusFilter);
+          }
+
+          if (searchQuery) {
+            displayItems = displayItems.filter(p => {
+              return (
+                String(p.name || p.title || "").toLowerCase().includes(searchQuery) ||
+                String(p.categoryName || p.category || "").toLowerCase().includes(searchQuery) ||
+                String(p.material || "").toLowerCase().includes(searchQuery) ||
+                String(p.dimensions || "").toLowerCase().includes(searchQuery)
+              );
+            });
+          }
+
+          updateClearBtnVisibility();
 
           if (count) {
             const label = displayItems.length === 1 ? "Display Model" : "Display Models";
@@ -1158,6 +1245,7 @@
           }
 
           if (displayItems.length === 0) {
+            const isFilteredEmpty = allElectronics.length > 0 && (searchQuery || statusFilter !== "all" || selectedCatSlug !== "all" || activeSubcat);
             grid.innerHTML = `
             <div class="catalog-empty-state" style="grid-column: 1 / -1; text-align: center; padding: 4.5rem 1.5rem; background-color: var(--color-bg-surface); border: 1px dashed var(--color-border); border-radius: var(--radius-lg);">
               <div style="width: 56px; height: 56px; margin: 0 auto 1.25rem; border-radius: 50%; background: rgba(201, 160, 80, 0.12); border: 1px solid rgba(201, 160, 80, 0.35); color: var(--color-gold); display: flex; align-items: center; justify-content: center;">
@@ -1167,21 +1255,17 @@
                 </svg>
               </div>
               <h3 style="font-family: var(--font-display); font-size: var(--text-xl); color: var(--color-text-primary); margin-bottom: 0.5rem;">
-                No products added yet.
+                ${isFilteredEmpty ? "No matching products found." : "No products added yet."}
               </h3>
               <p style="font-size: var(--text-sm); color: var(--color-text-muted); max-width: 440px; margin: 0 auto; line-height: 1.6;">
-                New showroom collections and models coming soon.${activeSubcat ? ` Currently viewing <strong>${activeSubcat}</strong>.` : ""}
+                ${isFilteredEmpty ? "Try clearing your search or choosing a different status or category filter." : `New showroom collections and models coming soon.${activeSubcat ? ` Currently viewing <strong>${(window.escapeHtml || String)(activeSubcat)}</strong>.` : ""}`}
               </p>
-              ${activeSubcat ? `<button type="button" class="btn btn-sm btn-outline" id="clearElecSubcatBtn" style="margin-top: 1.25rem; padding: 0.45rem 0.95rem; font-size: 0.8rem;">Clear Filter</button>` : ""}
+              ${isFilteredEmpty ? `<button type="button" class="btn btn-sm btn-outline" id="clearElecSubcatBtn" style="margin-top: 1.25rem; padding: 0.45rem 0.95rem; font-size: 0.8rem;">Clear Filters</button>` : ""}
             </div>
           `;
             const clearBtn = document.getElementById("clearElecSubcatBtn");
             if (clearBtn) {
-              clearBtn.addEventListener("click", () => {
-                activeSubcat = null;
-                renderNav();
-                renderCatalogue();
-              });
+              clearBtn.addEventListener("click", resetAllFilters);
             }
           } else if (isZeroMatch) {
             const currentCatName = (catObj ? catObj.name : (heading ? heading.textContent : 'Appliances'));

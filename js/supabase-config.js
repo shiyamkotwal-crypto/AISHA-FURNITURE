@@ -12,14 +12,20 @@
   const SUPABASE_URL = "https://pyqzjbaaymbtkqlyasdb.supabase.co";
   const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB5cXpqYmFheW1idGtxbHlhc2RiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwODg0NjQsImV4cCI6MjExMzY2NDQ2NH0.I9KpHTgjGlZyl6uPcvYfidb2ohUZ0Xs3oteLTKDq3kA";
   const PRODUCTS_TABLE = "products";
+  const SITE_SETTINGS_TABLE = "site_settings";
   const STORAGE_BUCKET = "product images";
+  const WHATSAPP_NUMBER = "919902403250";
   const FALLBACK_IMAGE = "assets/images/showroom/aisha-showroom-exterior.webp";
+  const VALID_STATUSES = ["In Stock", "New Arrival", "Sold Out"];
 
   const SUPABASE_CONFIG = {
     url: SUPABASE_URL,
     anonKey: SUPABASE_ANON_KEY,
     table: PRODUCTS_TABLE,
+    settingsTable: SITE_SETTINGS_TABLE,
     bucket: STORAGE_BUCKET,
+    whatsappNumber: WHATSAPP_NUMBER,
+    validStatuses: VALID_STATUSES,
     fallbackImage: FALLBACK_IMAGE
   };
 
@@ -46,12 +52,27 @@
     return FALLBACK_IMAGE;
   }
 
+  function normalizeStatus(status) {
+    const s = String(status || "").trim().toLowerCase();
+    if (s === "new arrival" || s === "new") return "New Arrival";
+    if (s === "sold out" || s === "sold") return "Sold Out";
+    return "In Stock";
+  }
+
   function slugifyCategory(name) {
     return String(name || "")
       .trim()
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-+|-+$/g, "") || "general";
+  }
+
+  function buildProductWhatsAppLink(product) {
+    const title = String((product && (product.title || product.name)) || "Showroom Product").trim();
+    const category = String((product && (product.categoryName || product.category || product.subCategory)) || "General").trim();
+    const price = String((product && product.price) || "").trim() || "Price on Request";
+    const message = `Hello Aisha Furniture & Electronics, I would like to ask the price and availability for:\n• Product: ${title}\n• Category: ${category}\n• Listed Price: ${price}`;
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
   }
 
   function mapSupabaseProduct(row) {
@@ -66,6 +87,7 @@
     const dimensions = String(row.dimensions || "").trim();
     const material = String(row.material || "").trim();
     const warranty = String(row.warranty || "").trim();
+    const status = normalizeStatus(row.status);
     const image = safeImageUrl(row.image_url);
     const shortId = id.length > 8 ? id.slice(0, 8).toUpperCase() : id.toUpperCase();
 
@@ -87,7 +109,8 @@
       warranty,
       price,
       priceStatus: price,
-      availability: "Available on Showroom Floor",
+      status,
+      availability: status,
       shortDescription: [material, dimensions].filter(Boolean).join(" • ") || `${categoryName} display at Aisha Showroom, Indi.`,
       fullDescription: [
         material ? `Material / Build: ${material}.` : "",
@@ -96,7 +119,7 @@
       ].filter(Boolean).join(" ") || `Available at Aisha Furniture & Electronics, Railway Station Road, Indi.`,
       specifications: warranty ? { Warranty: warranty } : {},
       sharedCategories: [],
-      isNewArrival: false,
+      isNewArrival: status === "New Arrival",
       isLuxury: false,
       isFeatured: false,
       created_at: row.created_at || null
@@ -121,18 +144,89 @@
 
     let query = supabaseClient
       .from(PRODUCTS_TABLE)
-      .select("id, title, section, category, dimensions, material, warranty, price, image_url, created_at")
+      .select("id, title, section, category, dimensions, material, warranty, price, status, image_url, created_at")
       .order("created_at", { ascending: false });
 
     if (section === "furniture" || section === "electronics") {
       query = query.eq("section", section);
     }
 
-    const { data, error } = await query;
+    let { data, error } = await query;
+
+    // Graceful fallback if `status` column hasn't been added to Postgres yet
+    if (error && /status/i.test(String(error.message || ""))) {
+      let fallbackQuery = supabaseClient
+        .from(PRODUCTS_TABLE)
+        .select("id, title, section, category, dimensions, material, warranty, price, image_url, created_at")
+        .order("created_at", { ascending: false });
+      if (section === "furniture" || section === "electronics") {
+        fallbackQuery = fallbackQuery.eq("section", section);
+      }
+      const fbRes = await fallbackQuery;
+      data = fbRes.data;
+      error = fbRes.error;
+    }
+
     if (error) throw error;
 
     const mapped = (Array.isArray(data) ? data : []).map(mapSupabaseProduct);
     return mergeIntoGlobalCatalog(mapped, section);
+  }
+
+  async function fetchSiteSettings() {
+    if (!supabaseClient) return null;
+    try {
+      const { data, error } = await supabaseClient
+        .from(SITE_SETTINGS_TABLE)
+        .select("id, banner_enabled, banner_text")
+        .eq("id", 1)
+        .maybeSingle();
+      if (error || !data) return null;
+      return {
+        id: 1,
+        banner_enabled: Boolean(data.banner_enabled),
+        banner_text: String(data.banner_text || "").trim()
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function initFestivalOfferBanner() {
+    if (typeof document === "undefined") return;
+    if (document.getElementById("aishaFestivalBanner")) return;
+    const settings = await fetchSiteSettings();
+    if (!settings || !settings.banner_enabled || !settings.banner_text) return;
+
+    const dismissKey = `aisha_banner_dismissed_${settings.banner_text}`;
+    try {
+      if (window.sessionStorage && window.sessionStorage.getItem(dismissKey) === "1") return;
+    } catch (_) {}
+
+    const banner = document.createElement("div");
+    banner.id = "aishaFestivalBanner";
+    banner.className = "festival-offer-banner";
+    banner.setAttribute("role", "region");
+    banner.setAttribute("aria-label", "Festival Offer Announcement");
+    banner.innerHTML = `
+      <div class="festival-offer-inner">
+        <span class="festival-offer-dot" aria-hidden="true"></span>
+        <span class="festival-offer-text">${escapeHtml(settings.banner_text)}</span>
+        <button type="button" class="festival-offer-close" aria-label="Dismiss offer banner">&times;</button>
+      </div>
+    `;
+
+    const closeBtn = banner.querySelector(".festival-offer-close");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => {
+        banner.remove();
+        try {
+          if (window.sessionStorage) window.sessionStorage.setItem(dismissKey, "1");
+        } catch (_) {}
+      });
+    }
+
+    document.body.insertBefore(banner, document.body.firstChild);
   }
 
   function extractStoragePathFromPublicUrl(publicUrl) {
@@ -154,8 +248,21 @@
   window.supabaseClient = supabaseClient;
   window.escapeHtml = escapeHtml;
   window.safeImageUrl = safeImageUrl;
+  window.normalizeStatus = normalizeStatus;
   window.slugifyCategory = slugifyCategory;
+  window.buildProductWhatsAppLink = buildProductWhatsAppLink;
   window.mapSupabaseProduct = mapSupabaseProduct;
   window.fetchShowroomProducts = fetchShowroomProducts;
+  window.fetchSiteSettings = fetchSiteSettings;
+  window.initFestivalOfferBanner = initFestivalOfferBanner;
   window.extractStoragePathFromPublicUrl = extractStoragePathFromPublicUrl;
+
+  // Automatically check & render Festival Offer Banner on storefront pages
+  if (typeof document !== "undefined" && !/admin\.html$/i.test(window.location ? window.location.pathname : "")) {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initFestivalOfferBanner);
+    } else {
+      initFestivalOfferBanner();
+    }
+  }
 })();

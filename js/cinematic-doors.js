@@ -15,8 +15,14 @@
     var urlParams = new URLSearchParams(window.location.search);
     var forceIntro = urlParams.get('intro') === '1' || urlParams.get('intro') === 'true' || window.location.hash === '#intro';
 
+    var seen = false;
+    try {
+      seen = Boolean(window.sessionStorage && window.sessionStorage.getItem(STORAGE_KEY));
+    } catch (err) {}
+
     // If already seen in this session and not forced, dismiss immediately without flashing
-    if (!forceIntro && sessionStorage.getItem(STORAGE_KEY)) {
+    if (!forceIntro && (seen || document.documentElement.classList.contains('doors-already-seen'))) {
+      document.documentElement.classList.add('doors-already-seen');
       overlay.classList.add('is-dismissed');
       overlay.style.display = 'none';
       return;
@@ -83,6 +89,7 @@
     // Expose programmatic replay helper
     window.replayAishaDoorsIntro = function () {
       isDismissed = false;
+      document.documentElement.classList.remove('doors-already-seen');
       overlay.style.display = 'block';
       overlay.classList.remove('is-dismissed');
       overlay.classList.remove('doors-opened');

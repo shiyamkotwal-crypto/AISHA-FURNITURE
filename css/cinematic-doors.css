@@ -3,6 +3,11 @@
    Ultra-Realistic Handcrafted Architectural Entrance & 3D Cinematic Opening
    ========================================================================== */
 
+/* Hide instantly before first paint when already seen in this session */
+html.doors-already-seen .cinematic-doors-overlay {
+  display: none !important;
+}
+
 /* --------------------------------------------------------------------------
    1. OVERLAY MASTER CONTAINER & ATMOSPHERIC LIGHTING
    -------------------------------------------------------------------------- */
